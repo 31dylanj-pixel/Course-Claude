@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive course catalogue for the International Community School 2026–2027 high school programme.">
+  <meta name="theme-color" content="#10243e">
+  <title>ICS Course Catalogue | 2026–2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #10243e;
+      --navy-deep: #09182a;
+      --blue: #1e6ed8;
+      --blue-light: #eaf3ff;
+      --gold: #d5a944;
+      --green: #17855b;
+      --green-light: #e9f8f1;
+      --purple: #7651c9;
+      --purple-light: #f0ebff;
+      --orange: #b96315;
+      --orange-light: #fff1e5;
+      --red: #bc3f49;
+      --red-light: #fff0f1;
+      --ink: #152338;
+      --muted: #607086;
+      --line: #dce4ed;
+      --surface: #ffffff;
+      --background: #f5f7fa;
+      --sidebar-width: clamp(230px, 20vw, 290px);
+      --header-height: 76px;
+      --radius: 16px;
+      --shadow: 0 14px 40px rgba(22, 42, 69, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .announcement {
+      min-height: 34px;
+      padding: 7px 24px;
+      color: #dce9fa;
+      background: var(--navy-deep);
+      font-size: 0.78rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .announcement strong {
+      color: #fff;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 28px;
+      color: #fff;
+      background: rgba(16, 36, 62, 0.97);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: var(--sidebar-width);
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      color: var(--navy);
+      background: linear-gradient(145deg, #ffffff, #d9e9ff);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+    }
+
+    .brand-copy strong,
+    .brand-copy span {
+      display: block;
+    }
+
+    .brand-copy strong {
+      font-size: 0.98rem;
+      line-height: 1.15;
+    }
+
+    .brand-copy span {
+      margin-top: 2px;
+      color: #aebfd5;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .header-search {
+      position: relative;
+      width: min(540px, 48vw);
+    }
+
+    .header-search svg {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 18px;
+      transform: translateY(-50%);
+      color: #a9bad0;
+      pointer-events: none;
+    }
+
+    .header-search input {
+      width: 100%;
+      height: 44px;
+      padding: 0 44px;
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      outline: none;
+      transition: 160ms ease;
+    }
+
+    .header-search input::placeholder {
+      color: #aebdd0;
+    }
+
+    .header-search input:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.42);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.07);
+    }
+
+    .shortcut {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      color: #acbdd1;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      font-size: 0.68rem;
+    }
+
+    .header-meta {
+      margin-left: auto;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .header-meta strong,
+    .header-meta span {
+      display: block;
+    }
+
+    .header-meta strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .header-meta span {
+      color: #aebfd5;
+      font-size: 0.72rem;
+    }
+
+    .menu-button,
+    .sidebar-close {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .menu-button {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border-radius: 11px;
+    }
+
+    .menu-button svg,
+    .sidebar-close svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: calc(100vh - var(--header-height) - 34px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      padding: 20px 14px 30px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      scrollbar-width: thin;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 12px;
+    }
+
+    .sidebar-head span {
+      color: #8090a5;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-summary {
+      margin: 0 6px 18px;
+      padding: 13px;
+      background: var(--blue-light);
+      border: 1px solid #d3e7ff;
+      border-radius: 12px;
+    }
+
+    .sidebar-summary strong {
+      display: block;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .sidebar-summary span {
+      color: var(--muted);
+      font-size: 0.73rem;
+    }
+
+    .category {
+      margin-bottom: 7px;
+    }
+
+    .category-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 9px;
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms ease;
+    }
+
+    .category-toggle:hover {
+      background: #f3f6f9;
+    }
+
+    .category-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      background: var(--category-colour, var(--blue));
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--category-colour, var(--blue)) 13%, transparent);
+    }
+
+    .category-name {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .category-count {
+      color: #8d9bad;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .chevron {
+      width: 15px;
+      color: #8a98aa;
+      transition: transform 160ms ease;
+    }
+
+    .category.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .course-list {
+      display: grid;
+      gap: 3px;
+      margin: 1px 0 8px;
+    }
+
+    .category.collapsed .course-list {
+      display: none;
+    }
+
+    .course-button {
+      width: 100%;
+      padding: 8px 10px 8px 27px;
+      color: #506176;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-size: 0.76rem;
+      line-height: 1.25;
+      text-align: left;
+      transition: 140ms ease;
+    }
+
+    .course-button:hover {
+      color: var(--navy);
+      background: #f5f8fb;
+    }
+
+    .course-button.active {
+      color: #125bb5;
+      background: #eaf3ff;
+      border-left-color: var(--blue);
+      font-weight: 700;
+    }
+
+    .empty-sidebar {
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 36px clamp(24px, 5vw, 74px) 70px;
+    }
+
+    .content {
+      width: min(1060px, 100%);
+      margin: 0 auto;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #78899d;
+      font-size: 0.76rem;
+    }
+
+    .breadcrumbs span:last-child {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(25px, 4vw, 48px);
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(255,255,255,0.13), transparent 21%),
+        radial-gradient(circle at 75% 110%, rgba(55,142,255,0.24), transparent 34%),
+        linear-gradient(135deg, var(--navy-deep), var(--navy));
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -65px;
+      bottom: -125px;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,0.025),
+        0 0 0 72px rgba(255,255,255,0.02);
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .course-code {
+      color: #a9ccf8;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .hero-card h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-card .lead {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: #ccdaeb;
+      font-size: clamp(0.93rem, 1.4vw, 1.06rem);
+      line-height: 1.75;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    .badge.standard {
+      color: #245d8e;
+      background: #e6f2ff;
+    }
+
+    .badge.ap {
+      color: #fff;
+      background: var(--purple);
+    }
+
+    .badge.honors {
+      color: #5c4210;
+      background: #f8da8d;
+    }
+
+    .badge.required {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .badge.elective {
+      color: #27624c;
+      background: #d9f3e8;
+    }
+
+    .badge.core {
+      color: #154f92;
+      background: #dcecff;
+    }
+
+    .hero-card .badge.standard,
+    .hero-card .badge.elective,
+    .hero-card .badge.core {
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      min-width: 0;
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      color: #8492a4;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .stat-label svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .stat-value {
+      overflow: hidden;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(0.88rem, 1.5vw, 1.08rem);
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      padding: clamp(22px, 3vw, 32px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 7px 24px rgba(25, 49, 81, 0.05);
+    }
+
+    .panel.full {
+      grid-column: 1 / -1;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+    }
+
+    .icon-box {
+      width: 33px;
+      height: 33px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: var(--blue);
+      background: var(--blue-light);
+      border-radius: 9px;
+    }
+
+    .icon-box svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: #4f6177;
+      font-size: 0.94rem;
+      line-height: 1.82;
+    }
+
+    .prerequisite-box {
+      padding: 15px 16px;
+      color: #42556d;
+      background: #f7f9fc;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .requirement-callout {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+    }
+
+    .requirement-callout.required {
+      color: #77343b;
+      background: var(--red-light);
+      border: 1px solid #f0ced1;
+    }
+
+    .requirement-callout.elective {
+      color: #35624f;
+      background: var(--green-light);
+      border: 1px solid #cae9db;
+    }
+
+    .requirement-callout svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .topic {
+      padding: 8px 11px;
+      color: #40536b;
+      background: #f4f7fa;
+      border: 1px solid #e2e8ef;
+      border-radius: 9px;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+
+    .notes {
+      margin: 0;
+      padding-left: 20px;
+      color: #53657a;
+      font-size: 0.88rem;
+    }
+
+    .notes li + li {
+      margin-top: 8px;
+    }
+
+    .source-note {
+      margin-top: 24px;
+      padding: 15px 18px;
+      color: #6f7e90;
+      background: transparent;
+      border: 1px dashed #c8d3df;
+      border-radius: 12px;
+      font-size: 0.76rem;
+    }
+
+    .source-note strong {
+      color: #46576c;
+    }
+
+    .welcome {
+      padding: clamp(28px, 6vw, 72px);
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-icon {
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      color: var(--blue);
+      background: var(--blue-light);
+      border-radius: 20px;
+    }
+
+    .welcome-icon svg {
+      width: 33px;
+      height: 33px;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .welcome p {
+      max-width: 620px;
+      margin: 14px auto 0;
+      color: var(--muted);
+    }
+
+    .welcome-stats {
+      display: flex;
+      justify-content: center;
+      gap: 34px;
+      margin-top: 30px;
+    }
+
+    .welcome-stats strong,
+    .welcome-stats span {
+      display: block;
+    }
+
+    .welcome-stats strong {
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .welcome-stats span {
+      color: #7c8b9e;
+      font-size: 0.75rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      background: rgba(5, 17, 31, 0.52);
+      backdrop-filter: blur(3px);
+    }
+
+    .no-results {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .no-results h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .no-results p {
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-copy span,
+      .header-meta,
+      .shortcut {
+        display: none;
+      }
+
+      .header-search {
+        flex: 1;
+        width: auto;
+      }
+
+      .menu-button {
+        display: inline-flex;
+      }
+
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        width: min(86vw, 330px);
+        height: 100vh;
+        padding-top: 16px;
+        transform: translateX(-105%);
+        box-shadow: 24px 0 60px rgba(0,0,0,0.18);
+        transition: transform 220ms ease;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        background: #eef3f7;
+        border-radius: 9px;
+      }
+
+      .overlay.open {
+        display: block;
+      }
+
+      .main {
+        padding: 28px 18px 60px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --header-height: 66px;
+      }
+
+      .announcement {
+        padding-inline: 12px;
+        font-size: 0.68rem;
+      }
+
+      .topbar {
+        gap: 10px;
+        padding: 0 12px;
+      }
+
+      .brand-copy {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .header-search input {
+        height: 40px;
+        padding-right: 12px;
+      }
+
+      .hero-card {
+        border-radius: 18px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: 0;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel.full {
+        grid-column: auto;
+      }
+
+      .welcome-stats {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat,
+      .stat:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .welcome-stats {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media print {
+      .announcement,
+      .topbar,
+      .sidebar {
+        display: none !important;
+      }
+
+      .app {
+        display: block;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .hero-card,
+      .panel,
+      .stats {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    <strong>Planning note:</strong> Students need at least 26.5 credits to graduate. Course availability is not guaranteed.
+  </div>
+
+  <header class="topbar">
+    <button class="menu-button" id="menuButton" aria-label="Open course catalogue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <div class="brand">
+      <div class="brand-mark">ICS</div>
+      <div class="brand-copy">
+        <strong>Course Catalogue</strong>
+        <span>High School programme</span>
+      </div>
+    </div>
+
+    <label class="header-search" aria-label="Search courses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Search courses, codes, or topics…" autocomplete="off">
+      <span class="shortcut">/</span>
+    </label>
+
+    <div class="header-meta">
+      <strong>2026–2027</strong>
+      <span>Academic year</span>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course catalogue">
+      <div class="sidebar-head">
+        <span>All departments</span>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close catalogue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-summary">
+        <strong id="courseCount">0 courses</strong>
+        <span>Browse by academic department</span>
+      </div>
+
+      <nav id="courseNav"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script>
+    const categoryMeta = {
+      "English": { colour: "#1e6ed8", requirement: "4.0 English credits required" },
+      "Mathematics": { colour: "#7651c9", requirement: "3.0 Mathematics credits required" },
+      "Science": { colour: "#17855b", requirement: "3.0 Science credits required" },
+      "Social Studies": { colour: "#b96315", requirement: "3.0 Social Studies credits required" },
+      "Business": { colour: "#a35422", requirement: "Elective department" },
+      "Computer Science": { colour: "#247d92", requirement: "1.0 Computer Science credit required" },
+      "Fine Arts": { colour: "#b34775", requirement: "1.0 Fine Arts credit required" },
+      "Foreign Language": { colour: "#00817a", requirement: "2.0 Foreign Language credits required" },
+      "Electives": { colour: "#64748b", requirement: "Elective courses" },
+      "Physical Education": { colour: "#ca5b45", requirement: "1.5 PE/Health credits required" },
+      "Religious Studies": { colour: "#8b6b31", requirement: "2.0 Religious Studies credits required" }
+    };
+
+    const courses = [
+      {
+        code: "EN 107", title: "English Composition and Writing", category: "English",
+        credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: true,
+        prerequisite: "None",
+        overview: "A writing-intensive foundational English course using multi-genre literature to strengthen reading, comprehension, mechanics, vocabulary, speaking, listening, and writing. Students produce narrative, persuasive, expository, business, and research-based work.",
+        topics: ["Reading comprehension", "Grammar and mechanics", "Vocabulary", "Narrative writing", "Persuasive writing", "Research writing", "Speaking and listening"],
+        notes: ["Required Grade 9 English course."]
+      },
+      {
+        code: "EN 117", title: "British Literature", category: "English",
+        credits: "1.0", semesters: "2", grades: "10", level: "Standard", required: true,
+        prerequisite: "English Composition",
+        overview: "A study of major British authors and literary genres. Students analyse character, allegory, poetry, argument, and logic while developing formal essay, research, creative writing, grammar, vocabulary, presentation, and critical-thinking skills.",
+        topics: ["British literature", "Literary analysis", "Allegory", "Poetry", "Argument and logic", "Research papers", "SAT vocabulary"],
+        notes: ["Required Grade 10 English course."]
+      },
+      {
+        code: "EN 119", title: "American Literature", category: "English",
+        credits: "1.0", semesters: "2", grades: "11", level: "Standard", required: true,
+        prerequisite: "English Composition and British Literature",
+        overview: "Students examine American novels, poetry, and stories through themes including the American Dream, slavery and freedom, materialism, and conformity. The course builds advanced reading, literary analysis, essay, and research skills.",
+        topics: ["American literature", "The American Dream", "Slavery and freedom", "Materialism", "Conformity", "Literary analysis", "Research writing"],
+        notes: ["Required unless replaced by AP English Language and Composition."]
+      },
+      {
+        code: "EN 114", title: "World Literature", category: "English",
+        credits: "1.0", semesters: "2", grades: "12", level: "Standard", required: true,
+        prerequisite: "Completion of the previous three years of English",
+        overview: "A senior-level study of literature written across cultures and time in English and translation. Students compare works across cultures, examine historical contexts, conduct research, and practise academic and college writing.",
+        topics: ["Global literature", "Literature in translation", "Comparative analysis", "Historical context", "Academic writing", "College writing"],
+        notes: ["Required Grade 12 English option unless replaced by an approved AP English course."]
+      },
+      {
+        code: "EN 105", title: "AP English Language and Composition", category: "English",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: true,
+        prerequisite: "British Literature average of 84+ or American Literature average of 84+; priority is given to Grade 11",
+        overview: "A rigorous college-level course focused primarily on nonfiction. Students study and write analytical and argumentative essays while developing advanced reading, writing, rhetorical analysis, and critical-thinking skills.",
+        topics: ["Rhetorical analysis", "Argumentation", "Nonfiction", "Analytical essays", "Evidence and reasoning", "Critical reading", "AP exam preparation"],
+        notes: ["May satisfy the required Grade 11 or Grade 12 English course.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "EN 121", title: "AP English Literature and Composition", category: "English",
+        credits: "1.0", semesters: "2", grades: "12", level: "AP", required: true,
+        prerequisite: "AP English Language average of 82+ or American Literature average of 84+",
+        overview: "A college-level literature course centred on close reading and critical analysis of acclaimed fiction, poetry, drama, and other literary forms. Students write in multiple formats and explore culture, philosophy, society, and human nature.",
+        topics: ["Close reading", "Poetry", "Drama", "Literary fiction", "Critical essays", "Culture and philosophy", "AP exam preparation"],
+        notes: ["May satisfy the required Grade 12 English course.", "Students complete an assigned summer reading activity."]
+      },
+      {
+        code: "EN 112", title: "English as a Second Language 1", category: "English",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: true,
+        prerequisite: "Official placement in the ICS ESL programme",
+        overview: "Small-group English instruction for students whose first language is not English. Activities strengthen language comprehension, vocabulary, reading, writing, speaking, and confidence while students participate in mainstream academic classes.",
+        topics: ["English proficiency", "Vocabulary", "Reading", "Writing", "Speaking", "Listening", "Language development"],
+        notes: ["Required for students officially placed in the ESL programme."]
+      },
+      {
+        code: "EN 113", title: "English as a Second Language 2", category: "English",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: true,
+        prerequisite: "Completion of ESL 1 and continued placement in the ESL programme",
+        overview: "Continued English-language support for students progressing beyond ESL 1. Instruction develops higher proficiency in comprehension, vocabulary, reading, writing, speaking, and participation in mainstream academic courses.",
+        topics: ["Advanced English support", "Academic vocabulary", "Reading", "Writing", "Speaking", "Listening"],
+        notes: ["Required while the student remains officially placed in the ESL programme."]
+      },
+      {
+        code: "EN 109A", title: "Creative Writing A", category: "English",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; the course may be repeated",
+        overview: "A creative writing elective focused on fiction. Students create original short stories and poetry, experiment with different writing modes, and use digital tools and student blogs to publish and discuss their work.",
+        topics: ["Fiction", "Short stories", "Poetry", "Creative expression", "Revision", "Student blogs"],
+        notes: ["Usually offered in the first semester."]
+      },
+      {
+        code: "EN 109B", title: "Creative Writing B", category: "English",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; the course may be repeated",
+        overview: "A creative writing elective focused on nonfiction. Students develop personal memoirs, informational writing, journalism, digital publishing, and videography projects.",
+        topics: ["Nonfiction", "Memoir", "Journalism", "Informational writing", "Videography", "Student blogs"],
+        notes: ["Usually offered in the second semester."]
+      },
+
+      {
+        code: "MA 201", title: "Algebra 1", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; Algebra 8 is equivalent when the final grade is 75+",
+        overview: "A transition into high school mathematics covering rational and irrational numbers, inequalities, functions, polynomials, systems of equations, and structured algebraic problem solving.",
+        topics: ["Rational numbers", "Irrational numbers", "Inequalities", "Functions", "Polynomials", "Systems of equations"],
+        notes: ["Students need 3.0 total Mathematics credits for graduation."]
+      },
+      {
+        code: "MA 202", title: "Geometry", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Algebra 8 or completed Algebra 1",
+        overview: "Students apply deductive proof to geometric figures and study plane and solid geometry, surface area, volume, basic trigonometry, equations of lines, and transformations in the coordinate plane.",
+        topics: ["Deductive proofs", "Plane geometry", "Solid geometry", "Surface area", "Volume", "Basic trigonometry", "Transformations"],
+        notes: ["A separate accelerated Summer Geometry option may be available to qualified students."]
+      },
+      {
+        code: "MA 210", title: "Honors Geometry", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Honors", required: false,
+        prerequisite: "Algebra 1 average of 90+",
+        overview: "An advanced geometry course developing critical thinking through shapes, properties, proof, logical argument, and investigative problem-solving. Standard Geometry topics are studied with additional content and greater depth.",
+        topics: ["Geometric proof", "Inductive reasoning", "Deductive reasoning", "Shapes and properties", "Logical argument", "Advanced problem solving"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "MA 203", title: "Algebra 2", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Algebra 8 or completed Algebra 1",
+        overview: "A broad algebra course preparing students for university study and further mathematics. Students explore linear algebra, quadratics, polynomials, radicals, rational functions, exponential and logarithmic functions, sequences, conics, and trigonometry.",
+        topics: ["Linear algebra", "Quadratics", "Polynomials", "Radical functions", "Logarithms", "Sequences and series", "Trigonometry"],
+        notes: ["Students need 3.0 total Mathematics credits for graduation."]
+      },
+      {
+        code: "MA 204", title: "Honors Algebra 2", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Honors", required: false,
+        prerequisite: "Algebra 1 or Geometry average of 90+, or Honors Geometry average of 87+ in the most recent course",
+        overview: "An advanced Algebra 2 course for students preparing for technical fields. It covers the standard curriculum with increased pace, rigour, breadth, and depth.",
+        topics: ["Advanced algebra", "Quadratics", "Polynomial functions", "Rational functions", "Logarithms", "Conic sections", "Trigonometry"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "MA 205", title: "Pre-Calculus", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Geometry and Algebra 2",
+        overview: "Preparation for Calculus through trigonometry, discrete mathematics, limits, relations, functions, graphing, and an introduction to calculus. Applications and graphing technology are emphasised.",
+        topics: ["Trigonometry", "Discrete mathematics", "Limits", "Relations", "Functions", "Graphing", "Introduction to calculus"],
+        notes: ["A graphing calculator is required."]
+      },
+      {
+        code: "MA 207", title: "Honors Pre-Calculus", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Honors", required: false,
+        prerequisite: "Geometry and Algebra 2 average of 90+, or Honors Algebra 2 and Summer Geometry average of 87+",
+        overview: "A faster-paced preparation for AP Calculus AB or BC. Students study the Pre-Calculus curriculum with deeper non-calculator reasoning and reduced dependence on graphing technology.",
+        topics: ["Advanced trigonometry", "Functions", "Limits", "Analytical reasoning", "Non-calculator methods", "Calculus preparation"],
+        notes: ["A graphing calculator is required.", "Uses the Honors GPA scale."]
+      },
+      {
+        code: "MA 208", title: "Honors Calculus", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Pre-Calculus average of 82+ or Honors Pre-Calculus average of 75+",
+        overview: "A non-AP calculus course for students pursuing higher mathematics or technical fields. It covers core calculus topics at a pace designed for mastery, with emphasis on calculation and problem solving.",
+        topics: ["Functions", "Graphs", "Limits", "Derivatives", "Integrals", "Integration", "Problem solving"],
+        notes: ["Uses the Honors GPA scale but does not award AP credit."]
+      },
+      {
+        code: "MA 206", title: "AP Calculus AB/BC", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "AB: Pre-Calculus 85+ or Honors Pre-Calculus 82+. BC: Pre-Calculus 90+, Honors Pre-Calculus 87+, or completed AP Calculus AB",
+        overview: "College-level calculus for students preparing for technical study. AB covers functions, limits, derivatives, integrals, and integration. BC extends the curriculum through sequences, series, convergence, improper integrals, polar curves, and related topics.",
+        topics: ["Limits", "Derivatives", "Integrals", "Differential equations", "Sequences and series", "Polar graphs", "AP exam preparation"],
+        notes: ["AB and BC placement depends on prerequisite performance.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "MA 219", title: "Statistics", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Algebra 1 and Geometry",
+        overview: "An introduction to collecting, analysing, modelling, and drawing conclusions from data through experimentation, probability, simulation, estimation, and statistical significance.",
+        topics: ["Exploring data", "Data modelling", "Sampling", "Experimentation", "Probability", "Simulation", "Statistical inference"],
+        notes: ["This is the non-AP Statistics course."]
+      },
+      {
+        code: "MA 209", title: "AP Statistics", category: "Mathematics",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "Completed Algebra 2 and Geometry",
+        overview: "An entry-level college statistics course covering data analysis, study design, probability, simulation, population estimation, hypothesis testing, and evidence-based conclusions.",
+        topics: ["Exploring data", "Study design", "Sampling", "Probability", "Simulation", "Confidence intervals", "Hypothesis testing"],
+        notes: ["A graphing calculator is required.", "AP exam participation and ICS AP policies apply."]
+      },
+
+      {
+        code: "SC 301", title: "Intro to Chemistry and Physics", category: "Science",
+        credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A laboratory-based foundation for upper-level science. Students investigate matter, energy, chemistry, and physics through hands-on inquiry, scientific reasoning, and problem-solving activities.",
+        topics: ["Matter", "Energy", "Introductory chemistry", "Introductory physics", "Laboratory inquiry", "Scientific problem solving"],
+        notes: ["Also known as ICP."]
+      },
+      {
+        code: "SC 309", title: "Biology", category: "Science",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "ICP completed in Grade 8 or Grade 9",
+        overview: "A broad introduction to biology with an emphasis on cellular life as the foundation of the discipline. Students also explore microbiology, botany, zoology, ecology, and biological diversity.",
+        topics: ["Cell biology", "Microbiology", "Botany", "Zoology", "Ecology", "Biological diversity"],
+        notes: ["Laboratory science taken at ICS."]
+      },
+      {
+        code: "SC 308", title: "Human Anatomy and Physiology", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Biology",
+        overview: "A rigorous examination of the structure and function of the human body. Students study twelve major body systems, normal physiology, diseases and disorders, and complete hands-on labs including five dissections.",
+        topics: ["Human anatomy", "Physiology", "Body systems", "Pathology", "Disease", "Dissection", "Health sciences"],
+        notes: ["Taught concurrently with Honors Anatomy and Physiology.", "A curved grading scale applies to the standard section."]
+      },
+      {
+        code: "SC 321", title: "Honors Human Anatomy and Physiology", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Biology average of 90+",
+        overview: "An in-depth, fast-paced study of the human body's structure, function, and pathology. Honors students complete detailed study, five dissections, interactive labs, and advanced analysis of complex physiological concepts.",
+        topics: ["Advanced anatomy", "Physiology", "Pathology", "Twelve body systems", "Dissection", "Critical analysis", "Health sciences"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "SC 307", title: "AP Biology", category: "Science",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "Biology average of 85+",
+        overview: "An introductory college-level biology course built around inquiry-based investigations. Students study evolution, cellular processes, energy, communication, genetics, information transfer, ecology, and biological interactions.",
+        topics: ["Evolution", "Cellular processes", "Energy", "Genetics", "Information transfer", "Ecology", "Inquiry-based labs"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SC 303", title: "Chemistry", category: "Science",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Algebra 2 or Honors Algebra 2, completed or taken concurrently",
+        overview: "A conceptual chemistry course covering scientific methods, chemical energy and change, the periodic table, atomic structure, chemical reactions, and phases of matter.",
+        topics: ["Scientific method", "Atomic structure", "Periodic table", "Chemical reactions", "Energy changes", "Phases of matter"],
+        notes: ["Laboratory science taken at ICS."]
+      },
+      {
+        code: "SC 304", title: "AP Chemistry", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Chemistry 85+ and Algebra 2 85+, or Honors Algebra 2 82+",
+        overview: "A college-level general chemistry course developing deep conceptual understanding and competence in chemical problem solving. Students use a college textbook and complete an extensive laboratory programme.",
+        topics: ["Atomic theory", "Chemical reactions", "Stoichiometry", "Thermodynamics", "Equilibrium", "Chemical problem solving", "Laboratory work"],
+        notes: ["Some labs may continue after school until approximately 3:00 p.m.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SC 312", title: "Astronomy", category: "Science",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Algebra 1",
+        overview: "A mathematical introduction to astronomy examining its history, observational tools, the solar system, stellar birth and death, relativity, and the structure of the universe.",
+        topics: ["History of astronomy", "Astronomical tools", "Solar system", "Stars", "Relativity", "Structure of the universe"],
+        notes: ["Usually offered in the first semester."]
+      },
+      {
+        code: "SC 311", title: "Geology", category: "Science",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Algebra 1",
+        overview: "An introduction to geological science, including minerals, maps, rocks, volcanoes, weathering, soils, sedimentation, geologic time, glaciers, earthquakes, plate tectonics, and Thailand's geology.",
+        topics: ["Minerals", "Rock formation", "Volcanoes", "Geologic time", "Earthquakes", "Plate tectonics", "Thailand geology"],
+        notes: ["Usually offered in the second semester."]
+      },
+      {
+        code: "SC 314", title: "Conceptual Physics", category: "Science",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "ICP and Algebra 2, completed or taken concurrently",
+        overview: "An introductory laboratory physics course emphasising conceptual understanding and scientific process skills. Students investigate mechanics, energy, circuits, electrostatics, harmonic motion, waves, and sound.",
+        topics: ["Kinematics", "Newton's laws", "Work and energy", "Momentum", "Circular motion", "Electricity", "Waves and sound"],
+        notes: ["Laboratory science taken at ICS."]
+      },
+      {
+        code: "SC 315", title: "AP Physics 1", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Conceptual Physics average of 85+ and Pre-Calculus completed or taken concurrently",
+        overview: "The equivalent of a first-semester college algebra-based physics course. Students study motion, forces, energy, momentum, rotation, torque, circular motion, and harmonic motion.",
+        topics: ["Kinematics", "Dynamics", "Forces", "Energy", "Momentum", "Rotational dynamics", "Simple harmonic motion"],
+        notes: ["Uses a college-level textbook.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SC 316", title: "AP Physics 2", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Conceptual Physics average of 85+ and Pre-Calculus completed or taken concurrently",
+        overview: "The equivalent of a second-semester college algebra-based physics course. Students study fluids, thermodynamics, electricity, circuits, magnetism, optics, quantum physics, and nuclear physics.",
+        topics: ["Fluids", "Thermodynamics", "Electrostatics", "Circuits", "Electromagnetism", "Optics", "Quantum and nuclear physics"],
+        notes: ["Uses a college-level textbook.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SC 317", title: "Forensics", category: "Science",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "ICP completed in Grade 8 or Grade 9",
+        overview: "An inquiry-rich laboratory course applying biology, chemistry, and physics to crime investigation. Students practise evidence-based reasoning, laboratory technique, collaboration, and analytical problem solving.",
+        topics: ["Crime-scene science", "Evidence analysis", "Biology", "Chemistry", "Physics", "Laboratory skills", "Analytical reasoning"],
+        notes: ["One-semester science elective."]
+      },
+      {
+        code: "SC 320", title: "AP Environmental Science", category: "Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Any two non-concurrent laboratory sciences, such as Biology, Chemistry, Physics, or Anatomy",
+        overview: "An interdisciplinary college-level environmental science course combining geology, biology, chemistry, environmental studies, and geometry. Students investigate natural systems, environmental problems, and practical solutions.",
+        topics: ["Ecosystems", "Geology", "Environmental change", "Human impacts", "Resource management", "Scientific analysis", "Outdoor laboratories"],
+        notes: ["Includes significant outdoor laboratory work.", "AP exam participation and ICS AP policies apply."]
+      },
+
+      {
+        code: "SS 401", title: "World Geography", category: "Social Studies",
+        credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: true,
+        prerequisite: "None",
+        overview: "A study of physical and human geography through the themes of location, place, movement, regions, and human-environment interaction. Students analyse maps, charts, graphs, data, and global regions.",
+        topics: ["Physical geography", "Human geography", "World regions", "Map analysis", "Human-environment interaction", "Geographic data"],
+        notes: ["Required Grade 9 Social Studies course."]
+      },
+      {
+        code: "SS 402", title: "Modern Era History", category: "Social Studies",
+        credits: "1.0", semesters: "2", grades: "10–11", level: "Standard", required: true,
+        prerequisite: "World Geography",
+        overview: "A global history course examining major events and trends from the Renaissance to the present. Students investigate political, economic, social, and cultural change and the United States' role in the global community.",
+        topics: ["Renaissance", "Modern world history", "Political change", "Economic change", "Social change", "Global relationships"],
+        notes: ["Required unless replaced by AP World History."]
+      },
+      {
+        code: "SS 411", title: "Sociology", category: "Social Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Modern Era History or AP World History",
+        overview: "An examination of how individuals, groups, and institutions interact to form human societies. Students study culture, social structures, inequality, family, education, politics, economics, religion, media, and sport.",
+        topics: ["Sociological perspectives", "Culture", "Social structures", "Inequality", "Institutions", "Media", "Group behaviour"],
+        notes: ["One-semester Social Studies elective."]
+      },
+      {
+        code: "SS 425", title: "Global Issues", category: "Social Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Modern Era History or AP World History",
+        overview: "Students examine current global issues through the UN Sustainable Development Goals. The course develops research, debate, project management, leadership, and community problem-solving skills.",
+        topics: ["Sustainable Development Goals", "Current events", "Research", "Debate", "Leadership", "Project management", "Community action"],
+        notes: ["One-semester Social Studies elective."]
+      },
+      {
+        code: "SS 404", title: "Government", category: "Social Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Modern Era History or AP World History",
+        overview: "A comparative survey of political systems and structures, including those of the United States and Thailand. Current events, research, discussion, and projects connect political theory to real-world challenges.",
+        topics: ["Political systems", "Comparative government", "United States government", "Thai government", "Current events", "Political power"],
+        notes: ["One-semester Social Studies elective."]
+      },
+      {
+        code: "SS 406", title: "AP World History: Modern", category: "Social Studies",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: true,
+        prerequisite: "World Geography 85+ or another 1.0-credit Social Studies course average of 85+; Grade 12 students must have completed Modern Era History",
+        overview: "A college-level investigation of global developments from 1200 to the present. Students analyse primary and secondary sources, develop historical arguments, make connections, and reason about comparison, causation, continuity, and change.",
+        topics: ["World history since 1200", "Source analysis", "Historical argument", "Causation", "Continuity and change", "Governance", "Economic systems"],
+        notes: ["May satisfy the Modern Era History requirement.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SS 408", title: "AP Psychology", category: "Social Studies",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "AP World History 82+ or Modern Era History 85+; priority is given to Grade 11",
+        overview: "A scientific study of behaviour and mental processes. Students examine psychological approaches and subfields, design experiments, consider research ethics, and apply scientific critical thinking to social science.",
+        topics: ["Behaviour", "Mental processes", "Psychological perspectives", "Experimental design", "Research ethics", "Scientific reasoning"],
+        notes: ["Demanding independent reading and self-guided note-taking are expected.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "SS 407", title: "AP Comparative Government and Politics", category: "Social Studies",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Modern Era History or AP World History; previous Social Studies average of 85+, or 80+ in AP; priority is given to Grade 12",
+        overview: "A comparative study of political concepts, systems, and relationships through China, the United Kingdom, Mexico, Nigeria, Russia, and Iran. Students connect abstract political concepts to concrete national examples.",
+        topics: ["Comparative politics", "China", "United Kingdom", "Mexico", "Nigeria", "Russia", "Iran"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "BU 105", title: "AP Microeconomics", category: "Social Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Honors Algebra 2 average of 82+ or Algebra 2 average of 85+",
+        overview: "An introductory college-level course examining individual economic decision-makers, scarcity, markets, costs and benefits, production, firm behaviour, market inefficiency, and public policy.",
+        topics: ["Scarcity", "Markets", "Marginal analysis", "Production", "Firm behaviour", "Market failure", "Public policy"],
+        notes: ["One-semester AP course.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "BU 106", title: "AP Macroeconomics", category: "Social Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Honors Algebra 2 average of 82+ or Algebra 2 average of 85+",
+        overview: "An introductory college-level course examining the economy as a whole through economic measurements, markets, macroeconomic models, fiscal policy, monetary policy, and analysis of economic outcomes.",
+        topics: ["Economic indicators", "National income", "Macroeconomic models", "Fiscal policy", "Monetary policy", "Economic growth"],
+        notes: ["One-semester AP course.", "AP exam participation and ICS AP policies apply."]
+      },
+
+      {
+        code: "BU 100", title: "Business", category: "Business",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An overview of economics, operations, resources, organisational structures, finance, trade, and currencies. Students apply the concepts by designing and developing a business plan.",
+        topics: ["Economics", "Operations", "Business structures", "Finance", "Trade", "Currencies", "Business planning"],
+        notes: ["Recommended before Entrepreneurship and Marketing."]
+      },
+      {
+        code: "BU 104", title: "Entrepreneurship", category: "Business",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Business is recommended",
+        overview: "Students study the competencies needed to start and operate a business through the stages of discovery, planning, resourcing, launch, harvest, and pitching.",
+        topics: ["Opportunity discovery", "Business planning", "Resourcing", "Launch strategy", "Growth and harvest", "Business pitches"],
+        notes: ["Business and Marketing complement this course."]
+      },
+      {
+        code: "BU 101", title: "Marketing", category: "Business",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Business and Entrepreneurship are recommended",
+        overview: "Students study marketing foundations, communication, content production, and marketing tactics. During the year they write and produce material for the Students Incorporated podcast.",
+        topics: ["Marketing principles", "Communication", "Content creation", "Podcast production", "Marketing tactics", "Business media"],
+        notes: ["Marketing Design Studio is a recommended complementary course."]
+      },
+      {
+        code: "BU 102", title: "Marketing 2", category: "Business",
+        credits: "1.0", semesters: "2", grades: "12", level: "Standard", required: false,
+        prerequisite: "Marketing and teacher approval",
+        overview: "An advanced continuation of Marketing. Students investigate more complex strategies and techniques while strengthening content creation, production, and analysis through the Students Incorporated podcast.",
+        topics: ["Advanced marketing", "Strategy", "Content production", "Podcasting", "Business communication", "Campaign analysis"],
+        notes: ["Teacher approval is required."]
+      },
+      {
+        code: "FA 577", title: "Marketing Design Studio", category: "Business",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Intermediate 2D Design; Digital Media is recommended",
+        overview: "An advanced applied design course connecting 2D design to graphic design and business communication. Students create a company, brand identity, and visual communication strategy while practising professional design software and workflows.",
+        topics: ["Graphic design", "Brand identity", "Visual communication", "Design software", "Business briefs", "Creative problem solving"],
+        notes: ["Also counts as a Fine Arts course."]
+      },
+      {
+        code: "BU 111", title: "Personal Finance and Investing", category: "Business",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Algebra 2",
+        overview: "A practical examination of saving, investing, intentional financial planning, debt, equity, insurance, credit, student loans, housing, asset classes, risk, and long-term decision-making.",
+        topics: ["Saving", "Investing", "Debt and equity", "Insurance", "Credit", "Housing", "Asset classes"],
+        notes: ["One-semester Business elective."]
+      },
+      {
+        code: "BU 103", title: "Accounting", category: "Business",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
+        prerequisite: "Algebra 2",
+        overview: "An introduction to accounting, finance, economics, and management. Students study financial statements, the time value of money, quantitative methods, macroeconomics, corporate finance, NPV, and IRR.",
+        topics: ["Financial statements", "Accounting", "Time value of money", "Quantitative methods", "Corporate finance", "NPV", "IRR"],
+        notes: ["Designed for future business students, employees, and entrepreneurs."]
+      },
+
+      {
+        code: "CT 701", title: "Applied Technologies", category: "Computer Science",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A survey of technologies used in the digital economy and society, including hardware, software, mobile applications, websites, artificial intelligence, data science, and responsible digital citizenship.",
+        topics: ["Hardware", "Software", "Mobile apps", "Websites", "Artificial intelligence", "Data science", "Digital citizenship"],
+        notes: ["Can contribute toward the 1.0 Computer Science graduation requirement."]
+      },
+      {
+        code: "CT 702", title: "Digital Media", category: "Computer Science",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A hands-on digital content course covering vector graphics, raster graphics, audio, and video using industry-standard creative software.",
+        topics: ["Vector graphics", "Raster graphics", "Audio production", "Video production", "Creative software", "Digital content"],
+        notes: ["Can contribute toward the 1.0 Computer Science graduation requirement."]
+      },
+      {
+        code: "CT 703", title: "Foundations of Web Design and Programming", category: "Computer Science",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; Grade 9 students may use Grade 8 Robotics as preparation",
+        overview: "An introduction to algorithms, loops, problem solving, web standards, planning, website evaluation, colour theory, layout, and usability. Students create functional webpages with HTML, CSS, and JavaScript.",
+        topics: ["Algorithms", "Programming loops", "HTML", "CSS", "JavaScript", "Web standards", "Usability"],
+        notes: ["Can contribute toward the 1.0 Computer Science graduation requirement."]
+      },
+      {
+        code: "CT 707", title: "Robotics Engineering", category: "Computer Science",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; Grade 9 students may use Grade 8 Robotics as preparation",
+        overview: "Students design, build, program, test, and repair robotic systems using VEX V5 and VEXcode. The course combines mechanisms, intelligent control, sensors, mechanical design, programming, teamwork, and competition.",
+        topics: ["VEX V5", "VEXcode", "Robot mechanisms", "Sensors", "Mechanical design", "Programming", "Engineering teamwork"],
+        notes: ["Class size is limited to 10 students."]
+      },
+      {
+        code: "CT 708", title: "Database Concepts", category: "Computer Science",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An introduction to relational database management, data modelling, entity-relationship diagrams, SQL, and MySQL. Project-based activities require students to design, implement, and demonstrate database solutions.",
+        topics: ["Relational databases", "DBMS", "Data modelling", "ER diagrams", "SQL", "MySQL", "Database projects"],
+        notes: ["Suitable for both computer science majors and non-majors."]
+      },
+      {
+        code: "CT 710", title: "AP Computer Science A", category: "Computer Science",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "AP Computer Science Principles",
+        overview: "A Java-focused programming course covering problem solving, object-oriented programming, data structures, algorithms, computing ethics, and the design of individual and collaborative software projects.",
+        topics: ["Java", "Object-oriented programming", "Data structures", "Algorithms", "Problem solving", "Computing ethics", "Software projects"],
+        notes: ["Includes more than 50 hours of structured lab experience.", "AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "CT 711", title: "AP Computer Science Principles", category: "Computer Science",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "Algebra 2 average of 85+ or Honors Algebra 2 average of 82+",
+        overview: "A multidisciplinary introduction to computation, creative programming, abstraction, data, algorithms, the internet, cybersecurity, and the global impacts of computing. Students work with Python and Java.",
+        topics: ["Python", "Java", "Algorithms", "Data", "Internet", "Cybersecurity", "Computing impacts"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "CT 714", title: "AP Cybersecurity", category: "Computer Science",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "AP Computer Science Principles",
+        overview: "A college-aligned introduction to cybersecurity covering threats, vulnerabilities, risk management, attacks, and defences across physical spaces, networks, devices, data, and applications.",
+        topics: ["Threats and vulnerabilities", "Risk management", "Network security", "Device security", "Data security", "Application security", "Cybersecurity careers"],
+        notes: ["An AP Career Kickstart course.", "AP exam participation and ICS AP policies apply."]
+      },
+
+      {
+        code: "FA 503", title: "Theatre Arts 1–4", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None for Theatre Arts 1; the previous level is required for progression",
+        overview: "A four-year performance sequence developing confidence, creativity, self-expression, collaboration, acting technique, and knowledge of theatre history. Students perform monologues, reader's theatre, improvisation, and staged work.",
+        topics: ["Acting technique", "Stanislavski", "Laban", "Theatre history", "Improvisation", "Stage performance", "Collaboration"],
+        notes: ["Each year uses different material.", "Theatre Arts 3 and 4 may be taken at Honors level when eligible."]
+      },
+      {
+        code: "FA 503H", title: "Honors Theatre Arts 3–4", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Completion of the previous Theatre Arts level and teacher approval",
+        overview: "Advanced theatre study combining performance with directing, organisational leadership, research, and deeper examination of different approaches to creating theatre.",
+        topics: ["Advanced acting", "Directing", "Theatre research", "Leadership", "Production planning", "Performance"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "FA 515–518", title: "Technical Theatre 1–4", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None for Technical Theatre 1; the previous level is required for progression",
+        overview: "A practical sequence in set and prop construction, lighting, sound, rigging, event management, project management, backstage logistics, and production leadership. Students help operate real ICS productions.",
+        topics: ["Set construction", "Props", "Lighting", "Sound", "Rigging", "Event management", "Backstage operations"],
+        notes: ["Substantial after-school production time is required.", "Levels 3 and 4 may be taken at Honors level when eligible."]
+      },
+      {
+        code: "FA 517–518H", title: "Honors Technical Theatre 3–4", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Completion of previous Technical Theatre levels and teacher approval",
+        overview: "Advanced technical theatre leadership in production design, construction, lighting, sound, rigging, backstage logistics, research, reflection, and team management.",
+        topics: ["Production leadership", "Scenic construction", "Lighting design", "Sound design", "Rigging", "Research", "Team management"],
+        notes: ["Approximately 28–32 hours of on-site production work may be required each semester.", "Uses the Honors GPA scale."]
+      },
+      {
+        code: "FA 519", title: "Honors Stage Manager", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Honors", required: false,
+        prerequisite: "At least one year of FA 516, personal application, and instructor interview",
+        overview: "A selective, immersive stage-management course in which students work closely with directors and actors from early planning through the conclusion of a production.",
+        topics: ["Stage management", "Production planning", "Rehearsal coordination", "Communication", "Leadership", "Live production"],
+        notes: ["Limited availability.", "Uses the Honors GPA scale."]
+      },
+      {
+        code: "FA 505S", title: "Concert Band", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "At least one year of instrumental experience and teacher approval",
+        overview: "An ensemble course developing tone, balance, blend, intonation, rhythmic precision, expression, theory, music history, and transposition through varied concert repertoire.",
+        topics: ["Ensemble performance", "Tone", "Intonation", "Rhythm", "Music theory", "Music history", "Transposition"],
+        notes: ["Performs in at least two formal concerts and may appear at other school or community events."]
+      },
+      {
+        code: "FA 505H", title: "Honors Band", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Audition and teacher approval",
+        overview: "An auditioned ensemble for advanced musicians. Students perform challenging repertoire while studying advanced ensemble technique, theory, history, arranging, improvisation, and solo preparation.",
+        topics: ["Advanced ensemble", "Solo preparation", "Arranging", "Improvisation", "Music theory", "Performance"],
+        notes: ["Grade 10 participation may be approved by the teacher.", "Uses the Honors GPA scale."]
+      },
+      {
+        code: "FA 509S", title: "Concert Orchestra", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "At least one year of instrumental experience and teacher approval",
+        overview: "An ensemble course developing bow technique, tone, intonation, rhythmic precision, expressive playing, theory, and music history through classical, contemporary, and popular repertoire.",
+        topics: ["String technique", "Bow technique", "Tone", "Intonation", "Rhythm", "Music theory", "Ensemble performance"],
+        notes: ["Performs in at least two formal concerts and may appear at community events."]
+      },
+      {
+        code: "FA 509H", title: "Honors Orchestra", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Audition and teacher approval",
+        overview: "An auditioned ensemble for advanced string musicians. Students perform demanding repertoire while refining ensemble skills, music theory, music history, leadership, and solo preparation.",
+        topics: ["Advanced strings", "Ensemble leadership", "Solo preparation", "Music theory", "Music history", "Performance"],
+        notes: ["Grade 10 participation may be approved by the teacher.", "Uses the Honors GPA scale."]
+      },
+      {
+        code: "FA 507", title: "AP Music Theory", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "Ability to read music and completion of a pre-test; prerequisite assignments may be required",
+        overview: "Students develop aural, sight-singing, written, compositional, and analytical skills while examining harmony, form, voice leading, texture, melodic organisation, and the materials of common-practice music.",
+        topics: ["Aural skills", "Sight-singing", "Harmony", "Composition", "Voice leading", "Musical form", "Roman numeral analysis"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "FA 501", title: "Intro Art and Design", category: "Fine Arts",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An introductory studio course using both two-dimensional and three-dimensional media. Students practise planning, creating, refining, and reflecting while learning the foundations of the art-making process.",
+        topics: ["2D media", "3D media", "Planning", "Creating", "Refining", "Reflection", "Studio practice"],
+        notes: ["The Grade 8 equivalent may serve as a prerequisite for intermediate courses."]
+      },
+      {
+        code: "FA 520", title: "Intermediate Drawing and Painting", category: "Fine Arts",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Intro Art and Design or the Middle School equivalent",
+        overview: "A studio course focused on observational drawing, mark-making, composition, and the elements and principles of design using pencil, charcoal, watercolour, and acrylic paint.",
+        topics: ["Observational drawing", "Mark-making", "Pencil", "Charcoal", "Watercolour", "Acrylic painting", "Critique"],
+        notes: ["Students develop art vocabulary and participate in classroom critiques."]
+      },
+      {
+        code: "FA 521", title: "Intermediate 2D Design", category: "Fine Arts",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Intro Art and Design or the Middle School equivalent",
+        overview: "Students explore composition and spatial design through drawing, painting, digital imagery, printmaking, photography, and critique.",
+        topics: ["Composition", "Drawing", "Painting", "Digital imagery", "Printmaking", "Photography", "Critique"],
+        notes: ["Required before Marketing Design Studio."]
+      },
+      {
+        code: "FA 522", title: "Intermediate 3D Design", category: "Fine Arts",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Intro Art and Design or the Middle School equivalent",
+        overview: "A three-dimensional design course exploring form, texture, space, sculpture, ceramics, industrial design, found objects, scale, usability, and the experience of physical space.",
+        topics: ["Sculpture", "Ceramics", "Industrial design", "Found objects", "Form and texture", "Scale", "Spatial design"],
+        notes: ["Students develop art vocabulary and participate in classroom critiques."]
+      },
+      {
+        code: "FA 587", title: "Advanced Art Studio", category: "Fine Arts",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Two intermediate-level art courses and an application",
+        overview: "A repeatable, self-directed studio course. Students propose an individual plan of study and pursue advanced materials, processes, research, experimentation, revision, critique, and written reflection.",
+        topics: ["Independent studio work", "Project proposals", "Research", "Experimentation", "Advanced techniques", "Critique", "Reflection"],
+        notes: ["Admission is by application."]
+      },
+      {
+        code: "FA 523", title: "AP Art and Design Studio", category: "Fine Arts",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Average of 85+ in three high school art courses, application, and final teacher approval",
+        overview: "An inquiry-based college foundation course in which students conduct a sustained investigation of materials, processes, and ideas and develop a portfolio for submission to the College Board.",
+        topics: ["Sustained investigation", "Portfolio development", "Inquiry", "Experimentation", "Revision", "Communication", "Reflection"],
+        notes: ["The course may be repeated.", "AP portfolio submission and ICS AP policies apply."]
+      },
+
+      {
+        code: "FL 601", title: "Spanish 1", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An introductory course developing elementary listening, speaking, reading, and writing through pronunciation, essential vocabulary, common phrases, and foundational grammar.",
+        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Speaking", "Reading", "Writing"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 602", title: "Spanish 2", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Spanish 1 or the Grade 8 equivalent",
+        overview: "A continuation of Spanish 1 with increased communication, contextual vocabulary, present tense mastery, preterite and imperfect tenses, and an introduction to the subjunctive.",
+        topics: ["Conversation", "Contextual vocabulary", "Present tense", "Preterite", "Imperfect", "Subjunctive", "Four language skills"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 603", title: "Honors Spanish 3", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "Spanish 2 average of 90+ and teacher examination",
+        overview: "An advanced language course requiring independent vocabulary development and communication through recordings, essays, projects, presentations, and regular classroom interaction.",
+        topics: ["Advanced vocabulary", "Conversation", "Video recording", "Essays", "Projects", "Presentations", "Independent learning"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "FL 604", title: "AP Spanish", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "12", level: "AP", required: false,
+        prerequisite: "Honors Spanish 3 average of 82+ and teacher examination",
+        overview: "A university-level course conducted almost entirely in Spanish. Students prepare for the AP exam through formal and informal email, directed conversation, reading and listening comprehension, cultural comparison, and source-based analytical writing.",
+        topics: ["Spanish immersion", "Formal email", "Conversation", "Listening comprehension", "Cultural comparison", "Analytical essays", "AP exam preparation"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "FL 631", title: "French 1", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An introductory French course developing foundational speaking, vocabulary, reading, writing, listening, pronunciation, and cultural understanding.",
+        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Reading", "Writing", "French culture"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 632", title: "French 2", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "French 1 or the Grade 8 equivalent; instructor recommendation",
+        overview: "A continuation of introductory French with expanding vocabulary, grammar, speaking, reading, writing, listening, and cultural communication.",
+        topics: ["Intermediate vocabulary", "Grammar", "Conversation", "Listening", "Reading", "Writing", "Culture"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 633", title: "Honors French 3", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
+        prerequisite: "French 2 average of 90+ and teacher examination",
+        overview: "An advanced French course developing higher-level speaking, vocabulary, writing, reading, listening, grammar, and cultural communication.",
+        topics: ["Advanced French", "Speaking", "Vocabulary", "Writing", "Reading", "Grammar", "Culture"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "FL 634", title: "AP French", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
+        prerequisite: "Honors French 3 average of 82+ and teacher examination, or teacher approval",
+        overview: "An advanced language course with discussion primarily in French. Students study contextual vocabulary, literary excerpts, cultural concepts, composition, reading, writing, and advanced grammar.",
+        topics: ["French immersion", "Advanced reading", "Composition", "Literary analysis", "Culture", "Advanced grammar", "AP exam preparation"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "FL 621", title: "Mandarin 1", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None; new students should arrange a placement assessment",
+        overview: "An introductory Mandarin course developing foundational speaking, vocabulary, listening, reading, character recognition, and writing.",
+        topics: ["Pronunciation", "Speaking", "Vocabulary", "Listening", "Characters", "Reading", "Writing"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 622", title: "Mandarin 2", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Mandarin 1 or the Grade 8 equivalent; instructor recommendation",
+        overview: "A continuation of Mandarin 1, extending communication, vocabulary, listening, reading, character knowledge, and writing.",
+        topics: ["Conversation", "Vocabulary", "Listening", "Reading", "Character writing", "Grammar", "Culture"],
+        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+      },
+      {
+        code: "FL 623", title: "Honors Mandarin 3", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Honors", required: false,
+        prerequisite: "Mandarin 2 average of 90+ and teacher examination",
+        overview: "An advanced Mandarin course developing higher-level speaking, vocabulary, listening, reading, writing, and communication.",
+        topics: ["Advanced Mandarin", "Speaking", "Vocabulary", "Listening", "Reading", "Writing", "Culture"],
+        notes: ["Uses the Honors GPA scale."]
+      },
+      {
+        code: "FL 624", title: "AP Mandarin", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
+        prerequisite: "Honors Mandarin 3 average of 82+ and teacher examination",
+        overview: "An advanced course conducted primarily in Mandarin. Students develop contextual vocabulary, advanced reading, discussion, cultural understanding, composition, and grammar for the AP examination.",
+        topics: ["Mandarin immersion", "Advanced reading", "Discussion", "Culture", "Composition", "Grammar", "AP exam preparation"],
+        notes: ["AP exam participation and ICS AP policies apply."]
+      },
+      {
+        code: "FL 411", title: "Thai Language Speaking", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "International, non-Thai students only; placement depends on speaking ability and teacher recommendation",
+        overview: "A course for students with limited Thai speaking ability. Students practise everyday conversation, build practical vocabulary, and begin studying the Thai alphabet to read simple words and sentences.",
+        topics: ["Thai conversation", "Practical vocabulary", "Pronunciation", "Thai alphabet", "Basic reading", "Cultural communication"],
+        notes: ["Available only to international, non-Thai students."]
+      },
+      {
+        code: "FL 412/414/415", title: "Thai Language Writing 1–3", category: "Foreign Language",
+        credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Thai Language Speaking or instructor approval; international, non-Thai students only",
+        overview: "A personalised progression focused on reading and writing Thai. Instruction is adapted to each student's existing language ability.",
+        topics: ["Thai reading", "Thai writing", "Vocabulary", "Grammar", "Literacy development", "Personalised instruction"],
+        notes: ["Available only to international, non-Thai students."]
+      },
+
+      {
+        code: "FA 502", title: "Speech", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A practical communication course developing vocal delivery, body language, eye contact, audience awareness, persuasion, inspiration, monologue, interpretation, storytelling, group speaking, debate, and argumentation.",
+        topics: ["Public speaking", "Vocal delivery", "Body language", "Persuasion", "Storytelling", "Debate", "Argumentation"],
+        notes: ["May be taken only once."]
+      },
+      {
+        code: "MC 408", title: "Teacher Aide", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Counsellor and teacher approval",
+        overview: "A service-focused course in which students assist teachers or office staff while developing responsibility, organisation, word processing, inventory, copying, classroom support, and workplace skills.",
+        topics: ["Service", "Workplace responsibility", "Organisation", "Office support", "Classroom assistance", "Communication"],
+        notes: ["Teacher Aide may be repeated for a maximum of two semesters.", "The TA Links option requires an application and two teacher recommendations."]
+      },
+      {
+        code: "MC 901", title: "Yearbook", category: "Electives",
+        credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "Students plan and produce the school yearbook while developing photography, graphic design, advertising, sales, copywriting, editing, teamwork, and leadership skills.",
+        topics: ["Photography", "Graphic design", "Copywriting", "Editing", "Advertising", "Sales", "Leadership"],
+        notes: ["The course may be repeated.", "Class size is limited."]
+      },
+      {
+        code: "MC 407", title: "Guided Studies", category: "Electives",
+        credits: "0.0", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A supervised study block with no assignments, grade, or course credit. Students use the time for work and test preparation in other courses.",
+        topics: ["Independent study", "Assignment completion", "Test preparation", "Time management"],
+        notes: ["Attendance and check-in are mandatory.", "The course does not appear for credit on the report card or transcript."]
+      },
+      {
+        code: "MC 405", title: "Academic Studies", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "Academic probation or instructor referral",
+        overview: "A supported academic work period in which students complete assignments and develop study habits with assistance from a Learning Support instructor.",
+        topics: ["Study skills", "Assignment support", "Organisation", "Time management", "Learning support"],
+        notes: ["Attendance is required."]
+      },
+      {
+        code: "CP 412", title: "Senior Transition", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A structured course helping seniors prepare emotionally, spiritually, and practically for university, work, independence, and emerging adulthood after high school.",
+        topics: ["Emerging adulthood", "Transition theory", "University preparation", "Practical independence", "Emotional preparation", "Spiritual preparation"],
+        notes: ["Available only to Grade 12 students."]
+      },
+      {
+        code: "FL 614", title: "Thai Language 1", category: "Electives",
+        credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: true,
+        prerequisite: "Thai national status",
+        overview: "A Grade 9 Thai language course developing listening, speaking, reading, writing, literature, grammar, public communication, reports, essays, summaries, formal correspondence, analysis, and creative expression.",
+        topics: ["Thai language", "Literature", "Grammar", "Public speaking", "Essay writing", "Critical reading", "Creative writing"],
+        notes: ["Required for Thai citizens without dual citizenship."]
+      },
+      {
+        code: "FL 616", title: "Thai Language 2", category: "Electives",
+        credits: "1.0", semesters: "2", grades: "10", level: "Standard", required: true,
+        prerequisite: "Thai national status",
+        overview: "A Grade 10 course strengthening communication through stories, news, media, Thai culture, Rattanakosin history, critical reading, essay writing, and public speaking.",
+        topics: ["Thai communication", "Rattanakosin history", "Thai culture", "Reading comprehension", "Essay writing", "Public speaking"],
+        notes: ["Required for Thai citizens without dual citizenship."]
+      },
+      {
+        code: "FL 618", title: "Thai Language 3", category: "Electives",
+        credits: "1.0", semesters: "2", grades: "11", level: "Standard", required: true,
+        prerequisite: "Thai national status",
+        overview: "An advanced Grade 11 course developing precise listening, speaking, reading, and writing through complex texts, critical analysis, appropriate language use, and appreciation of Thai language and literature.",
+        topics: ["Complex texts", "Critical analysis", "Formal Thai", "Speaking", "Reading", "Writing", "Thai literature"],
+        notes: ["Required for Thai citizens without dual citizenship."]
+      },
+      {
+        code: "FL 620", title: "Thai Language 4", category: "Electives",
+        credits: "1.0", semesters: "2", grades: "12", level: "Standard", required: true,
+        prerequisite: "Thai national status",
+        overview: "A Grade 12 course strengthening clear Thai communication, literature, history, cultural understanding, presentations, self-discovery, critical thinking, and effective expression.",
+        topics: ["Advanced Thai", "Literature", "History", "Culture", "Presentations", "Critical thinking", "Communication"],
+        notes: ["Required for Thai citizens without dual citizenship."]
+      },
+      {
+        code: "SC 318", title: "Engineering Design Foundations", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Geometry",
+        overview: "A hands-on engineering course developing critical and creative problem solving through drafting, 3D printing, laser printing, programming, electrical circuit analysis, and product design.",
+        topics: ["Engineering design", "Drafting", "3D printing", "Laser printing", "Programming", "Electrical circuits", "Product design"],
+        notes: ["May be repeated and may be taken for one or two semesters."]
+      },
+      {
+        code: "SC 319", title: "Honors Engineering Design Applications", category: "Electives",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Honors", required: false,
+        prerequisite: "Engineering Design Foundations",
+        overview: "An advanced project-based course in which students identify real campus problems, propose engineering solutions, gather feedback, revise designs, build products, and reflect on results.",
+        topics: ["Applied engineering", "Community interviews", "Problem identification", "Prototyping", "Product development", "User feedback", "Reflection"],
+        notes: ["The course may be repeated.", "Uses the Honors GPA scale."]
+      },
+
+      {
+        code: "PE 810", title: "Team Sports", category: "Physical Education",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "An introduction to team sports, basic rules, movement skills, warming up, cooling down, and individual SMART goals through activities such as football, basketball, softball, volleyball, and handball.",
+        topics: ["Team sports", "Rules and strategy", "Throwing and catching", "Dribbling", "Passing", "Warm-up and cool-down", "SMART goals"],
+        notes: ["The course may be repeated."]
+      },
+      {
+        code: "PE 819", title: "Target and Leisure Games", category: "Physical Education",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A low-pressure physical education course using target and leisure games to improve accuracy, coordination, strategy, teamwork, listening, communication, and relationship building.",
+        topics: ["Target games", "Leisure games", "Accuracy", "Coordination", "Strategy", "Teamwork", "Game design"],
+        notes: ["Students design an original leisure or target game.", "The course may be repeated."]
+      },
+      {
+        code: "PE 811", title: "Personal Fitness", category: "Physical Education",
+        credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
+        prerequisite: "None",
+        overview: "A holistic fitness course covering aerobic and body-weight exercise, nutrition, healthy lifestyles, workout design, leadership, organisation, and short- and long-term goal setting.",
+        topics: ["Aerobic fitness", "Body-weight exercise", "Nutrition", "Workout planning", "Leadership", "Goal setting", "Healthy lifestyle"],
+        notes: ["Students design and lead individualised fitness plans.", "The course may be repeated."]
+      },
+      {
+        code: "PE 817", title: "Lifeguarding", category: "Physical Education",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Basic swimming skills and instructor recommendation",
+        overview: "An entry-level lifeguarding course developing the knowledge and skills to prevent, recognise, and respond to aquatic emergencies and provide initial care until emergency services arrive.",
+        topics: ["Water safety", "Emergency recognition", "Aquatic rescue", "CPR", "First aid", "Emergency response"],
+        notes: ["Successful students receive Lifeguarding, CPR, and First Aid certification."]
+      },
+      {
+        code: "PE 835", title: "Aquatics Leadership and Instruction", category: "Physical Education",
+        credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
+        prerequisite: "Basic swimming skills and instructor recommendation",
+        overview: "Training in safe and effective swim instruction for learners of different ages and ability levels, including parent-child aquatics, preschool aquatics, Learn-to-Swim levels, adult swim, and private lessons.",
+        topics: ["Swim instruction", "Water safety", "Lesson planning", "Child aquatics", "Adult swimming", "Leadership", "Skill assessment"],
+        notes: ["Designed to prepare students to teach recreational swimmers."]
+      },
+
+      {
+        code: "SS 410", title: "Judeo-Christian History and Literature 1", category: "Religious Studies",
+        credits: "0.5", semesters: "1", grades: "10–11", level: "Standard", required: true,
+        prerequisite: "None",
+        overview: "A survey of Jewish history leading to the birth of Christ. Students use the NIV Old Testament to examine God's relationship with the Jewish people and discuss its relevance today.",
+        topics: ["Jewish history", "Old Testament", "Biblical literature", "Covenant", "Historical context", "Contemporary relevance"],
+        notes: ["Also known as JCHL 1.", "Required Religious Studies course, normally taken in Grade 10."]
+      },
+      {
+        code: "SS 420", title: "Judeo-Christian History and Literature 2", category: "Religious Studies",
+        credits: "0.5", semesters: "1", grades: "10–11", level: "Standard", required: true,
+        prerequisite: "JCHL 1",
+        overview: "A survey of Christianity beginning with the period before the birth of Jesus and continuing through the writings of his disciples. Students examine the New Testament, prophecy, Jesus' life, and Christian history.",
+        topics: ["Christian history", "New Testament", "Jesus", "Biblical prophecy", "Disciples", "Historical context"],
+        notes: ["Also known as JCHL 2.", "Required Religious Studies course, normally taken in Grade 10."]
+      },
+      {
+        code: "SS 415", title: "World Religions", category: "Religious Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: true,
+        prerequisite: "JCHL 1 and JCHL 2",
+        overview: "A comparative introduction to Buddhism, Christianity, Hinduism, Islam, Judaism, and Sikhism, focusing on each tradition's core teachings and worldview in the modern world.",
+        topics: ["Buddhism", "Christianity", "Hinduism", "Islam", "Judaism", "Sikhism", "Comparative religion"],
+        notes: ["Required Religious Studies course."]
+      },
+      {
+        code: "SS 409", title: "Philosophy and Worldview", category: "Religious Studies",
+        credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: true,
+        prerequisite: "JCHL 1 and JCHL 2",
+        overview: "An examination of epistemology, ethics, logic, cosmology, ontology, theology, truth, and metaphysical reality. Students analyse major philosophies and begin forming their own responses to deeper questions about life.",
+        topics: ["Epistemology", "Ethics", "Logic", "Cosmology", "Ontology", "Theology", "Worldview analysis"],
+        notes: ["Required Religious Studies course."]
+      }
+    ];
+
+    const icons = {
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>`,
+      grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/></svg>`,
+      credit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+      route: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h2a2 2 0 0 0 2-2V8a2 2 0 0 1 2-2h2"/></svg>`,
+      topics: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="19" r="2" fill="currentColor" stroke="none"/></svg>`,
+      note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h6M9 16h6"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>`,
+      info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>`
+    };
+
+    const nav = document.getElementById("courseNav");
+    const content = document.getElementById("content");
+    const searchInput = document.getElementById("searchInput");
+    const courseCount = document.getElementById("courseCount");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const menuButton = document.getElementById("menuButton");
+    const sidebarClose = document.getElementById("sidebarClose");
+
+    let selectedCode = "";
+    let currentResults = courses;
+
+    function slugify(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    function getLevelClass(level) {
+      return level.toLowerCase();
+    }
+
+    function openSidebar() {
+      sidebar.classList.add("open");
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function renderNavigation(items) {
+      nav.innerHTML = "";
+      courseCount.textContent = `${items.length} ${items.length === 1 ? "course" : "courses"}`;
+
+      const grouped = Object.keys(categoryMeta)
+        .map(category => [category, items.filter(course => course.category === category)])
+        .filter(([, categoryCourses]) => categoryCourses.length);
+
+      if (!grouped.length) {
+        nav.innerHTML = `<div class="empty-sidebar">No courses match your search.</div>`;
+        return;
+      }
+
+      grouped.forEach(([category, categoryCourses]) => {
+        const section = document.createElement("section");
+        section.className = "category";
+        section.style.setProperty("--category-colour", categoryMeta[category].colour);
+
+        const toggle = document.createElement("button");
+        toggle.className = "category-toggle";
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.innerHTML = `
+          <span class="category-dot"></span>
+          <span class="category-name">${category}</span>
+          <span class="category-count">${categoryCourses.length}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        `;
+        toggle.addEventListener("click", () => {
+          section.classList.toggle("collapsed");
+          toggle.setAttribute("aria-expanded", String(!section.classList.contains("collapsed")));
+        });
+
+        const list = document.createElement("div");
+        list.className = "course-list";
+
+        categoryCourses.forEach(course => {
+          const button = document.createElement("button");
+          button.className = `course-button${selectedCode === course.code ? " active" : ""}`;
+          button.textContent = course.title;
+          button.dataset.code = course.code;
+          button.addEventListener("click", () => selectCourse(course.code));
+          list.appendChild(button);
+        });
+
+        section.append(toggle, list);
+        nav.appendChild(section);
+      });
+    }
+
+    function selectCourse(code, updateHash = true) {
+      const course = courses.find(item => item.code === code);
+      if (!course) return;
+
+      selectedCode = code;
+      renderNavigation(currentResults);
+      renderCourse(course);
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${slugify(course.code)}-${slugify(course.title)}`);
+      }
+
+      document.title = `${course.title} | ICS Course Catalogue`;
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCourse(course) {
+      const meta = categoryMeta[course.category];
+      const requirementText = course.required
+        ? "This course is required for the indicated student group or is an approved option that fulfils a named graduation requirement."
+        : `${meta.requirement}. This specific course is an elective or one of several available ways to earn credit in the category.`;
+
+      content.innerHTML = `
+        <div class="breadcrumbs">
+          <span>Course Catalogue</span>
+          <span>›</span>
+          <span>${course.category}</span>
+          <span>›</span>
+          <span>${course.code}</span>
+        </div>
+
+        <section class="hero-card">
+          <div class="eyebrow">
+            <span class="course-code">${course.code} · ${course.category}</span>
+            <span class="badge ${getLevelClass(course.level)}">${course.level}</span>
+            <span class="badge ${course.required ? "required" : "elective"}">${course.required ? "Required / approved requirement" : "Course option"}</span>
+          </div>
+          <h1>${course.title}</h1>
+          <p class="lead">${course.overview}</p>
+        </section>
+
+        <section class="stats" aria-label="Course facts">
+          <div class="stat">
+            <div class="stat-label">${icons.credit} Credits</div>
+            <div class="stat-value">${course.credits}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">${icons.clock} Length</div>
+            <div class="stat-value">${course.semesters} ${course.semesters === "1" ? "semester" : "semesters"}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">${icons.grade} Grade level</div>
+            <div class="stat-value">${course.grades}</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">${icons.book} Course level</div>
+            <div class="stat-value">${course.level}</div>
+          </div>
+        </section>
+
+        <div class="section-grid">
+          <section class="panel">
+            <h2 class="panel-heading">
+              <span class="icon-box">${icons.book}</span>
+              Course overview
+            </h2>
+            <p class="overview-text">${course.overview}</p>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-heading">
+              <span class="icon-box">${icons.route}</span>
+              Prerequisites
+            </h2>
+            <div class="prerequisite-box">${course.prerequisite}</div>
+          </section>
+
+          <section class="panel full">
+            <h2 class="panel-heading">
+              <span class="icon-box">${icons.topics}</span>
+              Main topics and skills
+            </h2>
+            <div class="topics">
+              ${course.topics.map(topic => `<span class="topic">${topic}</span>`).join("")}
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-heading">
+              <span class="icon-box">${course.required ? icons.check : icons.info}</span>
+              Graduation status
+            </h2>
+            <p class="overview-text"><strong>${meta.requirement}</strong></p>
+            <div class="requirement-callout ${course.required ? "required" : "elective"}">
+              ${course.required ? icons.check : icons.info}
+              <span>${requirementText}</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-heading">
+              <span class="icon-box">${icons.note}</span>
+              Important notes
+            </h2>
+            <ul class="notes">
+              ${(course.notes?.length ? course.notes : ["No additional course-specific notes are listed."]).map(note => `<li>${note}</li>`).join("")}
+              ${course.level === "Honors" ? "<li>Honors courses receive a 0.5 GPA weighting increase under the ICS grading scale.</li>" : ""}
+              ${course.level === "AP" ? "<li>AP designation normally requires completion of both semesters and an AP exam score of 2 or higher.</li>" : ""}
+            </ul>
+          </section>
+        </div>
+
+        <div class="source-note">
+          <strong>Planning disclaimer:</strong> Information is based on the ICS 2026–2027 High School Course Handbook and Four Year Planner. Registration does not guarantee placement. Confirm final selections, prerequisites, course availability, and graduation progress with an ICS School Counsellor.
+        </div>
+      `;
+    }
+
+    function renderWelcome() {
+      const apCount = courses.filter(course => course.level === "AP").length;
+      const honorsCount = courses.filter(course => course.level === "Honors").length;
+
+      content.innerHTML = `
+        <section class="welcome">
+          <div class="welcome-icon">${icons.book}</div>
+          <h1>Explore the ICS course catalogue</h1>
+          <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. Each page summarises course content, credit value, grade level, prerequisites, and graduation status.</p>
+          <div class="welcome-stats">
+            <div><strong>${courses.length}</strong><span>Course listings</span></div>
+            <div><strong>${Object.keys(categoryMeta).length}</strong><span>Departments</span></div>
+            <div><strong>${apCount}</strong><span>AP options</span></div>
+            <div><strong>${honorsCount}</strong><span>Honors options</span></div>
+          </div>
+        </section>
+      `;
+    }
+
+    function filterCourses(query) {
+      const normalised = query.trim().toLowerCase();
+
+      currentResults = normalised
+        ? courses.filter(course => {
+            const searchable = [
+              course.code,
+              course.title,
+              course.category,
+              course.level,
+              course.prerequisite,
+              course.overview,
+              ...course.topics
+            ].join(" ").toLowerCase();
+
+            return searchable.includes(normalised);
+          })
+        : courses;
+
+      renderNavigation(currentResults);
+
+      if (normalised && currentResults.length === 1) {
+        selectCourse(currentResults[0].code, false);
+      } else if (normalised && currentResults.length === 0) {
+        content.innerHTML = `
+          <div class="no-results">
+            <h2>No matching courses</h2>
+            <p>Try a subject, course code, topic, “AP”, or “Honors”.</p>
+          </div>
+        `;
+      }
+    }
+
+    function loadFromHash() {
+      if (!location.hash) return false;
+
+      const hash = location.hash.slice(1);
+      const match = courses.find(course =>
+        `${slugify(course.code)}-${slugify(course.title)}` === hash
+      );
+
+      if (match) {
+        selectCourse(match.code, false);
+        return true;
+      }
+
+      return false;
+    }
+
+    searchInput.addEventListener("input", event => filterCourses(event.target.value));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+
+      if (event.key === "Escape") {
+        searchInput.value = "";
+        filterCourses("");
+        searchInput.blur();
+        closeSidebar();
+      }
+    });
+
+    menuButton.addEventListener("click", openSidebar);
+    sidebarClose.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    window.addEventListener("hashchange", loadFromHash);
+
+    renderNavigation(courses);
+    if (!loadFromHash()) {
+      renderWelcome();
+    }
+  </script>
+</body>
+</html>
