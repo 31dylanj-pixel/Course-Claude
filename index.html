@@ -932,7 +932,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 16px 18px;
       border-bottom: 1px solid var(--line);
       background: linear-gradient(180deg, #fff, #f7f9fc);
@@ -943,6 +944,15 @@
       color: var(--navy);
       font-family: "Space Grotesk", sans-serif;
       font-size: 1.04rem;
+    }
+
+    .plan-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
     }
 
     .year-total { color: var(--muted); font-size: 0.74rem; font-weight: 700; }
@@ -995,9 +1005,16 @@
     .plan-table thead th:last-child { border-radius: 0 8px 8px 0; }
 
     .plan-course-cell { padding: 9px 10px 9px 8px; }
-    .plan-course-cell strong { display: flex; align-items: center; gap: 7px; color: var(--navy); font-size: 0.8rem; line-height: 1.3; }
-    .plan-course-cell strong .tag { margin-left: 0; }
+    .plan-course-cell strong { display: flex; align-items: center; gap: 6px; color: var(--navy); font-size: 0.8rem; line-height: 1.3; }
+    .plan-course-cell strong .tag { margin-left: 2px; }
     .plan-course-cell small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.68rem; }
+
+    .req-star {
+      color: #c58c0d;
+      font-size: 0.95rem;
+      font-weight: 900;
+      line-height: 1;
+    }
 
     .plan-table tbody tr { border-bottom: 1px solid #eef2f7; }
     .plan-table tbody tr:hover { background: #f8fafc; }
@@ -1714,23 +1731,23 @@
         code: "SS 406", title: "AP World History: Modern", category: "Social Studies",
         credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: true,
         prerequisite: "World Geography 85+ or another 1.0-credit Social Studies course average of 85+; Grade 12 students must have completed Modern Era History",
-        overview: "A college-level investigation of global developments from 1200 to the present. Students analyse primary and secondary sources, develop historical arguments, make connections, and reason about comparison, causation, continuity, and change.",
-        topics: ["World history since 1200", "Source analysis", "Historical argument", "Causation", "Continuity and change", "Governance", "Economic systems"],
+        overview: "A college-level investigation of global developments from 1200 to the present. Students analyse sources, construct historical arguments, and reason about comparison, causation, continuity, and change.",
+        topics: ["World history since 1200", "Source analysis", "Historical argument", "Causation", "Continuity and change", "Governance"],
         notes: ["May satisfy the Modern Era History requirement."]
       },
       {
         code: "SS 408", title: "AP Psychology", category: "Social Studies",
         credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
         prerequisite: "AP World History 82+ or Modern Era History 85+; priority is given to Grade 11",
-        overview: "A scientific study of behaviour and mental processes. Students examine psychological approaches and subfields, design experiments, consider research ethics, and apply scientific critical thinking to social science.",
-        topics: ["Behaviour", "Mental processes", "Psychological perspectives", "Experimental design", "Research ethics", "Scientific reasoning"],
-        notes: ["Demanding independent reading and self-guided note-taking are expected."]
+        overview: "A scientific study of behaviour and mental processes. Students examine psychological approaches, design experiments, consider research ethics, and apply scientific reasoning.",
+        topics: ["Behaviour", "Mental processes", "Psychological perspectives", "Experimental design", "Research ethics"],
+        notes: ["Independent reading and self-guided note-taking are expected."]
       },
       {
         code: "SS 407", title: "AP Comparative Government and Politics", category: "Social Studies",
         credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
         prerequisite: "Modern Era History or AP World History; previous Social Studies average of 85+, or 80+ in AP; priority is given to Grade 12",
-        overview: "A comparative study of political concepts, systems, and relationships through China, the United Kingdom, Mexico, Nigeria, Russia, and Iran. Students connect abstract political concepts to concrete national examples.",
+        overview: "A comparative study of political concepts and systems through China, the United Kingdom, Mexico, Nigeria, Russia, and Iran.",
         topics: ["Comparative politics", "China", "United Kingdom", "Mexico", "Nigeria", "Russia", "Iran"],
         notes: []
       },
@@ -1738,544 +1755,544 @@
         code: "BU 105", title: "AP Microeconomics", category: "Social Studies",
         credits: "0.5", semesters: "1", grades: "11–12", level: "AP", required: false,
         prerequisite: "Honors Algebra 2 average of 82+ or Algebra 2 average of 85+",
-        overview: "An introductory college-level course examining individual economic decision-makers, scarcity, markets, costs and benefits, production, firm behaviour, market inefficiency, and public policy.",
-        topics: ["Scarcity", "Markets", "Marginal analysis", "Production", "Firm behaviour", "Market failure", "Public policy"],
+        overview: "An introductory college-level course examining individual economic decision-makers, markets, production, firm behaviour, market inefficiency, and public policy.",
+        topics: ["Scarcity", "Markets", "Marginal analysis", "Production", "Market failure", "Public policy"],
         notes: ["One-semester AP course."]
       },
       {
         code: "BU 106", title: "AP Macroeconomics", category: "Social Studies",
         credits: "0.5", semesters: "1", grades: "11–12", level: "AP", required: false,
         prerequisite: "Honors Algebra 2 average of 82+ or Algebra 2 average of 85+",
-        overview: "An introductory college-level course examining the economy as a whole through economic measurements, markets, macroeconomic models, fiscal policy, monetary policy, and analysis of economic outcomes.",
-        topics: ["Economic indicators", "National income", "Macroeconomic models", "Fiscal policy", "Monetary policy", "Economic growth"],
+        overview: "An introductory college-level course examining economic measurements, markets, macroeconomic models, and economic policy.",
+        topics: ["Economic indicators", "National income", "Fiscal policy", "Monetary policy", "Economic growth"],
         notes: ["One-semester AP course."]
       },
       {
         code: "BU 100", title: "Business", category: "Business",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An overview of economics, operations, resources, organisational structures, finance, trade, and currencies. Students apply the concepts by designing and developing a business plan.",
-        topics: ["Economics", "Operations", "Business structures", "Finance", "Trade", "Currencies", "Business planning"],
+        overview: "An overview of economics, operations, resources, organisational structures, finance, trade, and currencies. Students develop a business plan.",
+        topics: ["Economics", "Operations", "Business structures", "Finance", "Trade", "Business planning"],
         notes: ["Recommended before Entrepreneurship and Marketing."]
       },
       {
         code: "BU 104", title: "Entrepreneurship", category: "Business",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Business is recommended",
-        overview: "Students study the competencies needed to start and operate a business through the stages of discovery, planning, resourcing, launch, harvest, and pitching.",
-        topics: ["Opportunity discovery", "Business planning", "Resourcing", "Launch strategy", "Growth and harvest", "Business pitches"],
-        notes: ["Business and Marketing complement this course."]
+        overview: "Students study the competencies needed to start and operate a business through discovery, planning, resourcing, launch, harvest, and pitching.",
+        topics: ["Opportunity discovery", "Business planning", "Resourcing", "Launch strategy", "Business pitches"],
+        notes: []
       },
       {
         code: "BU 101", title: "Marketing", category: "Business",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Standard", required: false,
         prerequisite: "Business and Entrepreneurship are recommended",
-        overview: "Students study marketing foundations, communication, content production, and marketing tactics. During the year they write and produce material for the Students Incorporated podcast.",
-        topics: ["Marketing principles", "Communication", "Content creation", "Podcast production", "Marketing tactics", "Business media"],
+        overview: "Students study marketing foundations, communication, content production, and marketing tactics while producing material for the Students Incorporated podcast.",
+        topics: ["Marketing principles", "Communication", "Content creation", "Podcast production", "Marketing tactics"],
         notes: ["Marketing Design Studio is a recommended complementary course."]
       },
       {
         code: "BU 102", title: "Marketing 2", category: "Business",
         credits: "1.0", semesters: "2", grades: "12", level: "Standard", required: false,
         prerequisite: "Marketing and teacher approval",
-        overview: "An advanced continuation of Marketing. Students investigate more complex strategies and techniques while strengthening content creation, production, and analysis through the Students Incorporated podcast.",
-        topics: ["Advanced marketing", "Strategy", "Content production", "Podcasting", "Business communication", "Campaign analysis"],
+        overview: "An advanced continuation of Marketing focused on complex strategies, content creation, production, and analysis.",
+        topics: ["Advanced marketing", "Strategy", "Content production", "Podcasting", "Campaign analysis"],
         notes: ["Teacher approval is required."]
       },
       {
         code: "FA 577", title: "Marketing Design Studio", category: "Business",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Intermediate 2D Design; Digital Media is recommended",
-        overview: "An advanced applied design course connecting 2D design to graphic design and business communication. Students create a company, brand identity, and visual communication strategy while practising professional design software and workflows.",
-        topics: ["Graphic design", "Brand identity", "Visual communication", "Design software", "Business briefs", "Creative problem solving"],
+        overview: "An applied design course connecting graphic design to business communication. Students create a company, brand identity, and visual communication strategy.",
+        topics: ["Graphic design", "Brand identity", "Visual communication", "Design software", "Business briefs"],
         notes: ["Also listed under Fine Arts in the handbook."]
       },
       {
         code: "BU 111", title: "Personal Finance and Investing", category: "Business",
         credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
         prerequisite: "Algebra 2",
-        overview: "A practical examination of saving, investing, intentional financial planning, debt, equity, insurance, credit, student loans, housing, asset classes, risk, and long-term decision-making.",
+        overview: "A practical examination of saving, investing, debt, equity, insurance, credit, housing, asset classes, risk, and long-term financial decisions.",
         topics: ["Saving", "Investing", "Debt and equity", "Insurance", "Credit", "Housing", "Asset classes"],
-        notes: ["One-semester Business elective."]
+        notes: []
       },
       {
         code: "BU 103", title: "Accounting", category: "Business",
         credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: false,
         prerequisite: "Algebra 2",
-        overview: "An introduction to accounting, finance, economics, and management. Students study financial statements, the time value of money, quantitative methods, macroeconomics, corporate finance, NPV, and IRR.",
-        topics: ["Financial statements", "Accounting", "Time value of money", "Quantitative methods", "Corporate finance", "NPV", "IRR"],
-        notes: ["Designed for future business students, employees, and entrepreneurs."]
+        overview: "An introduction to accounting, finance, economics, and management, including financial statements, the time value of money, NPV, and IRR.",
+        topics: ["Financial statements", "Accounting", "Time value of money", "Corporate finance", "NPV", "IRR"],
+        notes: []
       },
       {
         code: "CT 701", title: "Applied Technologies", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A survey of technologies used in the digital economy and society, including hardware, software, mobile applications, websites, artificial intelligence, data science, and responsible digital citizenship.",
-        topics: ["Hardware", "Software", "Mobile apps", "Websites", "Artificial intelligence", "Data science", "Digital citizenship"],
-        notes: ["Can contribute toward the 1.0 Computer Science graduation requirement."]
+        overview: "A survey of hardware, software, mobile applications, websites, artificial intelligence, data science, and responsible digital citizenship.",
+        topics: ["Hardware", "Software", "Mobile apps", "Websites", "Artificial intelligence", "Data science"],
+        notes: []
       },
       {
         code: "CT 702", title: "Digital Media", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A hands-on digital content course covering vector graphics, raster graphics, audio, and video using industry-standard creative software.",
-        topics: ["Vector graphics", "Raster graphics", "Audio production", "Video production", "Creative software", "Digital content"],
-        notes: ["Recommended before Marketing Design Studio."]
+        overview: "A hands-on digital content course covering vector graphics, raster graphics, audio, and video using creative software.",
+        topics: ["Vector graphics", "Raster graphics", "Audio production", "Video production", "Creative software"],
+        notes: []
       },
       {
         code: "CT 703", title: "Foundations of Web Design and Programming", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None; Grade 9 students may use Grade 8 Robotics as preparation",
-        overview: "An introduction to algorithms, loops, problem solving, web standards, planning, website evaluation, colour theory, layout, and usability. Students create functional webpages with HTML, CSS, and JavaScript.",
-        topics: ["Algorithms", "Programming loops", "HTML", "CSS", "JavaScript", "Web standards", "Usability"],
-        notes: ["Can contribute toward the 1.0 Computer Science graduation requirement."]
+        overview: "An introduction to algorithms, programming, web standards, layout, usability, HTML, CSS, and JavaScript.",
+        topics: ["Algorithms", "HTML", "CSS", "JavaScript", "Web standards", "Usability"],
+        notes: []
       },
       {
         code: "CT 707", title: "Robotics Engineering", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None; Grade 9 students may use Grade 8 Robotics as preparation",
-        overview: "Students design, build, program, test, and repair robotic systems using VEX V5 and VEXcode. The course combines mechanisms, intelligent control, sensors, mechanical design, programming, teamwork, and competition.",
-        topics: ["VEX V5", "VEXcode", "Robot mechanisms", "Sensors", "Mechanical design", "Programming", "Engineering teamwork"],
+        overview: "Students design, build, program, test, and repair robotic systems using VEX V5 and VEXcode.",
+        topics: ["VEX V5", "VEXcode", "Robot mechanisms", "Sensors", "Mechanical design", "Programming"],
         notes: ["Class size is limited to 10 students."]
       },
       {
         code: "CT 708", title: "Database Concepts", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An introduction to relational database management, data modelling, entity-relationship diagrams, SQL, and MySQL. Project-based activities require students to design, implement, and demonstrate database solutions.",
-        topics: ["Relational databases", "DBMS", "Data modelling", "ER diagrams", "SQL", "MySQL", "Database projects"],
-        notes: ["Suitable for both computer science majors and non-majors."]
+        overview: "An introduction to relational databases, data modelling, entity-relationship diagrams, SQL, and MySQL.",
+        topics: ["Relational databases", "Data modelling", "ER diagrams", "SQL", "MySQL"],
+        notes: []
       },
       {
         code: "CT 710", title: "AP Computer Science A", category: "Computer Science",
         credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
         prerequisite: "AP Computer Science Principles",
-        overview: "A Java-focused programming course covering problem solving, object-oriented programming, data structures, algorithms, computing ethics, and the design of individual and collaborative software projects.",
-        topics: ["Java", "Object-oriented programming", "Data structures", "Algorithms", "Problem solving", "Computing ethics", "Software projects"],
+        overview: "A Java-focused course covering object-oriented programming, data structures, algorithms, computing ethics, and software projects.",
+        topics: ["Java", "Object-oriented programming", "Data structures", "Algorithms", "Software projects"],
         notes: ["Includes more than 50 hours of structured lab experience."]
       },
       {
         code: "CT 711", title: "AP Computer Science Principles", category: "Computer Science",
         credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
         prerequisite: "Algebra 2 average of 85+ or Honors Algebra 2 average of 82+",
-        overview: "A multidisciplinary introduction to computation, creative programming, abstraction, data, algorithms, the internet, cybersecurity, and the global impacts of computing. Students work with Python and Java.",
-        topics: ["Python", "Java", "Algorithms", "Data", "Internet", "Cybersecurity", "Computing impacts"],
+        overview: "A multidisciplinary introduction to computation, programming, abstraction, data, algorithms, the internet, cybersecurity, and computing impacts.",
+        topics: ["Python", "Java", "Algorithms", "Data", "Internet", "Cybersecurity"],
         notes: []
       },
       {
         code: "CT 714", title: "AP Cybersecurity", category: "Computer Science",
         credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
         prerequisite: "AP Computer Science Principles",
-        overview: "A college-aligned introduction to cybersecurity covering threats, vulnerabilities, risk management, attacks, and defences across physical spaces, networks, devices, data, and applications.",
-        topics: ["Threats and vulnerabilities", "Risk management", "Network security", "Device security", "Data security", "Application security", "Cybersecurity careers"],
+        overview: "A college-aligned introduction to threats, vulnerabilities, risk management, attacks, and defences across networks, devices, data, and applications.",
+        topics: ["Threats", "Risk management", "Network security", "Device security", "Data security"],
         notes: ["An AP Career Kickstart course."]
       },
       {
         code: "FA 503", title: "Theatre Arts 1–4", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None for Theatre Arts 1; the previous level is required for progression",
-        overview: "A four-year performance sequence developing confidence, creativity, self-expression, collaboration, acting technique, and knowledge of theatre history. Students perform monologues, reader's theatre, improvisation, and staged work.",
-        topics: ["Acting technique", "Stanislavski", "Laban", "Theatre history", "Improvisation", "Stage performance", "Collaboration"],
-        notes: ["Each year uses different material.", "Theatre Arts 3 and 4 may be taken at Honors level when eligible."]
+        overview: "A performance sequence developing confidence, creativity, acting technique, theatre knowledge, and collaboration.",
+        topics: ["Acting technique", "Theatre history", "Improvisation", "Stage performance", "Collaboration"],
+        notes: ["Each year uses different material."]
       },
       {
         code: "FA 503H", title: "Honors Theatre Arts 3–4", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "Completion of the previous Theatre Arts level and teacher approval",
-        overview: "Advanced theatre study combining performance with directing, organisational leadership, research, and deeper examination of different approaches to creating theatre.",
-        topics: ["Advanced acting", "Directing", "Theatre research", "Leadership", "Production planning", "Performance"],
+        overview: "Advanced theatre study combining performance with directing, leadership, and research.",
+        topics: ["Advanced acting", "Directing", "Theatre research", "Leadership", "Performance"],
         notes: []
       },
       {
         code: "FA 515–518", title: "Technical Theatre 1–4", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None for Technical Theatre 1; the previous level is required for progression",
-        overview: "A practical sequence in set and prop construction, lighting, sound, rigging, event management, project management, backstage logistics, and production leadership. Students help operate real ICS productions.",
-        topics: ["Set construction", "Props", "Lighting", "Sound", "Rigging", "Event management", "Backstage operations"],
-        notes: ["Substantial after-school production time is required.", "Levels 3 and 4 may be taken at Honors level when eligible."]
+        overview: "A practical sequence in set construction, props, lighting, sound, rigging, event management, and backstage production.",
+        topics: ["Set construction", "Props", "Lighting", "Sound", "Rigging", "Backstage operations"],
+        notes: ["Substantial after-school production time is required."]
       },
       {
         code: "FA 517–518H", title: "Honors Technical Theatre 3–4", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "Completion of previous Technical Theatre levels and teacher approval",
-        overview: "Advanced technical theatre leadership in production design, construction, lighting, sound, rigging, backstage logistics, research, reflection, and team management.",
-        topics: ["Production leadership", "Scenic construction", "Lighting design", "Sound design", "Rigging", "Research", "Team management"],
+        overview: "Advanced technical theatre leadership in production design, construction, lighting, sound, rigging, and team management.",
+        topics: ["Production leadership", "Scenic construction", "Lighting design", "Sound design", "Rigging"],
         notes: ["Approximately 28–32 hours of on-site production work may be required each semester."]
       },
       {
         code: "FA 519", title: "Honors Stage Manager", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "10–12", level: "Honors", required: false,
         prerequisite: "At least one year of FA 516, personal application, and instructor interview",
-        overview: "A selective, immersive stage-management course in which students work closely with directors and actors from early planning through the conclusion of a production.",
-        topics: ["Stage management", "Production planning", "Rehearsal coordination", "Communication", "Leadership", "Live production"],
+        overview: "A selective stage-management course in which students work with directors and actors throughout a production.",
+        topics: ["Stage management", "Production planning", "Rehearsal coordination", "Communication", "Leadership"],
         notes: ["Limited availability."]
       },
       {
         code: "FA 505S", title: "Concert Band", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "At least one year of instrumental experience and teacher approval",
-        overview: "An ensemble course developing tone, balance, blend, intonation, rhythmic precision, expression, theory, music history, and transposition through varied concert repertoire.",
-        topics: ["Ensemble performance", "Tone", "Intonation", "Rhythm", "Music theory", "Music history", "Transposition"],
-        notes: ["Performs in at least two formal concerts and may appear at other school or community events."]
+        overview: "An ensemble course developing tone, balance, intonation, rhythm, expression, theory, and music history.",
+        topics: ["Ensemble performance", "Tone", "Intonation", "Rhythm", "Music theory"],
+        notes: []
       },
       {
         code: "FA 505H", title: "Honors Band", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "Audition and teacher approval",
-        overview: "An auditioned ensemble for advanced musicians. Students perform challenging repertoire while studying advanced ensemble technique, theory, history, arranging, improvisation, and solo preparation.",
-        topics: ["Advanced ensemble", "Solo preparation", "Arranging", "Improvisation", "Music theory", "Performance"],
-        notes: ["Grade 10 participation may be approved by the teacher."]
+        overview: "An auditioned ensemble for advanced musicians featuring challenging repertoire, theory, arranging, improvisation, and solo preparation.",
+        topics: ["Advanced ensemble", "Solo preparation", "Arranging", "Improvisation", "Performance"],
+        notes: []
       },
       {
         code: "FA 509S", title: "Concert Orchestra", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "At least one year of instrumental experience and teacher approval",
-        overview: "An ensemble course developing bow technique, tone, intonation, rhythmic precision, expressive playing, theory, and music history through classical, contemporary, and popular repertoire.",
-        topics: ["String technique", "Bow technique", "Tone", "Intonation", "Rhythm", "Music theory", "Ensemble performance"],
-        notes: ["Performs in at least two formal concerts and may appear at community events."]
+        overview: "An ensemble course developing bow technique, tone, intonation, rhythm, expression, theory, and music history.",
+        topics: ["String technique", "Bow technique", "Tone", "Intonation", "Ensemble performance"],
+        notes: []
       },
       {
         code: "FA 509H", title: "Honors Orchestra", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "Audition and teacher approval",
-        overview: "An auditioned ensemble for advanced string musicians. Students perform demanding repertoire while refining ensemble skills, music theory, music history, leadership, and solo preparation.",
-        topics: ["Advanced strings", "Ensemble leadership", "Solo preparation", "Music theory", "Music history", "Performance"],
-        notes: ["Grade 10 participation may be approved by the teacher."]
+        overview: "An auditioned ensemble for advanced string musicians featuring demanding repertoire, leadership, theory, and solo preparation.",
+        topics: ["Advanced strings", "Ensemble leadership", "Solo preparation", "Music theory", "Performance"],
+        notes: []
       },
       {
         code: "FA 507", title: "AP Music Theory", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
-        prerequisite: "Ability to read music and completion of a pre-test; prerequisite assignments may be required",
-        overview: "Students develop aural, sight-singing, written, compositional, and analytical skills while examining harmony, form, voice leading, texture, melodic organisation, and the materials of common-practice music.",
-        topics: ["Aural skills", "Sight-singing", "Harmony", "Composition", "Voice leading", "Musical form", "Roman numeral analysis"],
+        prerequisite: "Ability to read music and completion of a pre-test",
+        overview: "Students develop aural, sight-singing, written, compositional, and analytical skills.",
+        topics: ["Aural skills", "Sight-singing", "Harmony", "Composition", "Voice leading", "Musical form"],
         notes: []
       },
       {
         code: "FA 501", title: "Intro Art and Design", category: "Fine Arts",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An introductory studio course using both two-dimensional and three-dimensional media. Students practise planning, creating, refining, and reflecting while learning the foundations of the art-making process.",
-        topics: ["2D media", "3D media", "Planning", "Creating", "Refining", "Reflection", "Studio practice"],
-        notes: ["The Grade 8 equivalent may serve as a prerequisite for intermediate courses."]
+        overview: "An introductory studio course using two-dimensional and three-dimensional media.",
+        topics: ["2D media", "3D media", "Planning", "Creating", "Refining", "Reflection"],
+        notes: []
       },
       {
         code: "FA 520", title: "Intermediate Drawing and Painting", category: "Fine Arts",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Intro Art and Design or the Middle School equivalent",
-        overview: "A studio course focused on observational drawing, mark-making, composition, and the elements and principles of design using pencil, charcoal, watercolour, and acrylic paint.",
-        topics: ["Observational drawing", "Mark-making", "Pencil", "Charcoal", "Watercolour", "Acrylic painting", "Critique"],
-        notes: ["Students develop art vocabulary and participate in classroom critiques."]
+        overview: "A studio course focused on observational drawing, mark-making, composition, pencil, charcoal, watercolour, and acrylic.",
+        topics: ["Observational drawing", "Pencil", "Charcoal", "Watercolour", "Acrylic painting"],
+        notes: []
       },
       {
         code: "FA 521", title: "Intermediate 2D Design", category: "Fine Arts",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Intro Art and Design or the Middle School equivalent",
-        overview: "Students explore composition and spatial design through drawing, painting, digital imagery, printmaking, photography, and critique.",
-        topics: ["Composition", "Drawing", "Painting", "Digital imagery", "Printmaking", "Photography", "Critique"],
-        notes: ["Required before Marketing Design Studio."]
+        overview: "Students explore composition through drawing, painting, digital imagery, printmaking, photography, and critique.",
+        topics: ["Composition", "Drawing", "Painting", "Digital imagery", "Printmaking", "Photography"],
+        notes: []
       },
       {
         code: "FA 522", title: "Intermediate 3D Design", category: "Fine Arts",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Intro Art and Design or the Middle School equivalent",
-        overview: "A three-dimensional design course exploring form, texture, space, sculpture, ceramics, industrial design, found objects, scale, usability, and the experience of physical space.",
-        topics: ["Sculpture", "Ceramics", "Industrial design", "Found objects", "Form and texture", "Scale", "Spatial design"],
-        notes: ["Students develop art vocabulary and participate in classroom critiques."]
+        overview: "A three-dimensional design course exploring sculpture, ceramics, industrial design, found objects, form, and space.",
+        topics: ["Sculpture", "Ceramics", "Industrial design", "Found objects", "Spatial design"],
+        notes: []
       },
       {
         code: "FA 587", title: "Advanced Art Studio", category: "Fine Arts",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Two intermediate-level art courses and an application",
-        overview: "A repeatable, self-directed studio course. Students propose an individual plan of study and pursue advanced materials, processes, research, experimentation, revision, critique, and written reflection.",
-        topics: ["Independent studio work", "Project proposals", "Research", "Experimentation", "Advanced techniques", "Critique", "Reflection"],
+        overview: "A repeatable, self-directed studio course built around an individual plan of study.",
+        topics: ["Independent studio work", "Research", "Experimentation", "Advanced techniques", "Critique"],
         notes: ["Admission is by application."]
       },
       {
         code: "FA 523", title: "AP Art and Design Studio", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
         prerequisite: "Average of 85+ in three high school art courses, application, and final teacher approval",
-        overview: "An inquiry-based college foundation course in which students conduct a sustained investigation of materials, processes, and ideas and develop a portfolio for submission to the College Board.",
-        topics: ["Sustained investigation", "Portfolio development", "Inquiry", "Experimentation", "Revision", "Communication", "Reflection"],
+        overview: "An inquiry-based course in which students conduct a sustained investigation and develop a College Board portfolio.",
+        topics: ["Sustained investigation", "Portfolio development", "Inquiry", "Experimentation", "Revision"],
         notes: ["The course may be repeated."]
       },
       {
         code: "FL 601", title: "Spanish 1", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An introductory course developing elementary listening, speaking, reading, and writing through pronunciation, essential vocabulary, common phrases, and foundational grammar.",
-        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Speaking", "Reading", "Writing"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "An introductory course developing elementary listening, speaking, reading, and writing.",
+        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Reading", "Writing"],
+        notes: []
       },
       {
         code: "FL 602", title: "Spanish 2", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Spanish 1 or the Grade 8 equivalent",
-        overview: "A continuation of Spanish 1 with increased communication, contextual vocabulary, present tense mastery, preterite and imperfect tenses, and an introduction to the subjunctive.",
-        topics: ["Conversation", "Contextual vocabulary", "Present tense", "Preterite", "Imperfect", "Subjunctive", "Four language skills"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "A continuation of Spanish 1 with increased communication, vocabulary, and grammar.",
+        topics: ["Conversation", "Vocabulary", "Present tense", "Preterite", "Imperfect", "Subjunctive"],
+        notes: []
       },
       {
         code: "FL 603", title: "Honors Spanish 3", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "Spanish 2 average of 90+ and teacher examination",
-        overview: "An advanced language course requiring independent vocabulary development and communication through recordings, essays, projects, presentations, and regular classroom interaction.",
-        topics: ["Advanced vocabulary", "Conversation", "Video recording", "Essays", "Projects", "Presentations", "Independent learning"],
+        overview: "An advanced course requiring independent vocabulary development and communication through recordings, essays, projects, and presentations.",
+        topics: ["Advanced vocabulary", "Conversation", "Essays", "Projects", "Presentations"],
         notes: []
       },
       {
         code: "FL 604", title: "AP Spanish", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "12", level: "AP", required: false,
         prerequisite: "Honors Spanish 3 average of 82+ and teacher examination",
-        overview: "A university-level course conducted almost entirely in Spanish. Students prepare for the AP exam through formal and informal email, directed conversation, reading and listening comprehension, cultural comparison, and source-based analytical writing.",
-        topics: ["Spanish immersion", "Formal email", "Conversation", "Listening comprehension", "Cultural comparison", "Analytical essays", "AP exam preparation"],
+        overview: "A university-level course conducted almost entirely in Spanish and designed for AP exam preparation.",
+        topics: ["Spanish immersion", "Formal email", "Conversation", "Cultural comparison", "Analytical essays"],
         notes: []
       },
       {
         code: "FL 631", title: "French 1", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An introductory French course developing foundational speaking, vocabulary, reading, writing, listening, pronunciation, and cultural understanding.",
-        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Reading", "Writing", "French culture"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "An introductory French course developing speaking, vocabulary, reading, writing, listening, and cultural understanding.",
+        topics: ["Pronunciation", "Vocabulary", "Conversation", "Listening", "Reading", "Writing"],
+        notes: []
       },
       {
         code: "FL 632", title: "French 2", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "French 1 or the Grade 8 equivalent; instructor recommendation",
-        overview: "A continuation of introductory French with expanding vocabulary, grammar, speaking, reading, writing, listening, and cultural communication.",
-        topics: ["Intermediate vocabulary", "Grammar", "Conversation", "Listening", "Reading", "Writing", "Culture"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "A continuation of introductory French with expanding vocabulary, grammar, speaking, reading, and writing.",
+        topics: ["Vocabulary", "Grammar", "Conversation", "Listening", "Reading", "Writing"],
+        notes: []
       },
       {
         code: "FL 633", title: "Honors French 3", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "11–12", level: "Honors", required: false,
         prerequisite: "French 2 average of 90+ and teacher examination",
-        overview: "An advanced French course developing higher-level speaking, vocabulary, writing, reading, listening, grammar, and cultural communication.",
-        topics: ["Advanced French", "Speaking", "Vocabulary", "Writing", "Reading", "Grammar", "Culture"],
+        overview: "An advanced French course developing higher-level communication and language skills.",
+        topics: ["Advanced French", "Speaking", "Vocabulary", "Writing", "Reading", "Grammar"],
         notes: []
       },
       {
         code: "FL 634", title: "AP French", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "11–12", level: "AP", required: false,
         prerequisite: "Honors French 3 average of 82+ and teacher examination, or teacher approval",
-        overview: "An advanced language course with discussion primarily in French. Students study contextual vocabulary, literary excerpts, cultural concepts, composition, reading, writing, and advanced grammar.",
-        topics: ["French immersion", "Advanced reading", "Composition", "Literary analysis", "Culture", "Advanced grammar", "AP exam preparation"],
+        overview: "An advanced course with discussion primarily in French and preparation for the AP examination.",
+        topics: ["French immersion", "Advanced reading", "Composition", "Culture", "Advanced grammar"],
         notes: []
       },
       {
         code: "FL 621", title: "Mandarin 1", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None; new students should arrange a placement assessment",
-        overview: "An introductory Mandarin course developing foundational speaking, vocabulary, listening, reading, character recognition, and writing.",
-        topics: ["Pronunciation", "Speaking", "Vocabulary", "Listening", "Characters", "Reading", "Writing"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "An introductory Mandarin course developing speaking, vocabulary, listening, reading, and writing.",
+        topics: ["Pronunciation", "Speaking", "Vocabulary", "Characters", "Reading", "Writing"],
+        notes: []
       },
       {
         code: "FL 622", title: "Mandarin 2", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Mandarin 1 or the Grade 8 equivalent; instructor recommendation",
-        overview: "A continuation of Mandarin 1, extending communication, vocabulary, listening, reading, character knowledge, and writing.",
-        topics: ["Conversation", "Vocabulary", "Listening", "Reading", "Character writing", "Grammar", "Culture"],
-        notes: ["Can contribute toward the 2.0 Foreign Language graduation requirement."]
+        overview: "A continuation of Mandarin 1 with expanded communication, vocabulary, reading, and writing.",
+        topics: ["Conversation", "Vocabulary", "Listening", "Reading", "Character writing", "Grammar"],
+        notes: []
       },
       {
         code: "FL 623", title: "Honors Mandarin 3", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Honors", required: false,
         prerequisite: "Mandarin 2 average of 90+ and teacher examination",
-        overview: "An advanced Mandarin course developing higher-level speaking, vocabulary, listening, reading, writing, and communication.",
-        topics: ["Advanced Mandarin", "Speaking", "Vocabulary", "Listening", "Reading", "Writing", "Culture"],
+        overview: "An advanced Mandarin course developing higher-level communication.",
+        topics: ["Advanced Mandarin", "Speaking", "Vocabulary", "Listening", "Reading", "Writing"],
         notes: []
       },
       {
         code: "FL 624", title: "AP Mandarin", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "10–12", level: "AP", required: false,
         prerequisite: "Honors Mandarin 3 average of 82+ and teacher examination",
-        overview: "An advanced course conducted primarily in Mandarin. Students develop contextual vocabulary, advanced reading, discussion, cultural understanding, composition, and grammar for the AP examination.",
-        topics: ["Mandarin immersion", "Advanced reading", "Discussion", "Culture", "Composition", "Grammar", "AP exam preparation"],
+        overview: "An advanced course conducted primarily in Mandarin and designed for AP exam preparation.",
+        topics: ["Mandarin immersion", "Advanced reading", "Discussion", "Culture", "Composition"],
         notes: []
       },
       {
         code: "FL 411", title: "Thai Language Speaking", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
-        prerequisite: "International, non-Thai students only; placement depends on speaking ability and teacher recommendation",
-        overview: "A course for students with limited Thai speaking ability. Students practise everyday conversation, build practical vocabulary, and begin studying the Thai alphabet to read simple words and sentences.",
-        topics: ["Thai conversation", "Practical vocabulary", "Pronunciation", "Thai alphabet", "Basic reading", "Cultural communication"],
+        prerequisite: "International, non-Thai students only; teacher recommendation",
+        overview: "A course for students with limited Thai speaking ability, covering conversation, vocabulary, and introductory reading.",
+        topics: ["Thai conversation", "Vocabulary", "Pronunciation", "Thai alphabet", "Basic reading"],
         notes: ["Available only to international, non-Thai students."]
       },
       {
         code: "FL 412/414/415", title: "Thai Language Writing 1–3", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Thai Language Speaking or instructor approval; international, non-Thai students only",
-        overview: "A personalised progression focused on reading and writing Thai. Instruction is adapted to each student's existing language ability.",
-        topics: ["Thai reading", "Thai writing", "Vocabulary", "Grammar", "Literacy development", "Personalised instruction"],
+        overview: "A personalised progression focused on reading and writing Thai.",
+        topics: ["Thai reading", "Thai writing", "Vocabulary", "Grammar", "Literacy development"],
         notes: ["Available only to international, non-Thai students."]
       },
       {
         code: "FA 502", title: "Speech", category: "Electives",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A practical communication course developing vocal delivery, body language, eye contact, audience awareness, persuasion, inspiration, monologue, interpretation, storytelling, group speaking, debate, and argumentation.",
-        topics: ["Public speaking", "Vocal delivery", "Body language", "Persuasion", "Storytelling", "Debate", "Argumentation"],
+        overview: "A practical communication course covering delivery, body language, persuasion, storytelling, debate, and argumentation.",
+        topics: ["Public speaking", "Vocal delivery", "Body language", "Persuasion", "Debate"],
         notes: ["May be taken only once."]
       },
       {
         code: "MC 408", title: "Teacher Aide", category: "Electives",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Counsellor and teacher approval",
-        overview: "A service-focused course in which students assist teachers or office staff while developing responsibility, organisation, word processing, inventory, copying, classroom support, and workplace skills.",
-        topics: ["Service", "Workplace responsibility", "Organisation", "Office support", "Classroom assistance", "Communication"],
-        notes: ["Teacher Aide may be repeated for a maximum of two semesters.", "The TA Links option requires an application and two teacher recommendations."]
+        overview: "A service-focused course in which students assist teachers or office staff while developing workplace skills.",
+        topics: ["Service", "Responsibility", "Organisation", "Office support", "Classroom assistance"],
+        notes: ["May be repeated for a maximum of two semesters."]
       },
       {
         code: "MC 901", title: "Yearbook", category: "Electives",
         credits: "1.0", semesters: "2", grades: "10–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "Students plan and produce the school yearbook while developing photography, graphic design, advertising, sales, copywriting, editing, teamwork, and leadership skills.",
-        topics: ["Photography", "Graphic design", "Copywriting", "Editing", "Advertising", "Sales", "Leadership"],
+        overview: "Students produce the school yearbook while developing photography, design, sales, writing, editing, and leadership skills.",
+        topics: ["Photography", "Graphic design", "Copywriting", "Editing", "Sales", "Leadership"],
         notes: ["The course may be repeated.", "Class size is limited."]
       },
       {
         code: "MC 407", title: "Guided Studies", category: "Electives",
         credits: "0.0", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A supervised study block with no assignments, grade, or course credit. Students use the time for work and test preparation in other courses.",
+        overview: "A supervised study block with no assignments, grade, or course credit.",
         topics: ["Independent study", "Assignment completion", "Test preparation", "Time management"],
-        notes: ["Attendance and check-in are mandatory.", "The course does not appear for credit on the report card or transcript."]
+        notes: ["Attendance is mandatory."]
       },
       {
         code: "MC 405", title: "Academic Studies", category: "Electives",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "Academic probation or instructor referral",
-        overview: "A supported academic work period in which students complete assignments and develop study habits with assistance from a Learning Support instructor.",
-        topics: ["Study skills", "Assignment support", "Organisation", "Time management", "Learning support"],
+        overview: "A supported academic work period with assistance from a Learning Support instructor.",
+        topics: ["Study skills", "Assignment support", "Organisation", "Learning support"],
         notes: ["Attendance is required."]
       },
       {
         code: "CP 412", title: "Senior Transition", category: "Electives",
         credits: "0.5", semesters: "1", grades: "12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A structured course helping seniors prepare emotionally, spiritually, and practically for university, work, independence, and emerging adulthood after high school.",
-        topics: ["Emerging adulthood", "Transition theory", "University preparation", "Practical independence", "Emotional preparation", "Spiritual preparation"],
+        overview: "A structured course helping seniors prepare emotionally, spiritually, and practically for life after high school.",
+        topics: ["Emerging adulthood", "University preparation", "Independence", "Emotional preparation"],
         notes: ["Available only to Grade 12 students."]
       },
       {
         code: "FL 614", title: "Thai Language 1", category: "Electives",
         credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: true,
         prerequisite: "Thai national status",
-        overview: "A Grade 9 Thai language course developing listening, speaking, reading, writing, literature, grammar, public communication, reports, essays, summaries, formal correspondence, analysis, and creative expression.",
-        topics: ["Thai language", "Literature", "Grammar", "Public speaking", "Essay writing", "Critical reading", "Creative writing"],
+        overview: "A Grade 9 Thai language course developing listening, speaking, reading, writing, literature, grammar, and analysis.",
+        topics: ["Thai language", "Literature", "Grammar", "Public speaking", "Essay writing"],
         notes: ["Required for Thai citizens without dual citizenship."]
       },
       {
         code: "FL 616", title: "Thai Language 2", category: "Electives",
         credits: "1.0", semesters: "2", grades: "10", level: "Standard", required: true,
         prerequisite: "Thai national status",
-        overview: "A Grade 10 course strengthening communication through stories, news, media, Thai culture, Rattanakosin history, critical reading, essay writing, and public speaking.",
-        topics: ["Thai communication", "Rattanakosin history", "Thai culture", "Reading comprehension", "Essay writing", "Public speaking"],
+        overview: "A Grade 10 course strengthening communication through stories, news, media, Thai culture, and history.",
+        topics: ["Thai communication", "Rattanakosin history", "Thai culture", "Essay writing"],
         notes: ["Required for Thai citizens without dual citizenship."]
       },
       {
         code: "FL 618", title: "Thai Language 3", category: "Electives",
         credits: "1.0", semesters: "2", grades: "11", level: "Standard", required: true,
         prerequisite: "Thai national status",
-        overview: "An advanced Grade 11 course developing precise listening, speaking, reading, and writing through complex texts, critical analysis, appropriate language use, and appreciation of Thai language and literature.",
-        topics: ["Complex texts", "Critical analysis", "Formal Thai", "Speaking", "Reading", "Writing", "Thai literature"],
+        overview: "An advanced Grade 11 course developing precise communication through complex texts and critical analysis.",
+        topics: ["Complex texts", "Critical analysis", "Formal Thai", "Thai literature"],
         notes: ["Required for Thai citizens without dual citizenship."]
       },
       {
         code: "FL 620", title: "Thai Language 4", category: "Electives",
         credits: "1.0", semesters: "2", grades: "12", level: "Standard", required: true,
         prerequisite: "Thai national status",
-        overview: "A Grade 12 course strengthening clear Thai communication, literature, history, cultural understanding, presentations, self-discovery, critical thinking, and effective expression.",
-        topics: ["Advanced Thai", "Literature", "History", "Culture", "Presentations", "Critical thinking", "Communication"],
+        overview: "A Grade 12 course strengthening Thai communication, literature, history, presentations, and critical thinking.",
+        topics: ["Advanced Thai", "Literature", "History", "Culture", "Presentations"],
         notes: ["Required for Thai citizens without dual citizenship."]
       },
       {
         code: "SC 318", title: "Engineering Design Foundations", category: "Electives",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Geometry",
-        overview: "A hands-on engineering course developing critical and creative problem solving through drafting, 3D printing, laser printing, programming, electrical circuit analysis, and product design.",
-        topics: ["Engineering design", "Drafting", "3D printing", "Laser printing", "Programming", "Electrical circuits", "Product design"],
-        notes: ["May be repeated and may be taken for one or two semesters."]
+        overview: "A hands-on engineering course covering drafting, 3D printing, laser printing, programming, circuits, and product design.",
+        topics: ["Engineering design", "Drafting", "3D printing", "Programming", "Electrical circuits"],
+        notes: ["The course may be repeated."]
       },
       {
         code: "SC 319", title: "Honors Engineering Design Applications", category: "Electives",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Honors", required: false,
         prerequisite: "Engineering Design Foundations",
-        overview: "An advanced project-based course in which students identify real campus problems, propose engineering solutions, gather feedback, revise designs, build products, and reflect on results.",
-        topics: ["Applied engineering", "Community interviews", "Problem identification", "Prototyping", "Product development", "User feedback", "Reflection"],
+        overview: "An advanced project course in which students identify real campus problems and develop engineering solutions.",
+        topics: ["Applied engineering", "Problem identification", "Prototyping", "Product development"],
         notes: ["The course may be repeated."]
       },
       {
         code: "PE 810", title: "Team Sports", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "An introduction to team sports, basic rules, movement skills, warming up, cooling down, and individual SMART goals through activities such as football, basketball, softball, volleyball, and handball.",
-        topics: ["Team sports", "Rules and strategy", "Throwing and catching", "Dribbling", "Passing", "Warm-up and cool-down", "SMART goals"],
+        overview: "An introduction to team sports, rules, movement skills, warming up, cooling down, and SMART goals.",
+        topics: ["Team sports", "Rules", "Movement skills", "Warm-up", "SMART goals"],
         notes: ["The course may be repeated."]
       },
       {
         code: "PE 819", title: "Target and Leisure Games", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A low-pressure physical education course using target and leisure games to improve accuracy, coordination, strategy, teamwork, listening, communication, and relationship building.",
-        topics: ["Target games", "Leisure games", "Accuracy", "Coordination", "Strategy", "Teamwork", "Game design"],
-        notes: ["Students design an original leisure or target game.", "The course may be repeated."]
+        overview: "A physical education course using target and leisure games to improve accuracy, coordination, strategy, and teamwork.",
+        topics: ["Target games", "Leisure games", "Accuracy", "Coordination", "Strategy"],
+        notes: ["The course may be repeated."]
       },
       {
         code: "PE 811", title: "Personal Fitness", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
         prerequisite: "None",
-        overview: "A holistic fitness course covering aerobic and body-weight exercise, nutrition, healthy lifestyles, workout design, leadership, organisation, and short- and long-term goal setting.",
-        topics: ["Aerobic fitness", "Body-weight exercise", "Nutrition", "Workout planning", "Leadership", "Goal setting", "Healthy lifestyle"],
-        notes: ["Students design and lead individualised fitness plans.", "The course may be repeated."]
+        overview: "A holistic fitness course covering exercise, nutrition, workout design, leadership, and goal setting.",
+        topics: ["Aerobic fitness", "Body-weight exercise", "Nutrition", "Workout planning", "Goal setting"],
+        notes: ["The course may be repeated."]
       },
       {
         code: "PE 817", title: "Lifeguarding", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Basic swimming skills and instructor recommendation",
-        overview: "An entry-level lifeguarding course developing the knowledge and skills to prevent, recognise, and respond to aquatic emergencies and provide initial care until emergency services arrive.",
-        topics: ["Water safety", "Emergency recognition", "Aquatic rescue", "CPR", "First aid", "Emergency response"],
+        overview: "An entry-level lifeguarding course covering prevention, aquatic rescue, emergency response, CPR, and first aid.",
+        topics: ["Water safety", "Aquatic rescue", "CPR", "First aid", "Emergency response"],
         notes: ["Successful students receive Lifeguarding, CPR, and First Aid certification."]
       },
       {
         code: "PE 835", title: "Aquatics Leadership and Instruction", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
         prerequisite: "Basic swimming skills and instructor recommendation",
-        overview: "Training in safe and effective swim instruction for learners of different ages and ability levels, including parent-child aquatics, preschool aquatics, Learn-to-Swim levels, adult swim, and private lessons.",
-        topics: ["Swim instruction", "Water safety", "Lesson planning", "Child aquatics", "Adult swimming", "Leadership", "Skill assessment"],
-        notes: ["Designed to prepare students to teach recreational swimmers."]
+        overview: "Training in safe and effective swim instruction for learners of different ages and ability levels.",
+        topics: ["Swim instruction", "Water safety", "Lesson planning", "Leadership", "Skill assessment"],
+        notes: []
       },
       {
         code: "SS 410", title: "Judeo-Christian History and Literature 1", category: "Religious Studies",
         credits: "0.5", semesters: "1", grades: "10–11", level: "Standard", required: true,
         prerequisite: "None",
-        overview: "A survey of Jewish history leading to the birth of Christ. Students use the NIV Old Testament to examine God's relationship with the Jewish people and discuss its relevance today.",
-        topics: ["Jewish history", "Old Testament", "Biblical literature", "Covenant", "Historical context", "Contemporary relevance"],
-        notes: ["Also known as JCHL 1.", "Required Religious Studies course, normally taken in Grade 10."]
+        overview: "A survey of Jewish history leading to the birth of Christ using the Old Testament.",
+        topics: ["Jewish history", "Old Testament", "Biblical literature", "Historical context"],
+        notes: ["Also known as JCHL 1."]
       },
       {
         code: "SS 420", title: "Judeo-Christian History and Literature 2", category: "Religious Studies",
         credits: "0.5", semesters: "1", grades: "10–11", level: "Standard", required: true,
         prerequisite: "JCHL 1",
-        overview: "A survey of Christianity beginning with the period before the birth of Jesus and continuing through the writings of his disciples. Students examine the New Testament, prophecy, Jesus' life, and Christian history.",
-        topics: ["Christian history", "New Testament", "Jesus", "Biblical prophecy", "Disciples", "Historical context"],
-        notes: ["Also known as JCHL 2.", "Required Religious Studies course, normally taken in Grade 10."]
+        overview: "A survey of Christianity, the New Testament, Jesus, prophecy, and the writings of his disciples.",
+        topics: ["Christian history", "New Testament", "Jesus", "Biblical prophecy"],
+        notes: ["Also known as JCHL 2."]
       },
       {
         code: "SS 415", title: "World Religions", category: "Religious Studies",
         credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: true,
         prerequisite: "JCHL 1 and JCHL 2",
-        overview: "A comparative introduction to Buddhism, Christianity, Hinduism, Islam, Judaism, and Sikhism, focusing on each tradition's core teachings and worldview in the modern world.",
-        topics: ["Buddhism", "Christianity", "Hinduism", "Islam", "Judaism", "Sikhism", "Comparative religion"],
+        overview: "A comparative introduction to Buddhism, Christianity, Hinduism, Islam, Judaism, and Sikhism.",
+        topics: ["Buddhism", "Christianity", "Hinduism", "Islam", "Judaism", "Sikhism"],
         notes: ["Required Religious Studies course."]
       },
       {
         code: "SS 409", title: "Philosophy and Worldview", category: "Religious Studies",
         credits: "0.5", semesters: "1", grades: "11–12", level: "Standard", required: true,
         prerequisite: "JCHL 1 and JCHL 2",
-        overview: "An examination of epistemology, ethics, logic, cosmology, ontology, theology, truth, and metaphysical reality. Students analyse major philosophies and begin forming their own responses to deeper questions about life.",
-        topics: ["Epistemology", "Ethics", "Logic", "Cosmology", "Ontology", "Theology", "Worldview analysis"],
+        overview: "An examination of epistemology, ethics, logic, cosmology, ontology, theology, truth, and metaphysical reality.",
+        topics: ["Epistemology", "Ethics", "Logic", "Cosmology", "Ontology", "Theology"],
         notes: ["Required Religious Studies course."]
       }
     ];
@@ -2286,34 +2303,33 @@
       crest: crestSvg,
       book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>`,
-      grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/></svg>`,
+      grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg>`,
       credit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
       route: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h2a2 2 0 0 0 2-2V8a2 2 0 0 1 2-2h2"/></svg>`,
-      topics: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="7" cy="5" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="19" r="2" fill="currentColor" stroke="none"/></svg>`,
+      topics: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h16"/></svg>`,
       note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h6M9 16h6"/></svg>`,
       check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>`,
       info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>`,
       ap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7z"/></svg>`,
       star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 9.5 9H3l5.2 4L6 20l6-4 6 4-2.2-7L21 9h-6.5z"/></svg>`,
-      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`
+      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`
     };
 
-    /* ---------- Planner state ---------- */
     const plannerYears = ["Grade 9", "Grade 10", "Grade 11", "Grade 12"];
     const THAI_CODES = ["FL 614", "FL 616", "FL 618", "FL 620"];
     const STORAGE_KEY = "ics-course-planner-v2";
 
     const plannerRequirements = [
-      { key: "English", label: "English", required: 4.0 },
-      { key: "Mathematics", label: "Mathematics", required: 3.0 },
-      { key: "Science", label: "Science", required: 3.0 },
-      { key: "Social Studies", label: "Social Studies", required: 3.0 },
-      { key: "Religious Studies", label: "Religious Studies", required: 2.0 },
-      { key: "Foreign Language", label: "Foreign Language", required: 2.0 },
+      { key: "English", label: "English", required: 4 },
+      { key: "Mathematics", label: "Mathematics", required: 3 },
+      { key: "Science", label: "Science", required: 3 },
+      { key: "Social Studies", label: "Social Studies", required: 3 },
+      { key: "Religious Studies", label: "Religious Studies", required: 2 },
+      { key: "Foreign Language", label: "Foreign Language", required: 2 },
       { key: "Physical Education", label: "PE / Health", required: 1.5 },
-      { key: "Fine Arts", label: "Fine Arts", required: 1.0 },
-      { key: "Computer Science", label: "Computer Science", required: 1.0 },
-      { key: "Electives", label: "Electives (incl. Business)", required: 6.0 }
+      { key: "Fine Arts", label: "Fine Arts", required: 1 },
+      { key: "Computer Science", label: "Computer Science", required: 1 },
+      { key: "Electives", label: "Electives (incl. Business)", required: 6 }
     ];
 
     function getDefaultPlannerState() {
@@ -2345,7 +2361,6 @@
 
     let plannerState = loadPlannerState();
 
-    /* ---------- DOM ---------- */
     const nav = document.getElementById("courseNav");
     const content = document.getElementById("content");
     const searchInput = document.getElementById("searchInput");
@@ -2365,9 +2380,10 @@
     let lastViewedCode = "";
     let currentResults = courses;
 
-    /* ---------- Helpers ---------- */
     function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[character]));
     }
 
     function slugify(value) {
@@ -2394,10 +2410,10 @@
 
     function gradeAllowed(course, year) {
       const parts = course.grades.split(/[–-]/).map(Number);
-      const min = parts[0];
-      const max = parts[1] || parts[0];
-      const g = gradeNumber(year);
-      return g >= min && g <= max;
+      const minimum = parts[0];
+      const maximum = parts[1] || parts[0];
+      const grade = gradeNumber(year);
+      return grade >= minimum && grade <= maximum;
     }
 
     function yearOpen(year) {
@@ -2405,7 +2421,7 @@
     }
 
     function savePlannerState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(plannerState)); } catch {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plannerState));
     }
 
     function getPlannedCourses() {
@@ -2430,7 +2446,9 @@
 
     function getCreditsForRequirement(key) {
       return sumCredits(getPlannedCourses().filter(course =>
-        key === "Electives" ? ["Business", "Electives"].includes(course.category) : course.category === key
+        key === "Electives"
+          ? ["Business", "Electives"].includes(course.category)
+          : course.category === key
       ));
     }
 
@@ -2450,7 +2468,6 @@
       return gradeNumber(year) === 12 ? [6, 8] : [7, 8];
     }
 
-    /* ---------- Sidebar & modal ---------- */
     function openSidebar() {
       sidebar.classList.add("open");
       overlay.classList.add("open");
@@ -2473,7 +2490,6 @@
       if (!sidebar.classList.contains("open")) document.body.style.overflow = "";
     }
 
-    /* ---------- Page switching ---------- */
     function setActiveTab(page) {
       const isPlanner = page === "planner";
       document.body.classList.toggle("planner-mode", isPlanner);
@@ -2483,6 +2499,7 @@
 
     function showOverview() {
       setActiveTab("overview");
+
       if (lastViewedCode && courseByCode(lastViewedCode)) {
         selectCourse(lastViewedCode);
       } else {
@@ -2492,6 +2509,7 @@
         history.replaceState(null, "", location.pathname + location.search);
         document.title = "ICS Course Catalogue | 2026–2027";
       }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2504,7 +2522,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* ---------- Catalogue ---------- */
     function renderNavigation(items) {
       nav.innerHTML = "";
       courseCount.textContent = `${items.length} ${items.length === 1 ? "course" : "courses"}`;
@@ -2533,23 +2550,24 @@
           <span class="category-count">${list.length}</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         `;
+
         toggle.addEventListener("click", () => {
           section.classList.toggle("collapsed");
           toggle.setAttribute("aria-expanded", String(!section.classList.contains("collapsed")));
         });
 
-        const listEl = document.createElement("div");
-        listEl.className = "course-list";
+        const listElement = document.createElement("div");
+        listElement.className = "course-list";
 
         list.forEach(course => {
           const button = document.createElement("button");
           button.className = `course-button${selectedCode === course.code ? " active" : ""}`;
           button.innerHTML = `<span class="label">${course.title}</span>${levelTag(course.level)}`;
           button.addEventListener("click", () => selectCourse(course.code));
-          listEl.appendChild(button);
+          listElement.appendChild(button);
         });
 
-        section.append(toggle, listEl);
+        section.append(toggle, listElement);
         nav.appendChild(section);
       });
     }
@@ -2564,7 +2582,10 @@
       renderNavigation(currentResults);
       renderCourse(course);
 
-      if (updateHash) history.replaceState(null, "", `#${slugify(course.code)}-${slugify(course.title)}`);
+      if (updateHash) {
+        history.replaceState(null, "", `#${slugify(course.code)}-${slugify(course.title)}`);
+      }
+
       document.title = `${course.title} | ICS Course Catalogue`;
       closeSidebar();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2572,10 +2593,6 @@
 
     function renderCourse(course) {
       const meta = categoryMeta[course.category];
-      const requirementText = course.required
-        ? "This course is required for the indicated student group or is an approved option that fulfils a named graduation requirement."
-        : `${meta.requirement}. This specific course is an elective or one of several available ways to earn credit in the category.`;
-
       content.style.setProperty("--cat", meta.colour);
 
       const levelBadge = course.level === "AP"
@@ -2584,7 +2601,9 @@
           ? `<span class="badge honors">${icons.star} Honors</span>`
           : `<span class="badge standard">Standard level</span>`;
 
-      const requiredBadge = course.required ? `<span class="badge required">${icons.check} Required</span>` : "";
+      const requiredBadge = course.required
+        ? `<span class="badge required">${icons.check} Required</span>`
+        : "";
 
       content.innerHTML = `
         <div class="breadcrumbs">
@@ -2606,7 +2625,7 @@
           </div>
         </section>
 
-        <section class="stats" aria-label="Course facts">
+        <section class="stats">
           <div class="stat"><div class="stat-label">${icons.credit} Credits</div><div class="stat-value">${course.credits}</div></div>
           <div class="stat"><div class="stat-label">${icons.clock} Length</div><div class="stat-value">${course.semesters} ${course.semesters === "1" ? "semester" : "semesters"}</div></div>
           <div class="stat"><div class="stat-label">${icons.grade} Grade level</div><div class="stat-value">${course.grades}</div></div>
@@ -2634,22 +2653,24 @@
             <p class="overview-text"><strong>${meta.requirement}</strong></p>
             <div class="requirement-callout ${course.required ? "required" : "elective"}">
               ${course.required ? icons.check : icons.info}
-              <span>${requirementText}</span>
+              <span>${course.required
+                ? "This course is required for the indicated student group or is an approved required-course option."
+                : "This specific course is an elective or one of several ways to earn credit in this category."}</span>
             </div>
           </section>
 
           <section class="panel">
             <h2 class="panel-heading"><span class="icon-box">${icons.note}</span>Important notes</h2>
             <ul class="notes">
-              ${(course.notes?.length ? course.notes : ["No additional course-specific notes are listed."]).map(note => `<li>${note}</li>`).join("")}
-              ${course.level === "Honors" ? "<li>Honors courses add 0.5 to the GPA point value under the ICS grading scale.</li>" : ""}
-              ${course.level === "AP" ? "<li>AP designation normally requires completing both semesters and an AP exam score of 2 or higher.</li>" : ""}
+              ${(course.notes.length ? course.notes : ["No additional course-specific notes are listed."]).map(note => `<li>${note}</li>`).join("")}
+              ${course.level === "Honors" ? "<li>Honors courses add 0.5 to the GPA point value.</li>" : ""}
+              ${course.level === "AP" ? "<li>AP designation normally requires both semesters and an AP exam score of 2 or higher.</li>" : ""}
             </ul>
           </section>
         </div>
 
         <div class="source-note">
-          <strong>Planning disclaimer:</strong> Information is based on the ICS 2026–2027 High School Course Handbook and Four Year Planner. Registration does not guarantee placement. Confirm final selections, prerequisites, course availability, and graduation progress with an ICS School Counsellor.
+          <strong>Planning disclaimer:</strong> Confirm final selections, prerequisites, availability, and graduation progress with an ICS School Counsellor.
         </div>
       `;
     }
@@ -2663,7 +2684,7 @@
         <section class="welcome">
           <div class="welcome-icon">${icons.crest}</div>
           <h1>Explore the ICS course catalogue</h1>
-          <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. When you are ready, switch to Course selection to build your four year plan and export it as a PDF.</p>
+          <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. When ready, build your four-year plan and export it as a PDF.</p>
           <div class="welcome-cta">
             <button class="cta-btn primary" id="welcomePlanner">Start course selection</button>
           </div>
@@ -2675,12 +2696,11 @@
           </div>
         </section>
       `;
+
       document.getElementById("welcomePlanner").addEventListener("click", showPlanner);
     }
 
-    /* ---------- Planner ---------- */
     function renderPlanner() {
-      const scrollY = window.scrollY;
       const total = getTotalCredits();
       const counts = getApHonorsCounts();
       const thaiCredits = getThaiCredits();
@@ -2688,9 +2708,11 @@
       function yearCell(course, year) {
         const checked = (plannerState.years[year] || []).includes(course.code);
         const allowed = gradeAllowed(course, year) && yearOpen(year);
+
         if (!allowed && !checked) {
-          return `<td class="plan-cell" style="color:#c9d3df" title="Not offered in ${year}">–</td>`;
+          return `<td class="plan-cell" style="color:#c9d3df">–</td>`;
         }
+
         return `
           <td class="plan-cell${checked ? " on" : ""}">
             <label class="plan-check" title="${escapeHtml(course.title)}, ${year}">
@@ -2706,13 +2728,17 @@
         const list = courses
           .filter(course => course.category === category)
           .filter(course => plannerState.thaiNational || !isThaiCourse(course));
+
         if (!list.length) return "";
 
         const rows = list.map(course => `
           <tr${isThaiCourse(course) ? ' class="thai-row"' : ""}>
             <td class="plan-course-cell">
-              <strong>${course.title} ${levelTag(course.level)}</strong>
-              <small>${course.code} · ${course.credits} cr · Grades ${course.grades}${isThaiCourse(course) ? " · Thai nationals, required" : ""}</small>
+              <strong>
+                ${course.title}${course.required ? '<span class="req-star" title="Required course">*</span>' : ""}
+                ${levelTag(course.level)}
+              </strong>
+              <small>${course.code} · ${course.credits} cr · Grades ${course.grades}${isThaiCourse(course) ? " · Thai nationals only" : ""}</small>
             </td>
             ${plannerYears.map(year => yearCell(course, year)).join("")}
           </tr>
@@ -2727,20 +2753,17 @@
             </div>
             <div class="plan-table-wrap">
               <table class="plan-table">
-                <thead><tr><th>Course</th>${plannerYears.map(year => `<th>${year.replace("Grade ", "Gr ")}</th>`).join("")}</tr></thead>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    ${plannerYears.map(year => `<th>${year.replace("Grade ", "Gr ")}</th>`).join("")}
+                  </tr>
+                </thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
           </div>
         `;
-      }).join("");
-
-      const yearRows = plannerYears.map(year => {
-        const credits = getYearCredits(year);
-        const [min, max] = loadRange(year);
-        const open = yearOpen(year);
-        const ok = !open || (credits >= min && credits <= max);
-        return `<div class="req-row ${ok ? "done" : "warn"}"><strong>${year}${open ? "" : " (not at ICS)"}</strong><span>${credits.toFixed(1)} · aim ${min}–${max}</span></div>`;
       }).join("");
 
       content.innerHTML = `
@@ -2754,7 +2777,7 @@
                 <span class="badge standard">Saves automatically</span>
               </div>
               <h1>Build your high school course plan.</h1>
-              <p>Tick the courses you plan to take in each grade. Dashes mean the course is not offered at that grade level. The planner saves locally in this browser and exports your selections as a separate, professionally formatted A4 document.</p>
+              <p>Tick the courses you plan to take in each grade. Dashes mean the course is not offered at that grade level. Your plan saves locally in this browser.</p>
             </div>
             <div class="planner-actions">
               <button class="planner-btn primary" id="exportPlanner">Export PDF</button>
@@ -2775,7 +2798,7 @@
                 <input id="thaiNationalToggle" type="checkbox" ${plannerState.thaiNational ? "checked" : ""}>
                 Thai national without dual citizenship
               </label>
-              <p>Shows Thai Language 1–4 and tracks them as a required four-year sequence.</p>
+              <p>Shows Thai Language 1–4 and tracks the required four-year sequence.</p>
             </div>
 
             <div class="planner-option">
@@ -2788,64 +2811,43 @@
           </section>
 
           <section class="planner-summary">
-            <div class="summary-card">
-              <span>Total credits</span>
-              <strong>${total.toFixed(1)} / 26.5</strong>
-            </div>
-            <div class="summary-card">
-              <span>AP courses</span>
-              <strong>${counts.ap}</strong>
-            </div>
-            <div class="summary-card">
-              <span>Honors courses</span>
-              <strong>${counts.honors}</strong>
-            </div>
-            <div class="summary-card">
-              <span>Thai requirement</span>
-              <strong>${plannerState.thaiNational ? `${thaiCredits.toFixed(1)} / 4.0` : "Not applicable"}</strong>
-            </div>
-            <div class="summary-card">
-              <span>Yearly credits</span>
-              <strong>${plannerYears.map(year => getYearCredits(year).toFixed(1)).join(" · ")}</strong>
-            </div>
+            <div class="summary-card"><span>Total credits</span><strong>${total.toFixed(1)} / 26.5</strong></div>
+            <div class="summary-card"><span>AP courses</span><strong>${counts.ap}</strong></div>
+            <div class="summary-card"><span>Honors courses</span><strong>${counts.honors}</strong></div>
+            <div class="summary-card"><span>Thai requirement</span><strong>${plannerState.thaiNational ? `${thaiCredits.toFixed(1)} / 4.0` : "Not applicable"}</strong></div>
+            <div class="summary-card"><span>Yearly credits</span><strong>${plannerYears.map(year => getYearCredits(year).toFixed(1)).join(" · ")}</strong></div>
           </section>
 
           <section class="planner-grid-wrap">
             <div class="plan-sheet">
               <div class="plan-sheet-head">
                 <h2>Select courses by grade</h2>
+                <span class="plan-legend"><span class="req-star">*</span> Required course or required-course option</span>
                 <span class="year-total">${total.toFixed(1)} credits selected</span>
               </div>
-              <div class="plan-sheet-body">
-                ${categoryBlocks}
-              </div>
+              <div class="plan-sheet-body">${categoryBlocks}</div>
             </div>
 
             <aside class="plan-side">
               <div class="planner-panel">
-                <div class="planner-panel-head">
-                  <h2>Graduation progress</h2>
-                </div>
+                <div class="planner-panel-head"><h2>Graduation progress</h2></div>
                 <div class="planner-panel-body">
                   <div class="req-list">
                     ${plannerRequirements.map(requirement => {
                       const earned = getCreditsForRequirement(requirement.key);
-                      const met = earned >= requirement.required;
                       return `
-                        <div class="req-row ${met ? "done" : "warn"}">
+                        <div class="req-row ${earned >= requirement.required ? "done" : "warn"}">
                           <strong>${requirement.label}</strong>
                           <span>${earned.toFixed(1)} / ${requirement.required.toFixed(1)}</span>
                         </div>
                       `;
                     }).join("")}
-
                     ${plannerState.thaiNational ? `
                       <div class="req-row ${thaiCredits >= 4 ? "done" : "warn"}">
                         <strong>Thai Language 1–4</strong>
                         <span>${thaiCredits.toFixed(1)} / 4.0</span>
                       </div>
                     ` : ""}
-
                     <div class="req-row ${total >= 26.5 ? "done" : "warn"}">
                       <strong>Total graduation credits</strong>
                       <span>${total.toFixed(1)} / 26.5</span>
@@ -2853,34 +2855,21 @@
                   </div>
                 </div>
               </div>
-
-              <div class="planner-panel" style="margin-top:14px">
-                <div class="planner-panel-head">
-                  <h2>Annual course load</h2>
-                </div>
-                <div class="planner-panel-body">
-                  <div class="req-list">${yearRows}</div>
-                </div>
-              </div>
             </aside>
           </section>
 
           <div class="planner-note">
-            <strong>Planning disclaimer:</strong> This planner does not confirm admission to a course or guarantee that classes can be scheduled together. Prerequisites, AP and Honors eligibility, graduation status, timetable conflicts, and final selections must be confirmed with an ICS School Counsellor.
+            <strong>Planning disclaimer:</strong> This planner does not confirm placement, prerequisites, eligibility, graduation status, or timetable availability.
           </div>
         </div>
       `;
 
       wirePlannerEvents();
-      requestAnimationFrame(() => window.scrollTo(0, scrollY));
     }
 
     function addPlannerCourse(code, year) {
-      const course = courseByCode(code);
-      if (!course || !plannerState.years[year]) return;
-
       plannerYears.forEach(item => {
-        plannerState.years[item] = (plannerState.years[item] || []).filter(existing => existing !== code);
+        plannerState.years[item] = plannerState.years[item].filter(existing => existing !== code);
       });
 
       plannerState.years[year].push(code);
@@ -2889,15 +2878,7 @@
     }
 
     function removePlannerCourse(code, year) {
-      if (!plannerState.years[year]) return;
       plannerState.years[year] = plannerState.years[year].filter(existing => existing !== code);
-      savePlannerState();
-      renderPlanner();
-    }
-
-    function resetPlanner() {
-      if (!window.confirm("Reset every course selection and student detail in this planner?")) return;
-      plannerState = getDefaultPlannerState();
       savePlannerState();
       renderPlanner();
     }
@@ -2905,19 +2886,13 @@
     function wirePlannerEvents() {
       document.querySelectorAll("[data-plan-code]").forEach(checkbox => {
         checkbox.addEventListener("change", () => {
-          const code = checkbox.dataset.planCode;
-          const year = checkbox.dataset.planYear;
-
-          if (checkbox.checked) {
-            addPlannerCourse(code, year);
-          } else {
-            removePlannerCourse(code, year);
-          }
+          checkbox.checked
+            ? addPlannerCourse(checkbox.dataset.planCode, checkbox.dataset.planYear)
+            : removePlannerCourse(checkbox.dataset.planCode, checkbox.dataset.planYear);
         });
       });
 
-      const nameInput = document.getElementById("plannerStudentName");
-      nameInput.addEventListener("input", event => {
+      document.getElementById("plannerStudentName").addEventListener("input", event => {
         plannerState.studentName = event.target.value;
         savePlannerState();
       });
@@ -2950,19 +2925,22 @@
         savePlannerState();
         const button = document.getElementById("savePlanner");
         button.textContent = "Saved";
-        window.setTimeout(() => {
-          if (document.getElementById("savePlanner")) {
-            document.getElementById("savePlanner").textContent = "Save now";
-          }
-        }, 1400);
+        setTimeout(() => {
+          if (document.getElementById("savePlanner")) document.getElementById("savePlanner").textContent = "Save now";
+        }, 1200);
       });
 
-      document.getElementById("resetPlanner").addEventListener("click", resetPlanner);
+      document.getElementById("resetPlanner").addEventListener("click", () => {
+        if (!confirm("Reset every course selection and student detail?")) return;
+        plannerState = getDefaultPlannerState();
+        savePlannerState();
+        renderPlanner();
+      });
+
       document.getElementById("exportPlanner").addEventListener("click", exportPlannerPdf);
       document.getElementById("backToOverview").addEventListener("click", showOverview);
     }
 
-    /* ---------- Separate PDF document ---------- */
     function exportPlannerPdf() {
       plannerState.studentName = document.getElementById("plannerStudentName")?.value || plannerState.studentName;
       savePlannerState();
@@ -2972,59 +2950,35 @@
       const counts = getApHonorsCounts();
       const thaiCredits = getThaiCredits();
       const exportDate = new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+        day: "numeric", month: "long", year: "numeric"
       }).format(new Date());
 
       const selectedYearSections = plannerYears
-        .filter(year => yearOpen(year))
+        .filter(yearOpen)
         .map(year => {
-          const selected = getYearCourses(year).sort((a, b) => {
-            const categoryDifference = Object.keys(categoryMeta).indexOf(a.category) - Object.keys(categoryMeta).indexOf(b.category);
-            return categoryDifference || a.title.localeCompare(b.title);
-          });
-
+          const selected = getYearCourses(year).sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
           const rows = selected.length
             ? selected.map(course => `
                 <tr>
                   <td>
-                    <strong>${escapeHtml(course.title)}</strong>
+                    <strong>${escapeHtml(course.title)}${course.required ? ' <span class="required-star">*</span>' : ""}</strong>
                     <small>${escapeHtml(course.code)}</small>
                   </td>
                   <td>${escapeHtml(course.category)}</td>
-                  <td>${course.level === "Standard" ? "Standard" : escapeHtml(course.level)}</td>
+                  <td>${escapeHtml(course.level)}</td>
                   <td class="number">${Number(course.credits).toFixed(1)}</td>
                 </tr>
               `).join("")
             : `<tr><td colspan="4" class="empty">No courses selected for this year.</td></tr>`;
 
-          const credits = getYearCredits(year);
-          const [minimum, maximum] = loadRange(year);
-          const loadStatus = credits >= minimum && credits <= maximum ? "On target" : credits < minimum ? "Below target" : "Above target";
-
           return `
             <section class="year-section">
               <div class="section-title">
-                <div>
-                  <span class="section-kicker">Academic plan</span>
-                  <h2>${year}</h2>
-                </div>
-                <div class="year-credit">
-                  <strong>${credits.toFixed(1)}</strong>
-                  <span>credits · ${loadStatus}</span>
-                </div>
+                <div><span class="section-kicker">Academic plan</span><h2>${year}</h2></div>
+                <div class="year-credit"><strong>${getYearCredits(year).toFixed(1)}</strong><span>credits selected</span></div>
               </div>
-
               <table>
-                <thead>
-                  <tr>
-                    <th>Course</th>
-                    <th>Department</th>
-                    <th>Level</th>
-                    <th class="number">Credits</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Course</th><th>Department</th><th>Level</th><th class="number">Credits</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </section>
@@ -3034,10 +2988,9 @@
       const requirementRows = plannerRequirements.map(requirement => {
         const earned = getCreditsForRequirement(requirement.key);
         const met = earned >= requirement.required;
-
         return `
           <tr>
-            <td>${escapeHtml(requirement.label)}</td>
+            <td>${requirement.label}</td>
             <td class="number">${earned.toFixed(1)}</td>
             <td class="number">${requirement.required.toFixed(1)}</td>
             <td><span class="status ${met ? "met" : "progress"}">${met ? "Met" : "In progress"}</span></td>
@@ -3045,47 +2998,23 @@
         `;
       }).join("");
 
-      const thaiRequirementRow = plannerState.thaiNational
-        ? `
-          <tr>
-            <td>Thai Language 1–4</td>
-            <td class="number">${thaiCredits.toFixed(1)}</td>
-            <td class="number">4.0</td>
-            <td><span class="status ${thaiCredits >= 4 ? "met" : "progress"}">${thaiCredits >= 4 ? "Met" : "In progress"}</span></td>
-          </tr>
-        `
-        : "";
-
       const pdfWindow = window.open("", "_blank");
 
       if (!pdfWindow) {
-        window.alert("Your browser blocked the PDF window. Allow pop-ups for this site, then try again.");
+        alert("Allow pop-ups for this site, then try exporting again.");
         return;
       }
 
-      pdfWindow.document.open();
       pdfWindow.document.write(`
         <!DOCTYPE html>
         <html lang="en">
         <head>
           <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>${escapeHtml(studentName)} · ICS Four Year Course Plan</title>
-
           <style>
-            @page {
-              size: A4;
-              margin: 12mm;
-            }
-
+            @page { size: A4; margin: 11mm; }
             * { box-sizing: border-box; }
-
-            html {
-              background: #dfe5ec;
-              -webkit-print-color-adjust: exact;
-              print-color-adjust: exact;
-            }
-
+            html { background: #dfe5ec; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             body {
               width: 210mm;
               min-height: 297mm;
@@ -3094,261 +3023,150 @@
               background: #fff;
               font-family: Arial, Helvetica, sans-serif;
               font-size: 10px;
-              line-height: 1.45;
+              line-height: 1.4;
             }
-
-            .document {
-              padding: 0;
-              background: #fff;
-            }
-
             .cover {
               position: relative;
               overflow: hidden;
-              min-height: 88mm;
-              padding: 18mm 16mm 14mm;
+              min-height: 53mm;
+              padding: 10mm 14mm 9mm;
               color: #fff;
-              background:
-                radial-gradient(circle at 90% 5%, rgba(255,255,255,.16), transparent 30%),
-                linear-gradient(135deg, #09182a 0%, #10243e 58%, #1f5f9e 100%);
+              background: linear-gradient(135deg, #09182a 0%, #10243e 58%, #1f5f9e 100%);
             }
-
             .cover::after {
               content: "";
               position: absolute;
-              right: -35mm;
-              bottom: -55mm;
-              width: 110mm;
-              height: 110mm;
+              right: -32mm;
+              bottom: -62mm;
+              width: 100mm;
+              height: 100mm;
               border: 1px solid rgba(255,255,255,.12);
               border-radius: 50%;
-              box-shadow:
-                0 0 0 14mm rgba(255,255,255,.025),
-                0 0 0 28mm rgba(255,255,255,.018);
             }
-
             .identity {
               position: relative;
               z-index: 1;
               display: flex;
               align-items: center;
-              gap: 11px;
+              gap: 9px;
             }
-
             .logo-tile {
-              width: 42px;
-              height: 42px;
+              width: 34px;
+              height: 34px;
               display: grid;
               place-items: center;
-              flex: 0 0 auto;
               background: #fff;
-              border-radius: 10px;
+              border-radius: 8px;
             }
-
-            .logo-tile svg {
-              width: 29px;
-              height: 29px;
-            }
-
+            .logo-tile svg { width: 24px; height: 24px; }
             .school-name {
-              font-size: 9px;
+              font-size: 8px;
               font-weight: 700;
-              letter-spacing: .13em;
+              letter-spacing: .12em;
               text-transform: uppercase;
             }
-
-            .academic-year {
-              margin-top: 2px;
-              color: #b9cbe0;
-              font-size: 8px;
-            }
-
+            .academic-year { color: #b9cbe0; font-size: 7px; }
             .cover-copy {
               position: relative;
               z-index: 1;
-              margin-top: 17mm;
+              margin-top: 7mm;
             }
-
             .cover-label {
               color: #f2c45a;
-              font-size: 8px;
+              font-size: 7px;
               font-weight: 800;
-              letter-spacing: .15em;
+              letter-spacing: .14em;
               text-transform: uppercase;
             }
-
             h1 {
-              max-width: 145mm;
-              margin: 4px 0 0;
-              font-size: 27px;
-              line-height: 1.08;
-              letter-spacing: -.6px;
+              margin: 2px 0 0;
+              font-size: 22px;
+              line-height: 1.05;
             }
-
             .student-name {
-              margin-top: 11px;
+              margin-top: 5px;
               color: #dce8f5;
-              font-size: 13px;
+              font-size: 11px;
               font-weight: 600;
             }
-
             .summary-strip {
               display: grid;
               grid-template-columns: repeat(5, 1fr);
               border-bottom: 1px solid #dce3eb;
-              background: #fff;
             }
-
             .summary-item {
-              min-height: 20mm;
-              padding: 5mm 5mm;
+              min-height: 17mm;
+              padding: 4mm;
               border-right: 1px solid #e0e6ed;
             }
-
             .summary-item:last-child { border-right: 0; }
-
             .summary-item span {
               display: block;
               color: #718096;
-              font-size: 6.7px;
+              font-size: 6px;
               font-weight: 800;
-              letter-spacing: .08em;
               text-transform: uppercase;
             }
-
             .summary-item strong {
               display: block;
-              margin-top: 3px;
+              margin-top: 2px;
               color: #10243e;
-              font-size: 14px;
+              font-size: 13px;
             }
-
-            .main {
-              padding: 9mm 12mm 12mm;
-            }
-
-            .year-section,
-            .requirements {
-              margin-bottom: 8mm;
+            main { padding: 8mm 12mm 11mm; }
+            .year-section, .requirements {
+              margin-bottom: 7mm;
               break-inside: avoid;
               page-break-inside: avoid;
             }
-
             .section-title {
               display: flex;
               align-items: flex-end;
               justify-content: space-between;
-              gap: 12px;
               margin-bottom: 3mm;
-              padding-bottom: 2.5mm;
+              padding-bottom: 2mm;
               border-bottom: 2px solid #10243e;
             }
-
             .section-kicker {
               display: block;
               color: #7b899b;
-              font-size: 6.5px;
+              font-size: 6px;
               font-weight: 800;
-              letter-spacing: .11em;
               text-transform: uppercase;
             }
-
-            h2 {
-              margin: 1px 0 0;
-              color: #10243e;
-              font-size: 16px;
-              line-height: 1.1;
-            }
-
-            .year-credit {
-              text-align: right;
-            }
-
-            .year-credit strong {
-              display: block;
-              color: #10243e;
-              font-size: 14px;
-              line-height: 1;
-            }
-
-            .year-credit span {
-              color: #718096;
-              font-size: 7px;
-            }
-
-            table {
-              width: 100%;
-              border-collapse: collapse;
-              border: 1px solid #dce3eb;
-            }
-
+            h2 { margin: 1px 0 0; color: #10243e; font-size: 15px; }
+            .year-credit { text-align: right; }
+            .year-credit strong { display: block; color: #10243e; font-size: 13px; }
+            .year-credit span { color: #718096; font-size: 7px; }
+            table { width: 100%; border-collapse: collapse; border: 1px solid #dce3eb; }
             th {
-              padding: 2.2mm 2.6mm;
+              padding: 2mm 2.5mm;
               color: #526176;
               background: #edf2f7;
-              border-bottom: 1px solid #d6dee8;
-              font-size: 6.7px;
-              font-weight: 800;
-              letter-spacing: .06em;
+              font-size: 6.5px;
               text-align: left;
               text-transform: uppercase;
             }
-
             td {
-              padding: 2.4mm 2.6mm;
+              padding: 2.2mm 2.5mm;
               border-bottom: 1px solid #e6ebf1;
               vertical-align: top;
             }
-
-            tr:last-child td { border-bottom: 0; }
-
-            td strong {
-              display: block;
-              color: #172a44;
-              font-size: 8.5px;
-            }
-
-            td small {
-              display: block;
-              margin-top: 1px;
-              color: #7a8797;
-              font-size: 6.8px;
-            }
-
-            .number {
-              text-align: right;
-              white-space: nowrap;
-            }
-
-            .empty {
-              padding: 5mm;
-              color: #7a8797;
-              text-align: center;
-            }
-
+            td strong { display: block; color: #172a44; font-size: 8.5px; }
+            td small { display: block; color: #7a8797; font-size: 6.7px; }
+            .number { text-align: right; white-space: nowrap; }
+            .required-star { color: #c58c0d; font-weight: 900; }
+            .empty { padding: 5mm; color: #7a8797; text-align: center; }
             .status {
               display: inline-block;
-              padding: 1.2mm 2.2mm;
+              padding: 1mm 2mm;
               border-radius: 999px;
               font-size: 6.5px;
               font-weight: 800;
-              white-space: nowrap;
             }
-
-            .status.met {
-              color: #20543f;
-              background: #e2f5eb;
-            }
-
-            .status.progress {
-              color: #805718;
-              background: #fff3d5;
-            }
-
-            .requirements .section-title {
-              border-bottom-color: #e5a823;
-            }
-
+            .status.met { color: #20543f; background: #e2f5eb; }
+            .status.progress { color: #805718; background: #fff3d5; }
+            .requirements .section-title { border-bottom-color: #e5a823; }
             .disclaimer {
               margin-top: 4mm;
               padding: 4mm;
@@ -3357,158 +3175,98 @@
               border-left: 3px solid #e5a823;
               font-size: 7px;
             }
-
-            .footer {
+            footer {
               display: flex;
               justify-content: space-between;
-              gap: 10mm;
               padding: 5mm 12mm 7mm;
               color: #788698;
               border-top: 1px solid #dce3eb;
               font-size: 6.8px;
             }
-
             @media screen {
-              body {
-                margin: 24px auto;
-                box-shadow: 0 24px 70px rgba(16,36,62,.22);
-              }
+              body { margin: 24px auto; box-shadow: 0 24px 70px rgba(16,36,62,.22); }
             }
-
             @media print {
-              html, body {
-                width: auto;
-                min-height: auto;
-                margin: 0;
-                background: #fff;
-                box-shadow: none;
-              }
-
-              .cover {
-                min-height: 76mm;
-              }
-
-              .main {
-                padding-top: 7mm;
-              }
+              html, body { width: auto; min-height: auto; margin: 0; background: #fff; box-shadow: none; }
             }
           </style>
         </head>
-
         <body>
-          <article class="document">
-            <header class="cover">
-              <div class="identity">
-                <span class="logo-tile">${crestSvg}</span>
-                <div>
-                  <div class="school-name">International Community School</div>
-                  <div class="academic-year">High School · Academic Year 2026–2027</div>
-                </div>
+          <header class="cover">
+            <div class="identity">
+              <span class="logo-tile">${crestSvg}</span>
+              <div>
+                <div class="school-name">International Community School</div>
+                <div class="academic-year">High School · Academic Year 2026–2027</div>
+              </div>
+            </div>
+            <div class="cover-copy">
+              <span class="cover-label">Student planning document</span>
+              <h1>Four Year Course Plan</h1>
+              <div class="student-name">${escapeHtml(studentName)}</div>
+            </div>
+          </header>
+
+          <section class="summary-strip">
+            <div class="summary-item"><span>Total credits</span><strong>${total.toFixed(1)}</strong></div>
+            <div class="summary-item"><span>Target</span><strong>26.5</strong></div>
+            <div class="summary-item"><span>AP courses</span><strong>${counts.ap}</strong></div>
+            <div class="summary-item"><span>Honors</span><strong>${counts.honors}</strong></div>
+            <div class="summary-item"><span>Starting grade</span><strong>${plannerState.startGrade}</strong></div>
+          </section>
+
+          <main>
+            ${selectedYearSections}
+
+            <section class="requirements">
+              <div class="section-title">
+                <div><span class="section-kicker">Credit audit</span><h2>Graduation requirement progress</h2></div>
+                <div class="year-credit"><strong>${total.toFixed(1)} / 26.5</strong><span>credits selected</span></div>
               </div>
 
-              <div class="cover-copy">
-                <span class="cover-label">Student planning document</span>
-                <h1>Four Year Course Plan</h1>
-                <div class="student-name">${escapeHtml(studentName)}</div>
-              </div>
-            </header>
+              <table>
+                <thead><tr><th>Requirement</th><th class="number">Selected</th><th class="number">Required</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${requirementRows}
+                  ${plannerState.thaiNational ? `
+                    <tr>
+                      <td>Thai Language 1–4</td>
+                      <td class="number">${thaiCredits.toFixed(1)}</td>
+                      <td class="number">4.0</td>
+                      <td><span class="status ${thaiCredits >= 4 ? "met" : "progress"}">${thaiCredits >= 4 ? "Met" : "In progress"}</span></td>
+                    </tr>
+                  ` : ""}
+                </tbody>
+              </table>
 
-            <section class="summary-strip">
-              <div class="summary-item">
-                <span>Total credits</span>
-                <strong>${total.toFixed(1)}</strong>
-              </div>
-              <div class="summary-item">
-                <span>Graduation target</span>
-                <strong>26.5</strong>
-              </div>
-              <div class="summary-item">
-                <span>AP courses</span>
-                <strong>${counts.ap}</strong>
-              </div>
-              <div class="summary-item">
-                <span>Honors courses</span>
-                <strong>${counts.honors}</strong>
-              </div>
-              <div class="summary-item">
-                <span>Starting grade</span>
-                <strong>${escapeHtml(plannerState.startGrade)}</strong>
+              <div class="disclaimer">
+                * Required course or approved required-course option. This is a planning summary, not an official transcript. Confirm final selections and graduation status with an ICS School Counsellor.
               </div>
             </section>
+          </main>
 
-            <main class="main">
-              ${selectedYearSections}
-
-              <section class="requirements">
-                <div class="section-title">
-                  <div>
-                    <span class="section-kicker">Credit audit</span>
-                    <h2>Graduation requirement progress</h2>
-                  </div>
-                  <div class="year-credit">
-                    <strong>${total.toFixed(1)} / 26.5</strong>
-                    <span>credits selected</span>
-                  </div>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Requirement</th>
-                      <th class="number">Selected</th>
-                      <th class="number">Required</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${requirementRows}
-                    ${thaiRequirementRow}
-                  </tbody>
-                </table>
-
-                <div class="disclaimer">
-                  This document is a planning summary, not an official transcript or confirmation of graduation status. Course availability, prerequisites, AP and Honors eligibility, timetable conflicts, and final selections must be confirmed with an ICS School Counsellor.
-                </div>
-              </section>
-            </main>
-
-            <footer class="footer">
-              <span>ICS High School Course Planning</span>
-              <span>Prepared ${escapeHtml(exportDate)}</span>
-            </footer>
-          </article>
+          <footer>
+            <span>ICS High School Course Planning</span>
+            <span>Prepared ${escapeHtml(exportDate)}</span>
+          </footer>
 
           <script>
-            window.addEventListener("load", function () {
-              window.setTimeout(function () {
-                window.print();
-              }, 400);
-            });
+            window.addEventListener("load", () => setTimeout(() => window.print(), 350));
           <\/script>
         </body>
         </html>
       `);
+
       pdfWindow.document.close();
     }
 
-    /* ---------- Tables and search ---------- */
     function renderModalTables() {
       document.getElementById("gradeTable").innerHTML = gradeScale.map(row => `
-        <tr>
-          <td>${row[0]}</td>
-          <td>${row[1]}</td>
-          <td>${row[2]}</td>
-          <td>${row[3]}</td>
-          <td>${row[4]}</td>
-        </tr>
+        <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
       `).join("");
 
       document.getElementById("creditTable").innerHTML = creditRequirements.map(row => `
-        <tr>
-          <td>${row[0]}</td>
-          <td>${row[1]}</td>
-          <td>${row[2]}</td>
-        </tr>
+        <tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>
       `).join("") + `
         <tr class="total-row">
           <td>Total to graduate</td>
@@ -3522,19 +3280,15 @@
       const normalised = query.trim().toLowerCase();
 
       currentResults = normalised
-        ? courses.filter(course => {
-            const searchable = [
-              course.code,
-              course.title,
-              course.category,
-              course.level,
-              course.prerequisite,
-              course.overview,
-              ...course.topics
-            ].join(" ").toLowerCase();
-
-            return searchable.includes(normalised);
-          })
+        ? courses.filter(course => [
+            course.code,
+            course.title,
+            course.category,
+            course.level,
+            course.prerequisite,
+            course.overview,
+            ...course.topics
+          ].join(" ").toLowerCase().includes(normalised))
         : courses;
 
       renderNavigation(currentResults);
@@ -3542,7 +3296,6 @@
       if (normalised && currentResults.length === 1) {
         selectCourse(currentResults[0].code, false);
       } else if (normalised && currentResults.length === 0) {
-        setActiveTab("overview");
         content.innerHTML = `
           <div class="no-results">
             <h2>No matching courses</h2>
@@ -3567,25 +3320,18 @@
         `${slugify(course.code)}-${slugify(course.title)}` === hash
       );
 
-      if (match) {
-        selectCourse(match.code, false);
-        return true;
-      }
-
-      return false;
+      if (!match) return false;
+      selectCourse(match.code, false);
+      return true;
     }
 
-    /* ---------- Events ---------- */
     searchInput.addEventListener("input", event => filterCourses(event.target.value));
-
     menuButton.addEventListener("click", openSidebar);
     sidebarClose.addEventListener("click", closeSidebar);
     overlay.addEventListener("click", closeSidebar);
-
     overviewTab.addEventListener("click", showOverview);
     plannerTab.addEventListener("click", showPlanner);
     brandButton.addEventListener("click", showOverview);
-
     infoButton.addEventListener("click", openModal);
     modalClose.addEventListener("click", closeModal);
 
@@ -3594,27 +3340,9 @@
     });
 
     document.addEventListener("keydown", event => {
-      if (
-        event.key === "/" &&
-        document.activeElement !== searchInput &&
-        !infoModal.classList.contains("open") &&
-        !document.body.classList.contains("planner-mode")
-      ) {
-        event.preventDefault();
-        searchInput.focus();
-      }
-
       if (event.key === "Escape") {
-        if (infoModal.classList.contains("open")) {
-          closeModal();
-          return;
-        }
-
-        if (sidebar.classList.contains("open")) {
-          closeSidebar();
-          return;
-        }
-
+        if (infoModal.classList.contains("open")) return closeModal();
+        if (sidebar.classList.contains("open")) return closeSidebar();
         searchInput.value = "";
         filterCourses("");
         searchInput.blur();
@@ -3628,7 +3356,6 @@
       }
     });
 
-    /* ---------- Initialise ---------- */
     renderModalTables();
     renderNavigation(courses);
 
