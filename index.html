@@ -27,6 +27,7 @@
       --radius: 16px;
       --shadow: 0 16px 44px rgba(17, 38, 66, 0.10);
       --cat: #1e6ed8;
+      --crest-gold: #f1c34a;
     }
 
     * { box-sizing: border-box; }
@@ -105,7 +106,7 @@
       border-radius: 12px;
     }
 
-    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-mark svg { width: 25px; height: 31px; }
 
     .brand-copy strong,
     .brand-copy span { display: block; }
@@ -591,7 +592,7 @@
       box-shadow: 0 10px 22px rgba(16, 36, 62, 0.25);
     }
 
-    .welcome-icon svg { width: 34px; height: 34px; }
+    .welcome-icon svg { width: 34px; height: 43px; }
 
     .welcome h1 {
       margin: 0;
@@ -664,7 +665,7 @@
       border-radius: 10px;
     }
 
-    .modal-crest svg { width: 22px; height: 22px; }
+    .modal-crest svg { width: 22px; height: 28px; }
 
     .modal-header h2 {
       margin: 0;
@@ -734,8 +735,295 @@
     .no-results h2 { margin: 0; color: var(--navy); font-family: "Space Grotesk", sans-serif; }
     .no-results p { color: var(--muted); }
 
-    @media (max-width: 1080px) {
+    .planner-shell { width: min(1380px, 100%); margin: 0 auto; }
+
+    .planner-hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      padding: clamp(26px, 4vw, 44px);
+      color: #fff;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,0.16), transparent 30%),
+        linear-gradient(130deg, var(--navy-deep), #174d89);
+      border-radius: 24px;
+      box-shadow: 0 22px 50px rgba(12, 30, 54, 0.22);
+    }
+
+    .planner-hero h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .planner-hero p {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: rgba(255,255,255,0.84);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .planner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 0 0 132px;
+      justify-content: center;
+    }
+
+    .planner-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .planner-btn.primary { color: var(--navy); background: #fff; }
+    .planner-btn.secondary { color: #fff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); }
+    .planner-btn.danger { color: #ffd9dc; background: rgba(188,63,73,0.26); border: 1px solid rgba(255,176,183,0.2); }
+
+    .planner-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .planner-option {
+      padding: 16px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(25,49,81,0.05);
+    }
+
+    .planner-option label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .planner-option input[type="text"],
+    .planner-option select {
+      width: 100%;
+      height: 40px;
+      margin-top: 8px;
+      padding: 0 11px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cfd9e5;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .planner-option p { margin: 7px 0 0; color: var(--muted); font-size: 0.68rem; line-height: 1.45; }
+
+    .planner-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .summary-card {
+      padding: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+      border-radius: 13px;
+      box-shadow: 0 8px 22px rgba(25,49,81,0.05);
+    }
+
+    .summary-card span { display: block; color: #8492a4; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; }
+    .summary-card strong { display: block; margin-top: 5px; color: var(--navy); font-family: "Space Grotesk", sans-serif; font-size: 1rem; }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .planner-grid-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .plan-sheet {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(25, 49, 81, 0.07);
+      overflow: hidden;
+    }
+
+    .plan-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #f7f9fc);
+    }
+
+    .plan-sheet-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.04rem;
+    }
+
+    .year-total { color: var(--muted); font-size: 0.74rem; font-weight: 700; }
+    .plan-sheet-body { padding: 10px 18px 20px; }
+
+    .plan-category { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .plan-category:last-child { border-bottom: 0; }
+
+    .plan-category-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .plan-category-head .category-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--category-colour);
+      background: color-mix(in srgb, var(--category-colour) 13%, #fff);
+    }
+
+    .plan-category-head h3 {
+      margin: 0;
+      color: var(--navy);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .plan-cat-req {
+      margin-left: auto;
+      color: #8492a4;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .plan-table-wrap { overflow-x: auto; }
+
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .plan-table thead th {
+      padding: 7px 8px;
+      color: #5c6b7f;
+      background: #f4f7fa;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .plan-table thead th:first-child { text-align: left; border-radius: 8px 0 0 8px; }
+    .plan-table thead th:last-child { border-radius: 0 8px 8px 0; }
+
+    .plan-course-cell { padding: 9px 10px 9px 4px; }
+    .plan-course-cell strong { display: block; color: var(--navy); font-size: 0.8rem; line-height: 1.3; }
+    .plan-course-cell small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.68rem; }
+
+    .plan-table tbody tr { border-bottom: 1px solid #eef2f7; }
+    .plan-table tbody tr:hover { background: #f8fafc; }
+    .thai-row { background: color-mix(in srgb, var(--crest-gold) 10%, #fff); }
+
+    .plan-cell { width: 54px; text-align: center; }
+    .plan-cell.on { background: color-mix(in srgb, var(--category-colour) 10%, #fff); }
+
+    .plan-check { position: relative; display: inline-grid; place-items: center; cursor: pointer; }
+    .plan-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+
+    .plan-check span {
+      width: 20px;
+      height: 20px;
+      display: block;
+      background: #fff;
+      border: 2px solid #c3cedb;
+      border-radius: 6px;
+      transition: 140ms ease;
+    }
+
+    .plan-check input:checked + span {
+      background: var(--category-colour);
+      border-color: var(--category-colour);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+      background-size: 14px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .plan-check input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--category-colour) 35%, #fff); }
+
+    .plan-side { position: sticky; top: calc(var(--header-height) + 16px); }
+
+    .planner-panel {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(25,49,81,0.07);
+    }
+
+    .planner-panel-head { padding: 15px 17px; border-bottom: 1px solid var(--line); background: #f7f9fc; }
+    .planner-panel-head h2 { margin: 0; color: var(--navy); font-family: "Space Grotesk", sans-serif; font-size: 1rem; }
+    .planner-panel-body { padding: 16px; }
+
+    .req-list { display: grid; gap: 8px; }
+    .req-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 11px; border-radius: 9px; font-size: 0.74rem; }
+    .req-row.done { color: #285b46; background: #e9f8f1; }
+    .req-row.warn { color: #7d5620; background: #fff5df; }
+    .req-row span { white-space: nowrap; font-weight: 800; }
+
+    .planner-note {
+      margin-top: 18px;
+      padding: 15px 18px;
+      color: #6b7a8d;
+      background: rgba(255,255,255,0.72);
+      border: 1px dashed #c4d0dd;
+      border-radius: 12px;
+      font-size: 0.75rem;
+    }
+
+    .planner-note strong { color: #46576c; }
+
+    body.planner-mode .sidebar,
+    body.planner-mode .header-search,
+    body.planner-mode .menu-button { display: none; }
+
+    body.planner-mode .main { padding-top: 26px; }
+    body.planner-mode .app { display: block; }
+    body.planner-mode .content { width: min(1400px, 100%); }
+
+    @media (max-width: 1180px) {
       .header-meta { display: none; }
+      .planner-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .planner-grid-wrap { grid-template-columns: 1fr; }
+      .plan-side { position: static; }
     }
 
     @media (max-width: 900px) {
@@ -764,6 +1052,9 @@
       .sidebar-close { width: 36px; height: 36px; display: inline-flex; background: #eef3f7; border-radius: 9px; }
       .main { padding: 26px 16px 60px; }
       .hero-watermark { width: 180px; height: 180px; opacity: 0.11; }
+      .planner-hero { flex-direction: column; }
+      .planner-actions { flex: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+      .planner-options { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
@@ -781,6 +1072,10 @@
       .panel.full { grid-column: auto; }
       .modal { max-height: 92vh; border-radius: 16px; }
       .modal-body { padding: 18px; }
+      .planner-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-sheet-body { padding-inline: 12px; }
+      .plan-category-head { align-items: flex-start; flex-wrap: wrap; }
+      .plan-cat-req { width: 100%; margin-left: 38px; text-align: left; }
     }
 
     @media (max-width: 420px) {
@@ -788,15 +1083,18 @@
       .stat, .stat:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
       .stat:last-child { border-bottom: 0; }
       .welcome-stats { gap: 18px; }
+      .planner-summary { grid-template-columns: 1fr; }
     }
 
     @media print {
       body { background: #fff; }
       body::before { display: none; }
-      .announcement, .topbar, .sidebar, .modal-backdrop { display: none !important; }
+      .announcement, .topbar, .sidebar, .modal-backdrop, .planner-actions { display: none !important; }
       .app { display: block; }
       .main { padding: 0; }
-      .hero-card, .panel, .stats { box-shadow: none; }
+      .hero-card, .panel, .stats, .plan-sheet, .planner-panel { box-shadow: none; }
+      .planner-grid-wrap { display: block; }
+      .plan-side { margin-top: 16px; }
     }
   </style>
 </head>
@@ -815,11 +1113,11 @@
 
     <div class="brand">
       <span class="brand-mark" aria-label="ICS crest">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/>
-          <path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/>
-          <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/>
-          <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <path d="M4 3H11V10H4V3Z" fill="#1B2336" />
+            <path d="M13 3H20V10H13V3Z" fill="#1B2336" />
+            <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823" />
+            <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823" />
         </svg>
       </span>
       <div class="brand-copy">
@@ -837,6 +1135,13 @@
     </label>
 
     <div class="header-actions">
+      <button class="info-button" id="plannerButton" aria-label="Open four year planner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        <span>Four year planner</span>
+      </button>
+
       <button class="info-button" id="infoButton">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/>
@@ -881,11 +1186,14 @@
     <div class="modal">
       <div class="modal-header">
         <span class="modal-crest" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/>
-            <path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/>
-            <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/>
-            <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/>
+          <svg viewBox="0 0 80 100" fill="none">
+            <path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" fill="#10243E"/>
+            <rect x="9" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/>
+            <rect x="43" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/>
+            <path d="M11 49H37V84C25 80 15 71 11 60V49Z" fill="#F1C34A"/>
+            <path d="M43 49H69V60C65 71 55 80 43 84V49Z" fill="#F1C34A"/>
+            <path d="M40 9V88" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" stroke="#FFFFFF" stroke-width="3.4"/>
           </svg>
         </span>
         <div>
@@ -1124,7 +1432,6 @@
         topics: ["Nonfiction", "Memoir", "Journalism", "Informational writing", "Videography", "Student blogs"],
         notes: ["Usually offered in the second semester."]
       },
-
       {
         code: "MA 201", title: "Algebra 1", category: "Mathematics",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
@@ -1213,7 +1520,6 @@
         topics: ["Exploring data", "Study design", "Sampling", "Probability", "Simulation", "Confidence intervals", "Hypothesis testing"],
         notes: ["A graphing calculator is required."]
       },
-
       {
         code: "SC 301", title: "Intro to Chemistry and Physics", category: "Science",
         credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: false,
@@ -1326,7 +1632,6 @@
         topics: ["Ecosystems", "Geology", "Environmental change", "Human impacts", "Resource management", "Scientific analysis", "Outdoor laboratories"],
         notes: ["Includes significant outdoor laboratory work."]
       },
-
       {
         code: "SS 401", title: "World Geography", category: "Social Studies",
         credits: "1.0", semesters: "2", grades: "9", level: "Standard", required: true,
@@ -1407,7 +1712,6 @@
         topics: ["Economic indicators", "National income", "Macroeconomic models", "Fiscal policy", "Monetary policy", "Economic growth"],
         notes: ["One-semester AP course."]
       },
-
       {
         code: "BU 100", title: "Business", category: "Business",
         credits: "0.5", semesters: "1", grades: "10–12", level: "Standard", required: false,
@@ -1464,7 +1768,6 @@
         topics: ["Financial statements", "Accounting", "Time value of money", "Quantitative methods", "Corporate finance", "NPV", "IRR"],
         notes: ["Designed for future business students, employees, and entrepreneurs."]
       },
-
       {
         code: "CT 701", title: "Applied Technologies", category: "Computer Science",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
@@ -1529,7 +1832,6 @@
         topics: ["Threats and vulnerabilities", "Risk management", "Network security", "Device security", "Data security", "Application security", "Cybersecurity careers"],
         notes: ["An AP Career Kickstart course."]
       },
-
       {
         code: "FA 503", title: "Theatre Arts 1–4", category: "Fine Arts",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
@@ -1658,7 +1960,6 @@
         topics: ["Sustained investigation", "Portfolio development", "Inquiry", "Experimentation", "Revision", "Communication", "Reflection"],
         notes: ["The course may be repeated."]
       },
-
       {
         code: "FL 601", title: "Spanish 1", category: "Foreign Language",
         credits: "1.0", semesters: "2", grades: "9–12", level: "Standard", required: false,
@@ -1771,7 +2072,6 @@
         topics: ["Thai reading", "Thai writing", "Vocabulary", "Grammar", "Literacy development", "Personalised instruction"],
         notes: ["Available only to international, non-Thai students."]
       },
-
       {
         code: "FA 502", title: "Speech", category: "Electives",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
@@ -1868,7 +2168,6 @@
         topics: ["Applied engineering", "Community interviews", "Problem identification", "Prototyping", "Product development", "User feedback", "Reflection"],
         notes: ["The course may be repeated."]
       },
-
       {
         code: "PE 810", title: "Team Sports", category: "Physical Education",
         credits: "0.5", semesters: "1", grades: "9–12", level: "Standard", required: false,
@@ -1909,7 +2208,6 @@
         topics: ["Swim instruction", "Water safety", "Lesson planning", "Child aquatics", "Adult swimming", "Leadership", "Skill assessment"],
         notes: ["Designed to prepare students to teach recreational swimmers."]
       },
-
       {
         code: "SS 410", title: "Judeo-Christian History and Literature 1", category: "Religious Studies",
         credits: "0.5", semesters: "1", grades: "10–11", level: "Standard", required: true,
@@ -1945,7 +2243,7 @@
     ];
 
     const icons = {
-      crest: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/><path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/><path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/><path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/></svg>`,
+      crest: `<svg viewBox="0 0 80 100" fill="none"><path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" fill="#10243E"/><rect x="9" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/><rect x="43" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/><path d="M11 49H37V84C25 80 15 71 11 60V49Z" fill="#F1C34A"/><path d="M43 49H69V60C65 71 55 80 43 84V49Z" fill="#F1C34A"/><path d="M40 9V88" stroke="#FFFFFF" stroke-width="3"/><path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" stroke="#FFFFFF" stroke-width="3.4"/></svg>`,
       book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>`,
       grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/></svg>`,
@@ -1959,6 +2257,49 @@
       star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 9.5 9H3l5.2 4L6 20l6-4 6 4-2.2-7L21 9h-6.5z"/></svg>`
     };
 
+    const plannerYears = ["Grade 9", "Grade 10", "Grade 11", "Grade 12"];
+    const plannerRequirements = [
+      { key: "English", label: "English", required: 4.0 },
+      { key: "Mathematics", label: "Mathematics", required: 3.0 },
+      { key: "Science", label: "Science", required: 3.0 },
+      { key: "Social Studies", label: "Social Studies", required: 3.0 },
+      { key: "Religious Studies", label: "Religious Studies", required: 2.0 },
+      { key: "Foreign Language", label: "Foreign Language", required: 2.0 },
+      { key: "Physical Education", label: "PE / Health", required: 1.5 },
+      { key: "Fine Arts", label: "Fine Arts", required: 1.0 },
+      { key: "Computer Science", label: "Computer Science", required: 1.0 },
+      { key: "Electives", label: "Electives", required: 6.0 }
+    ];
+
+    function getDefaultPlannerState() {
+      return {
+        studentName: "",
+        thaiNational: false,
+        startGrade: "Grade 9",
+        years: Object.fromEntries(plannerYears.map(year => [year, []]))
+      };
+    }
+
+    function loadPlannerState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ics-course-planner") || "null");
+        const initial = getDefaultPlannerState();
+        if (!saved || typeof saved !== "object") return initial;
+        return {
+          ...initial,
+          ...saved,
+          years: Object.fromEntries(plannerYears.map(year => [
+            year,
+            Array.isArray(saved.years?.[year]) ? saved.years[year] : []
+          ]))
+        };
+      } catch {
+        return getDefaultPlannerState();
+      }
+    }
+
+    let plannerState = loadPlannerState();
+
     const nav = document.getElementById("courseNav");
     const content = document.getElementById("content");
     const searchInput = document.getElementById("searchInput");
@@ -1967,6 +2308,7 @@
     const overlay = document.getElementById("overlay");
     const menuButton = document.getElementById("menuButton");
     const sidebarClose = document.getElementById("sidebarClose");
+    const plannerButton = document.getElementById("plannerButton");
     const infoButton = document.getElementById("infoButton");
     const infoModal = document.getElementById("infoModal");
     const modalClose = document.getElementById("modalClose");
@@ -2004,6 +2346,92 @@
     function closeModal() {
       infoModal.classList.remove("open");
       if (!sidebar.classList.contains("open")) document.body.style.overflow = "";
+    }
+
+    function courseByCode(code) {
+      return courses.find(course => course.code === code);
+    }
+
+    function isThaiCourse(course) {
+      return Boolean(course && ["FL 614", "FL 616", "FL 618", "FL 620"].includes(course.code));
+    }
+
+    function savePlannerState() {
+      localStorage.setItem("ics-course-planner", JSON.stringify(plannerState));
+    }
+
+    function getPlannedCourses() {
+      return Object.values(plannerState.years)
+        .flat()
+        .map(courseByCode)
+        .filter(Boolean);
+    }
+
+    function getTotalCredits() {
+      return getPlannedCourses().reduce((sum, course) => sum + Number(course.credits || 0), 0);
+    }
+
+    function getYearCredits(year) {
+      return (plannerState.years[year] || [])
+        .map(courseByCode)
+        .filter(Boolean)
+        .reduce((sum, course) => sum + Number(course.credits || 0), 0);
+    }
+
+    function getApHonorsCounts() {
+      return getPlannedCourses().reduce((counts, course) => {
+        if (course.level === "AP") counts.ap += 1;
+        if (course.level === "Honors") counts.honors += 1;
+        return counts;
+      }, { ap: 0, honors: 0 });
+    }
+
+    function getCreditsForCategory(category) {
+      return getPlannedCourses()
+        .filter(course => course.category === category && !isThaiCourse(course))
+        .reduce((sum, course) => sum + Number(course.credits || 0), 0);
+    }
+
+    function addPlannerCourse(code, year) {
+      if (!plannerState.years[year]) return;
+      plannerYears.forEach(item => {
+        plannerState.years[item] = plannerState.years[item].filter(existing => existing !== code);
+      });
+      plannerState.years[year].push(code);
+      savePlannerState();
+      renderPlanner();
+    }
+
+    function removePlannerCourse(code, year) {
+      if (!plannerState.years[year]) return;
+      plannerState.years[year] = plannerState.years[year].filter(existing => existing !== code);
+      savePlannerState();
+      renderPlanner();
+    }
+
+    function resetPlanner() {
+      if (!confirm("Reset the entire four year course plan?")) return;
+      plannerState = getDefaultPlannerState();
+      savePlannerState();
+      renderPlanner();
+    }
+
+    function exportPlannerPdf() {
+      window.print();
+    }
+
+    function openPlanner() {
+      selectedCode = "";
+      document.body.classList.add("planner-mode");
+      history.replaceState(null, "", "#four-year-planner");
+      document.title = "Four Year Planner | ICS Course Catalogue";
+      closeSidebar();
+      renderPlanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closePlannerMode() {
+      document.body.classList.remove("planner-mode");
     }
 
     function renderNavigation(items) {
@@ -2062,6 +2490,7 @@
       const course = courses.find(item => item.code === code);
       if (!course) return;
 
+      closePlannerMode();
       selectedCode = code;
       renderNavigation(currentResults);
       renderCourse(course);
@@ -2191,6 +2620,7 @@
     }
 
     function renderWelcome() {
+      closePlannerMode();
       content.style.setProperty("--cat", "#1e6ed8");
       const apCount = courses.filter(course => course.level === "AP").length;
       const honorsCount = courses.filter(course => course.level === "Honors").length;
@@ -2208,6 +2638,208 @@
           </div>
         </section>
       `;
+    }
+
+    function renderPlanner() {
+      const planned = getPlannedCourses();
+      const total = getTotalCredits();
+      const apHonors = getApHonorsCounts();
+      const thaiRequiredCredits = plannerState.thaiNational ? 4.0 : 0;
+      const thaiCompleted = planned.filter(isThaiCourse).reduce((sum, course) => sum + Number(course.credits || 0), 0);
+
+      const categoriesInOrder = Object.keys(categoryMeta);
+      const plannedSet = new Set(Object.values(plannerState.years).flat());
+
+      function yearCell(course, year) {
+        const checked = plannerState.years[year]?.includes(course.code);
+        return `
+          <td class="plan-cell${checked ? " on" : ""}">
+            <label class="plan-check">
+              <input type="checkbox" data-plan-code="${course.code}" data-plan-year="${year}" ${checked ? "checked" : ""}>
+              <span></span>
+            </label>
+          </td>
+        `;
+      }
+
+      const categoryBlocks = categoriesInOrder.map(category => {
+        const meta = categoryMeta[category];
+        let catCourses = courses.filter(course => course.category === category);
+        if (!plannerState.thaiNational) catCourses = catCourses.filter(course => !isThaiCourse(course));
+        if (!catCourses.length) return "";
+
+        const rows = catCourses.map(course => `
+          <tr${isThaiCourse(course) ? ' class="thai-row"' : ""}>
+            <td class="plan-course-cell">
+              <strong>${course.title}</strong>
+              <small>${course.code} · ${course.credits} cr${course.level !== "Standard" ? ` · ${course.level}` : ""}${isThaiCourse(course) ? " · Thai nationals only" : ""}</small>
+            </td>
+            ${plannerYears.map(year => yearCell(course, year)).join("")}
+          </tr>
+        `).join("");
+
+        return `
+          <div class="plan-category" style="--category-colour:${meta.colour}">
+            <div class="plan-category-head">
+              <span class="category-icon">${meta.icon}</span>
+              <h3>${category}</h3>
+              <span class="plan-cat-req">${meta.requirement}</span>
+            </div>
+            <div class="plan-table-wrap">
+              <table class="plan-table">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    ${plannerYears.map(year => `<th>${year.replace("Grade ", "Gr ")}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      content.innerHTML = `
+        <div class="planner-shell">
+          <section class="planner-hero">
+            <div>
+              <div class="eyebrow">
+                <span class="course-code">ICS Four Year Planner</span>
+                <span class="badge standard">Local save</span>
+                <span class="badge honors">PDF export</span>
+              </div>
+              <h1>Build your high school course plan.</h1>
+              <p>Tick the courses you intend to take in each grade. Credits and graduation requirements update as you go, your plan saves automatically in this browser, and you can export a professional PDF when it looks right.</p>
+            </div>
+            <div class="planner-actions">
+              <button class="planner-btn primary" id="exportPlanner">Export PDF</button>
+              <button class="planner-btn secondary" id="savePlanner">Save now</button>
+              <button class="planner-btn danger" id="resetPlanner">Reset</button>
+            </div>
+          </section>
+
+          <section class="planner-options">
+            <div class="planner-option">
+              <label>Student name</label>
+              <input id="plannerStudentName" type="text" value="${plannerState.studentName || ""}" placeholder="Type your full name">
+              <p>Appears at the top of the exported PDF.</p>
+            </div>
+            <div class="planner-option">
+              <label>
+                <input id="thaiNationalToggle" type="checkbox" ${plannerState.thaiNational ? "checked" : ""}>
+                Thai national without dual citizenship
+              </label>
+              <p>Adds the required Thai 1–4 path. Thai national courses stay hidden otherwise.</p>
+            </div>
+            <div class="planner-option">
+              <label>Starting grade</label>
+              <select id="plannerStartGrade">
+                ${plannerYears.map(year => `<option value="${year}" ${plannerState.startGrade === year ? "selected" : ""}>${year}</option>`).join("")}
+              </select>
+              <p>Useful if you join ICS after Grade 9.</p>
+            </div>
+          </section>
+
+          <section class="planner-summary">
+            <div class="summary-card"><span>Total credits</span><strong>${total.toFixed(1)} / 26.5</strong></div>
+            <div class="summary-card"><span>AP classes</span><strong>${apHonors.ap}</strong></div>
+            <div class="summary-card"><span>Honors classes</span><strong>${apHonors.honors}</strong></div>
+            <div class="summary-card"><span>Thai requirement</span><strong>${plannerState.thaiNational ? `${thaiCompleted.toFixed(1)} / 4.0` : "N/A"}</strong></div>
+            <div class="summary-card"><span>Per year</span><strong>${plannerYears.map(y => getYearCredits(y).toFixed(1)).join(" / ")}</strong></div>
+          </section>
+
+          <section class="planner-grid-wrap">
+            <div class="plan-sheet">
+              <div class="plan-sheet-head">
+                <h2>Select your courses by grade</h2>
+                <span class="year-total">${total.toFixed(1)} total credits selected</span>
+              </div>
+              <div class="plan-sheet-body">
+                ${categoryBlocks}
+              </div>
+            </div>
+
+            <aside class="plan-side">
+              <div class="planner-panel">
+                <div class="planner-panel-head"><h2>Graduation progress</h2></div>
+                <div class="planner-panel-body">
+                  <div class="req-list">
+                    ${plannerRequirements.map(req => {
+                      const earned = getCreditsForCategory(req.key);
+                      const met = earned >= req.required;
+                      return `<div class="req-row ${met ? "done" : "warn"}"><strong>${req.label}</strong><span>${earned.toFixed(1)} / ${req.required.toFixed(1)}</span></div>`;
+                    }).join("")}
+                    ${plannerState.thaiNational ? `<div class="req-row ${thaiCompleted >= thaiRequiredCredits ? "done" : "warn"}"><strong>Thai 1–4</strong><span>${thaiCompleted.toFixed(1)} / ${thaiRequiredCredits.toFixed(1)}</span></div>` : ""}
+                    <div class="req-row ${total >= 26.5 ? "done" : "warn"}"><strong>Total to graduate</strong><span>${total.toFixed(1)} / 26.5</span></div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </section>
+
+          <div class="planner-note">
+            <strong>Planning disclaimer:</strong> This tool is for planning only. Course availability, prerequisites, schedule conflicts, counsellor approval, AP placement, and graduation status must be confirmed by ICS. The planner saves only in this browser through local storage.
+          </div>
+        </div>
+      `;
+
+      wirePlannerEvents();
+    }
+
+    function wirePlannerEvents() {
+      document.querySelectorAll("[data-plan-code]").forEach(box => {
+        box.addEventListener("change", () => {
+          const code = box.dataset.planCode;
+          const year = box.dataset.planYear;
+          if (box.checked) {
+            addPlannerCourse(code, year);
+          } else {
+            removePlannerCourse(code, year);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-add-course]").forEach(button => {
+        button.addEventListener("click", () => {
+          const code = button.dataset.addCourse;
+          const select = document.querySelector(`[data-course-year="${CSS.escape(code)}"]`);
+          addPlannerCourse(code, select.value);
+        });
+      });
+
+      document.querySelectorAll("[data-remove-course]").forEach(button => {
+        button.addEventListener("click", () => removePlannerCourse(button.dataset.removeCourse, button.dataset.removeYear));
+      });
+
+      document.getElementById("plannerStudentName").addEventListener("input", event => {
+        plannerState.studentName = event.target.value;
+        savePlannerState();
+      });
+
+      document.getElementById("thaiNationalToggle").addEventListener("change", event => {
+        plannerState.thaiNational = event.target.checked;
+        if (!plannerState.thaiNational) {
+          plannerYears.forEach(year => {
+            plannerState.years[year] = plannerState.years[year].filter(code => !isThaiCourse(courseByCode(code)));
+          });
+        }
+        savePlannerState();
+        renderPlanner();
+      });
+
+      document.getElementById("plannerStartGrade").addEventListener("change", event => {
+        plannerState.startGrade = event.target.value;
+        savePlannerState();
+      });
+
+      document.getElementById("savePlanner").addEventListener("click", () => {
+        savePlannerState();
+        alert("Saved in this browser.");
+      });
+
+      document.getElementById("resetPlanner").addEventListener("click", resetPlanner);
+      document.getElementById("exportPlanner").addEventListener("click", exportPlannerPdf);
     }
 
     function renderModalTables() {
@@ -2260,6 +2892,7 @@
       if (normalised && currentResults.length === 1) {
         selectCourse(currentResults[0].code, false);
       } else if (normalised && currentResults.length === 0) {
+        closePlannerMode();
         content.innerHTML = `
           <div class="no-results">
             <h2>No matching courses</h2>
@@ -2273,6 +2906,14 @@
       if (!location.hash) return false;
 
       const hash = location.hash.slice(1);
+
+      if (hash === "four-year-planner") {
+        document.body.classList.add("planner-mode");
+        renderPlanner();
+        document.title = "Four Year Planner | ICS Course Catalogue";
+        return true;
+      }
+
       const match = courses.find(course =>
         `${slugify(course.code)}-${slugify(course.title)}` === hash
       );
@@ -2308,13 +2949,16 @@
     menuButton.addEventListener("click", openSidebar);
     sidebarClose.addEventListener("click", closeSidebar);
     overlay.addEventListener("click", closeSidebar);
+    plannerButton.addEventListener("click", openPlanner);
     infoButton.addEventListener("click", openModal);
     modalClose.addEventListener("click", closeModal);
     infoModal.addEventListener("click", event => {
       if (event.target === infoModal) closeModal();
     });
 
-    window.addEventListener("hashchange", loadFromHash);
+    window.addEventListener("hashchange", () => {
+      if (!loadFromHash() && !location.hash) renderWelcome();
+    });
 
     renderModalTables();
     renderNavigation(courses);
