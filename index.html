@@ -15,17 +15,17 @@
     :root {
       --navy: #10243e;
       --navy-deep: #09182a;
+      --gold: #e5a823;
       --blue: #1e6ed8;
       --blue-light: #eaf3ff;
       --ink: #152338;
       --muted: #607086;
-      --line: #dce4ed;
+      --line: #dde5ee;
       --surface: #ffffff;
-      --background: #f5f7fa;
       --sidebar-width: clamp(235px, 20vw, 295px);
       --header-height: 76px;
       --radius: 16px;
-      --shadow: 0 14px 40px rgba(22, 42, 69, 0.08);
+      --shadow: 0 16px 44px rgba(17, 38, 66, 0.10);
       --cat: #1e6ed8;
     }
 
@@ -33,11 +33,32 @@
     html { scroll-behavior: smooth; }
 
     body {
+      position: relative;
       margin: 0;
       color: var(--ink);
-      background: var(--background);
       font-family: "DM Sans", sans-serif;
       line-height: 1.6;
+      background-color: #eef2f8;
+      background-image:
+        radial-gradient(900px 520px at 88% -8%, rgba(30, 110, 216, 0.16), transparent 62%),
+        radial-gradient(760px 480px at -8% 12%, rgba(229, 168, 35, 0.13), transparent 58%),
+        radial-gradient(1100px 700px at 50% 108%, rgba(16, 36, 62, 0.10), transparent 60%),
+        linear-gradient(180deg, #f8fafd 0%, #eef2f8 46%, #e7ecf4 100%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(16, 36, 62, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 36, 62, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(1200px 780px at 62% 14%, #000 0%, rgba(0,0,0,0.55) 46%, transparent 88%);
+      mask-image: radial-gradient(1200px 780px at 62% 14%, #000 0%, rgba(0,0,0,0.55) 46%, transparent 88%);
     }
 
     button, input, select { font: inherit; }
@@ -65,40 +86,26 @@
       gap: 18px;
       padding: 0 22px;
       color: #fff;
-      background: rgba(16, 36, 62, 0.97);
+      background: rgba(13, 31, 54, 0.96);
       border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(9, 24, 42, 0.18);
       backdrop-filter: blur(14px);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: "Space Grotesk", sans-serif;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; }
 
     .brand-mark {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      overflow: hidden;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
       border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.22);
     }
 
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 3px;
-    }
-
-    .brand-mark svg { display: none; width: 40px; height: 40px; }
-    .brand-mark.fallback img { display: none; }
-    .brand-mark.fallback svg { display: block; }
+    .brand-mark svg { width: 25px; height: 25px; }
 
     .brand-copy strong,
     .brand-copy span { display: block; }
@@ -113,12 +120,7 @@
       font-weight: 500;
     }
 
-    .header-search {
-      position: relative;
-      flex: 1;
-      max-width: 470px;
-      margin-left: 10px;
-    }
+    .header-search { position: relative; flex: 1; max-width: 470px; margin-left: 10px; }
 
     .header-search svg {
       position: absolute;
@@ -150,12 +152,7 @@
       box-shadow: 0 0 0 4px rgba(255,255,255,0.07);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-left: auto;
-    }
+    .header-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 
     .info-button {
       display: inline-flex;
@@ -184,13 +181,7 @@
     .header-meta span { color: #aebfd5; font-size: 0.71rem; }
 
     .menu-button,
-    .sidebar-close {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border: 0;
-      cursor: pointer;
-    }
+    .sidebar-close { display: none; align-items: center; justify-content: center; border: 0; cursor: pointer; }
 
     .menu-button {
       width: 42px;
@@ -215,8 +206,9 @@
       height: calc(100vh - var(--header-height));
       overflow-y: auto;
       padding: 20px 14px 30px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.92);
       border-right: 1px solid var(--line);
+      backdrop-filter: blur(10px);
       scrollbar-width: thin;
     }
 
@@ -238,8 +230,8 @@
     .sidebar-summary {
       margin: 0 6px 18px;
       padding: 13px;
-      background: var(--blue-light);
-      border: 1px solid #d3e7ff;
+      background: linear-gradient(140deg, #eef5ff, #e6effc);
+      border: 1px solid #d3e3f7;
       border-radius: 12px;
     }
 
@@ -268,7 +260,7 @@
       transition: background 140ms ease;
     }
 
-    .category-toggle:hover { background: #f3f6f9; }
+    .category-toggle:hover { background: #f1f5f9; }
 
     .category-icon {
       width: 26px;
@@ -305,7 +297,7 @@
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       padding: 8px 9px 8px 24px;
       color: #506176;
       background: transparent;
@@ -319,7 +311,7 @@
       transition: 140ms ease;
     }
 
-    .course-button:hover { color: var(--navy); background: #f5f8fb; }
+    .course-button:hover { color: var(--navy); background: #f4f8fc; }
 
     .course-button.active {
       color: color-mix(in srgb, var(--category-colour) 78%, #0a1b2d);
@@ -328,19 +320,27 @@
       font-weight: 700;
     }
 
-    .course-button span { flex: 1; min-width: 0; }
+    .course-button > span.label { min-width: 0; flex: 1 1 auto; }
 
     .tag {
+      display: inline-flex;
+      align-items: center;
       flex: 0 0 auto;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.6rem;
+      align-self: center;
+      width: auto;
+      height: 16px;
+      margin-left: auto;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 0.58rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .tag.ap { color: #fff; background: #7651c9; }
-    .tag.hon { color: #5c4210; background: #f6d484; }
+    .tag.hon { color: #5c4210; background: #f3cf7e; }
 
     .empty-sidebar { padding: 24px 12px; color: var(--muted); font-size: 0.8rem; text-align: center; }
 
@@ -352,7 +352,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 18px;
-      color: #78899d;
+      color: #74859a;
       font-size: 0.76rem;
     }
 
@@ -372,7 +372,7 @@
           color-mix(in srgb, var(--cat) 62%, #07131f) 58%,
           color-mix(in srgb, var(--cat) 88%, #0d2033) 100%);
       border-radius: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 22px 50px rgba(12, 30, 54, 0.22);
     }
 
     .hero-watermark {
@@ -391,13 +391,7 @@
 
     .hero-inner { position: relative; z-index: 1; max-width: min(100%, 720px); }
 
-    .eyebrow {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 17px;
-    }
+    .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 17px; }
 
     .course-code {
       display: inline-flex;
@@ -443,7 +437,7 @@
     .badge svg { width: 12px; height: 12px; }
     .badge.standard { color: #fff; background: rgba(255,255,255,0.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); }
     .badge.ap { color: #fff; background: #7651c9; }
-    .badge.honors { color: #4e3708; background: #f6d484; }
+    .badge.honors { color: #4e3708; background: var(--gold); }
     .badge.required { color: #fff; background: #bc3f49; }
 
     .stats {
@@ -496,7 +490,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: 0 7px 24px rgba(25, 49, 81, 0.05);
+      box-shadow: 0 10px 28px rgba(25, 49, 81, 0.07);
     }
 
     .panel.full { grid-column: 1 / -1; }
@@ -568,8 +562,9 @@
     .source-note {
       margin-top: 24px;
       padding: 15px 18px;
-      color: #6f7e90;
-      border: 1px dashed #c8d3df;
+      color: #6b7a8d;
+      background: rgba(255,255,255,0.6);
+      border: 1px dashed #c4d0dd;
       border-radius: 12px;
       font-size: 0.75rem;
     }
@@ -586,17 +581,17 @@
     }
 
     .welcome-icon {
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       display: grid;
       place-items: center;
       margin: 0 auto 20px;
-      color: var(--blue);
-      background: var(--blue-light);
+      background: linear-gradient(140deg, var(--navy), #1b4273);
       border-radius: 20px;
+      box-shadow: 0 10px 22px rgba(16, 36, 62, 0.25);
     }
 
-    .welcome-icon svg { width: 33px; height: 33px; }
+    .welcome-icon svg { width: 34px; height: 34px; }
 
     .welcome h1 {
       margin: 0;
@@ -658,6 +653,19 @@
       background: linear-gradient(130deg, var(--navy-deep), #1b4273);
     }
 
+    .modal-crest {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+    }
+
+    .modal-crest svg { width: 22px; height: 22px; }
+
     .modal-header h2 {
       margin: 0;
       font-family: "Space Grotesk", sans-serif;
@@ -685,7 +693,6 @@
     .modal-close svg { width: 19px; height: 19px; }
 
     .modal-body { overflow-y: auto; padding: 24px; }
-
     .modal-section + .modal-section { margin-top: 28px; }
 
     .modal-section h3 {
@@ -700,18 +707,10 @@
 
     .modal-section h3 svg { width: 17px; height: 17px; color: var(--blue); }
 
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 
     .data-table th,
-    .data-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
+    .data-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
 
     .data-table thead th {
       color: #5c6b7f;
@@ -755,6 +754,7 @@
         width: min(86vw, 330px);
         height: 100vh;
         padding-top: 16px;
+        background: #fff;
         transform: translateX(-105%);
         box-shadow: 24px 0 60px rgba(0,0,0,0.18);
         transition: transform 220ms ease;
@@ -791,6 +791,8 @@
     }
 
     @media print {
+      body { background: #fff; }
+      body::before { display: none; }
       .announcement, .topbar, .sidebar, .modal-backdrop { display: none !important; }
       .app { display: block; }
       .main { padding: 0; }
@@ -812,14 +814,12 @@
     </button>
 
     <div class="brand">
-      <span class="brand-mark" id="brandMark">
-        <img src="logo.png" alt="International Community School logo" id="brandLogo">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M32 3 57 11v24c0 13-10.5 22.5-25 26C17.5 57.5 7 48 7 35V11z" fill="#10243e"/>
-          <path d="M32 7.5 52.5 14v20.5c0 10.8-8.5 18.7-20.5 21.8C20 53.2 11.5 45.3 11.5 34.5V14z" fill="none" stroke="#d5a944" stroke-width="1.6"/>
-          <ellipse cx="32" cy="26" rx="11" ry="11" fill="none" stroke="#7fb4f0" stroke-width="1.3"/>
-          <path d="M21 26h22M32 15c4.5 5 4.5 17 0 22-4.5-5-4.5-17 0-22z" fill="none" stroke="#7fb4f0" stroke-width="1.3"/>
-          <text x="32" y="50" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" text-anchor="middle">ICS</text>
+      <span class="brand-mark" aria-label="ICS crest">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/>
+          <path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/>
+          <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/>
+          <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/>
         </svg>
       </span>
       <div class="brand-copy">
@@ -880,6 +880,14 @@
   <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="modal">
       <div class="modal-header">
+        <span class="modal-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/>
+            <path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/>
+            <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/>
+            <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/>
+          </svg>
+        </span>
         <div>
           <h2 id="infoTitle">Grading scales &amp; graduation requirements</h2>
           <p>ICS High School, 2026–2027</p>
@@ -1937,6 +1945,7 @@
     ];
 
     const icons = {
+      crest: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 3H11V10H4V3Z" fill="#FFFFFF"/><path d="M13 3H20V10H13V3Z" fill="#FFFFFF"/><path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/><path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/></svg>`,
       book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>`,
       grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/></svg>`,
@@ -1961,21 +1970,12 @@
     const infoButton = document.getElementById("infoButton");
     const infoModal = document.getElementById("infoModal");
     const modalClose = document.getElementById("modalClose");
-    const brandLogo = document.getElementById("brandLogo");
-    const brandMark = document.getElementById("brandMark");
-
-    brandLogo.addEventListener("error", () => brandMark.classList.add("fallback"));
-    if (brandLogo.complete && brandLogo.naturalWidth === 0) brandMark.classList.add("fallback");
 
     let selectedCode = "";
     let currentResults = courses;
 
     function slugify(value) {
       return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-    }
-
-    function getLevelClass(level) {
-      return level.toLowerCase();
     }
 
     function levelTag(level) {
@@ -2047,7 +2047,7 @@
         categoryCourses.forEach(course => {
           const button = document.createElement("button");
           button.className = `course-button${selectedCode === course.code ? " active" : ""}`;
-          button.innerHTML = `<span>${course.title}</span>${levelTag(course.level)}`;
+          button.innerHTML = `<span class="label">${course.title}</span>${levelTag(course.level)}`;
           button.dataset.code = course.code;
           button.addEventListener("click", () => selectCourse(course.code));
           list.appendChild(button);
@@ -2104,7 +2104,7 @@
           <div class="hero-watermark">${meta.icon}</div>
           <div class="hero-inner">
             <div class="eyebrow">
-              <span class="course-code">${meta.icon ? "" : ""}${course.code} · ${course.category}</span>
+              <span class="course-code">${course.code} · ${course.category}</span>
               ${levelBadge}
               ${requiredBadge}
             </div>
@@ -2197,7 +2197,7 @@
 
       content.innerHTML = `
         <section class="welcome">
-          <div class="welcome-icon">${icons.book}</div>
+          <div class="welcome-icon">${icons.crest}</div>
           <h1>Explore the ICS course catalogue</h1>
           <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. Each page summarises course content, credit value, grade level, prerequisites, and graduation status. Use the GPA &amp; graduation button in the header for the full points scale and credit requirements.</p>
           <div class="welcome-stats">
