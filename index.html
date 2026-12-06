@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -17,7 +17,6 @@
       --navy-deep: #09182a;
       --gold: #e5a823;
       --blue: #1e6ed8;
-      --blue-light: #eaf3ff;
       --ink: #152338;
       --muted: #607086;
       --line: #dde5ee;
@@ -27,7 +26,6 @@
       --radius: 16px;
       --shadow: 0 16px 44px rgba(17, 38, 66, 0.10);
       --cat: #1e6ed8;
-      --crest-gold: #f1c34a;
     }
 
     * { box-sizing: border-box; }
@@ -81,11 +79,11 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      height: var(--header-height);
+      min-height: var(--header-height);
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 0 22px;
+      gap: 16px;
+      padding: 10px 22px;
       color: #fff;
       background: rgba(13, 31, 54, 0.96);
       border-bottom: 1px solid rgba(255,255,255,0.1);
@@ -93,7 +91,7 @@
       backdrop-filter: blur(14px);
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; color: #fff; }
 
     .brand-mark {
       width: 44px;
@@ -101,12 +99,12 @@
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
+      background: #fff;
       border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
 
-    .brand-mark svg { width: 25px; height: 31px; }
+    .brand-mark svg { width: 30px; height: 30px; }
 
     .brand-copy strong,
     .brand-copy span { display: block; }
@@ -121,7 +119,34 @@
       font-weight: 500;
     }
 
-    .header-search { position: relative; flex: 1; max-width: 470px; margin-left: 10px; }
+    .page-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 13px;
+    }
+
+    .page-tab {
+      height: 36px;
+      padding: 0 14px;
+      color: #b9c8da;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: 150ms ease;
+    }
+
+    .page-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .page-tab.active { color: var(--navy); background: #fff; box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+
+    .header-search { position: relative; flex: 1; max-width: 430px; }
 
     .header-search svg {
       position: absolute;
@@ -582,17 +607,18 @@
     }
 
     .welcome-icon {
-      width: 70px;
-      height: 70px;
+      width: 76px;
+      height: 76px;
       display: grid;
       place-items: center;
       margin: 0 auto 20px;
-      background: linear-gradient(140deg, var(--navy), #1b4273);
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: 20px;
-      box-shadow: 0 10px 22px rgba(16, 36, 62, 0.25);
+      box-shadow: 0 10px 26px rgba(16, 36, 62, 0.16);
     }
 
-    .welcome-icon svg { width: 34px; height: 43px; }
+    .welcome-icon svg { width: 48px; height: 48px; }
 
     .welcome h1 {
       margin: 0;
@@ -603,6 +629,22 @@
     }
 
     .welcome p { max-width: 620px; margin: 14px auto 0; color: var(--muted); }
+
+    .welcome-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+
+    .cta-btn {
+      height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: 150ms ease;
+    }
+
+    .cta-btn.primary { color: #fff; background: var(--navy); }
+    .cta-btn.primary:hover { background: #1b4273; transform: translateY(-1px); }
 
     .welcome-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 28px; }
     .welcome-stats strong, .welcome-stats span { display: block; }
@@ -655,17 +697,16 @@
     }
 
     .modal-crest {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
+      background: #fff;
       border-radius: 10px;
     }
 
-    .modal-crest svg { width: 22px; height: 28px; }
+    .modal-crest svg { width: 28px; height: 28px; }
 
     .modal-header h2 {
       margin: 0;
@@ -735,7 +776,29 @@
     .no-results h2 { margin: 0; color: var(--navy); font-family: "Space Grotesk", sans-serif; }
     .no-results p { color: var(--muted); }
 
+    /* ---------- Planner ---------- */
     .planner-shell { width: min(1380px, 100%); margin: 0 auto; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      margin-bottom: 16px;
+      padding: 0 16px 0 12px;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      box-shadow: 0 6px 16px rgba(25,49,81,0.08);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: 150ms ease;
+    }
+
+    .back-link:hover { background: #eef5ff; transform: translateX(-2px); }
+    .back-link svg { width: 17px; height: 17px; }
 
     .planner-hero {
       display: flex;
@@ -770,7 +833,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      flex: 0 0 132px;
+      flex: 0 0 140px;
       justify-content: center;
     }
 
@@ -825,6 +888,9 @@
       outline: none;
     }
 
+    .planner-option input[type="text"]:focus,
+    .planner-option select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,110,216,0.14); }
+
     .planner-option p { margin: 7px 0 0; color: var(--muted); font-size: 0.68rem; line-height: 1.45; }
 
     .planner-summary {
@@ -845,13 +911,6 @@
 
     .summary-card span { display: block; color: #8492a4; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; }
     .summary-card strong { display: block; margin-top: 5px; color: var(--navy); font-family: "Space Grotesk", sans-serif; font-size: 1rem; }
-
-    .planner-grid {
-      display: grid;
-      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-      gap: 18px;
-      margin-top: 18px;
-    }
 
     .planner-grid-wrap {
       display: grid;
@@ -899,12 +958,7 @@
       margin-bottom: 12px;
     }
 
-    .plan-category-head .category-icon {
-      width: 28px;
-      height: 28px;
-      color: var(--category-colour);
-      background: color-mix(in srgb, var(--category-colour) 13%, #fff);
-    }
+    .plan-category-head .category-icon { width: 28px; height: 28px; }
 
     .plan-category-head h3 {
       margin: 0;
@@ -923,11 +977,7 @@
 
     .plan-table-wrap { overflow-x: auto; }
 
-    .plan-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
+    .plan-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
 
     .plan-table thead th {
       padding: 7px 8px;
@@ -944,13 +994,14 @@
     .plan-table thead th:first-child { text-align: left; border-radius: 8px 0 0 8px; }
     .plan-table thead th:last-child { border-radius: 0 8px 8px 0; }
 
-    .plan-course-cell { padding: 9px 10px 9px 4px; }
-    .plan-course-cell strong { display: block; color: var(--navy); font-size: 0.8rem; line-height: 1.3; }
+    .plan-course-cell { padding: 9px 10px 9px 8px; }
+    .plan-course-cell strong { display: flex; align-items: center; gap: 7px; color: var(--navy); font-size: 0.8rem; line-height: 1.3; }
+    .plan-course-cell strong .tag { margin-left: 0; }
     .plan-course-cell small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.68rem; }
 
     .plan-table tbody tr { border-bottom: 1px solid #eef2f7; }
     .plan-table tbody tr:hover { background: #f8fafc; }
-    .thai-row { background: color-mix(in srgb, var(--crest-gold) 10%, #fff); }
+    .thai-row { background: #fff8e6; }
 
     .plan-cell { width: 54px; text-align: center; }
     .plan-cell.on { background: color-mix(in srgb, var(--category-colour) 10%, #fff); }
@@ -1027,11 +1078,13 @@
     }
 
     @media (max-width: 900px) {
-      .topbar { padding: 0 16px; gap: 12px; }
+      .topbar { flex-wrap: wrap; padding: 10px 16px; gap: 10px; }
       .brand-copy { display: none; }
       .menu-button { display: inline-flex; }
       .info-button span { display: none; }
       .info-button { padding: 0 13px; }
+      .page-switcher { order: 5; width: 100%; }
+      .page-tab { flex: 1; }
       .app { display: block; }
 
       .sidebar {
@@ -1060,8 +1113,9 @@
     @media (max-width: 680px) {
       :root { --header-height: 66px; }
       .announcement { padding-inline: 12px; font-size: 0.67rem; }
-      .topbar { gap: 9px; padding: 0 11px; }
+      .topbar { gap: 9px; padding: 10px 11px; }
       .brand-mark { width: 40px; height: 40px; }
+      .header-search { order: 6; max-width: none; width: 100%; flex: 1 1 100%; }
       .header-search input { height: 40px; }
       .hero-card { border-radius: 18px; }
       .hero-watermark { right: -42px; width: 155px; height: 155px; }
@@ -1085,17 +1139,6 @@
       .welcome-stats { gap: 18px; }
       .planner-summary { grid-template-columns: 1fr; }
     }
-
-    @media print {
-      body { background: #fff; }
-      body::before { display: none; }
-      .announcement, .topbar, .sidebar, .modal-backdrop, .planner-actions { display: none !important; }
-      .app { display: block; }
-      .main { padding: 0; }
-      .hero-card, .panel, .stats, .plan-sheet, .planner-panel { box-shadow: none; }
-      .planner-grid-wrap { display: block; }
-      .plan-side { margin-top: 16px; }
-    }
   </style>
 </head>
 
@@ -1111,20 +1154,25 @@
       </svg>
     </button>
 
-    <div class="brand">
+    <button class="brand" id="brandButton" aria-label="Go to class overview">
       <span class="brand-mark" aria-label="ICS crest">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-            <path d="M4 3H11V10H4V3Z" fill="#1B2336" />
-            <path d="M13 3H20V10H13V3Z" fill="#1B2336" />
-            <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823" />
-            <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 3H11V10H4V3Z" fill="#1B2336" />
+          <path d="M13 3H20V10H13V3Z" fill="#1B2336" />
+          <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823" />
+          <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823" />
         </svg>
       </span>
       <div class="brand-copy">
         <strong>Course Catalogue</strong>
         <span>International Community School</span>
       </div>
-    </div>
+    </button>
+
+    <nav class="page-switcher" aria-label="Main sections">
+      <button class="page-tab active" id="overviewTab">Class overview</button>
+      <button class="page-tab" id="plannerTab">Course selection</button>
+    </nav>
 
     <label class="header-search" aria-label="Search courses">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1135,13 +1183,6 @@
     </label>
 
     <div class="header-actions">
-      <button class="info-button" id="plannerButton" aria-label="Open four year planner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>
-        </svg>
-        <span>Four year planner</span>
-      </button>
-
       <button class="info-button" id="infoButton">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/>
@@ -1186,14 +1227,11 @@
     <div class="modal">
       <div class="modal-header">
         <span class="modal-crest" aria-hidden="true">
-          <svg viewBox="0 0 80 100" fill="none">
-            <path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" fill="#10243E"/>
-            <rect x="9" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/>
-            <rect x="43" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/>
-            <path d="M11 49H37V84C25 80 15 71 11 60V49Z" fill="#F1C34A"/>
-            <path d="M43 49H69V60C65 71 55 80 43 84V49Z" fill="#F1C34A"/>
-            <path d="M40 9V88" stroke="#FFFFFF" stroke-width="3"/>
-            <path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" stroke="#FFFFFF" stroke-width="3.4"/>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 3H11V10H4V3Z" fill="#1B2336" />
+            <path d="M13 3H20V10H13V3Z" fill="#1B2336" />
+            <path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823" />
+            <path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823" />
           </svg>
         </span>
         <div>
@@ -1750,7 +1788,7 @@
         prerequisite: "Intermediate 2D Design; Digital Media is recommended",
         overview: "An advanced applied design course connecting 2D design to graphic design and business communication. Students create a company, brand identity, and visual communication strategy while practising professional design software and workflows.",
         topics: ["Graphic design", "Brand identity", "Visual communication", "Design software", "Business briefs", "Creative problem solving"],
-        notes: ["Also counts as a Fine Arts course."]
+        notes: ["Also listed under Fine Arts in the handbook."]
       },
       {
         code: "BU 111", title: "Personal Finance and Investing", category: "Business",
@@ -2242,8 +2280,10 @@
       }
     ];
 
+    const crestSvg = `<svg viewBox="0 0 24 24" fill="none"><path d="M4 3H11V10H4V3Z" fill="#1B2336"/><path d="M13 3H20V10H13V3Z" fill="#1B2336"/><path d="M4 12H11V20.5C7.2 19.2 4 16.2 4 12Z" fill="#E5A823"/><path d="M13 12H20C20 16.2 16.8 19.2 13 20.5V12Z" fill="#E5A823"/></svg>`;
+
     const icons = {
-      crest: `<svg viewBox="0 0 80 100" fill="none"><path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" fill="#10243E"/><rect x="9" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/><rect x="43" y="11" width="28" height="30" rx="2" fill="#10243E" stroke="#FFFFFF" stroke-width="3.2"/><path d="M11 49H37V84C25 80 15 71 11 60V49Z" fill="#F1C34A"/><path d="M43 49H69V60C65 71 55 80 43 84V49Z" fill="#F1C34A"/><path d="M40 9V88" stroke="#FFFFFF" stroke-width="3"/><path d="M3 3H77V58C77 78 60 92 40 97C20 92 3 78 3 58V3Z" stroke="#FFFFFF" stroke-width="3.4"/></svg>`,
+      crest: crestSvg,
       book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`,
       clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>`,
       grade: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/><path d="M21 9v6"/></svg>`,
@@ -2254,10 +2294,15 @@
       check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>`,
       info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>`,
       ap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7z"/></svg>`,
-      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 9.5 9H3l5.2 4L6 20l6-4 6 4-2.2-7L21 9h-6.5z"/></svg>`
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 9.5 9H3l5.2 4L6 20l6-4 6 4-2.2-7L21 9h-6.5z"/></svg>`,
+      back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`
     };
 
+    /* ---------- Planner state ---------- */
     const plannerYears = ["Grade 9", "Grade 10", "Grade 11", "Grade 12"];
+    const THAI_CODES = ["FL 614", "FL 616", "FL 618", "FL 620"];
+    const STORAGE_KEY = "ics-course-planner-v2";
+
     const plannerRequirements = [
       { key: "English", label: "English", required: 4.0 },
       { key: "Mathematics", label: "Mathematics", required: 3.0 },
@@ -2268,7 +2313,7 @@
       { key: "Physical Education", label: "PE / Health", required: 1.5 },
       { key: "Fine Arts", label: "Fine Arts", required: 1.0 },
       { key: "Computer Science", label: "Computer Science", required: 1.0 },
-      { key: "Electives", label: "Electives", required: 6.0 }
+      { key: "Electives", label: "Electives (incl. Business)", required: 6.0 }
     ];
 
     function getDefaultPlannerState() {
@@ -2282,7 +2327,7 @@
 
     function loadPlannerState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("ics-course-planner") || "null");
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         const initial = getDefaultPlannerState();
         if (!saved || typeof saved !== "object") return initial;
         return {
@@ -2300,6 +2345,7 @@
 
     let plannerState = loadPlannerState();
 
+    /* ---------- DOM ---------- */
     const nav = document.getElementById("courseNav");
     const content = document.getElementById("content");
     const searchInput = document.getElementById("searchInput");
@@ -2308,13 +2354,21 @@
     const overlay = document.getElementById("overlay");
     const menuButton = document.getElementById("menuButton");
     const sidebarClose = document.getElementById("sidebarClose");
-    const plannerButton = document.getElementById("plannerButton");
     const infoButton = document.getElementById("infoButton");
     const infoModal = document.getElementById("infoModal");
     const modalClose = document.getElementById("modalClose");
+    const overviewTab = document.getElementById("overviewTab");
+    const plannerTab = document.getElementById("plannerTab");
+    const brandButton = document.getElementById("brandButton");
 
     let selectedCode = "";
+    let lastViewedCode = "";
     let currentResults = courses;
+
+    /* ---------- Helpers ---------- */
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
 
     function slugify(value) {
       return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -2326,6 +2380,77 @@
       return "";
     }
 
+    function courseByCode(code) {
+      return courses.find(course => course.code === code);
+    }
+
+    function isThaiCourse(course) {
+      return Boolean(course && THAI_CODES.includes(course.code));
+    }
+
+    function gradeNumber(year) {
+      return Number(year.replace("Grade ", ""));
+    }
+
+    function gradeAllowed(course, year) {
+      const parts = course.grades.split(/[–-]/).map(Number);
+      const min = parts[0];
+      const max = parts[1] || parts[0];
+      const g = gradeNumber(year);
+      return g >= min && g <= max;
+    }
+
+    function yearOpen(year) {
+      return gradeNumber(year) >= gradeNumber(plannerState.startGrade);
+    }
+
+    function savePlannerState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(plannerState)); } catch {}
+    }
+
+    function getPlannedCourses() {
+      return plannerYears.flatMap(year => plannerState.years[year] || []).map(courseByCode).filter(Boolean);
+    }
+
+    function sumCredits(list) {
+      return list.reduce((sum, course) => sum + Number(course.credits || 0), 0);
+    }
+
+    function getTotalCredits() {
+      return sumCredits(getPlannedCourses());
+    }
+
+    function getYearCourses(year) {
+      return (plannerState.years[year] || []).map(courseByCode).filter(Boolean);
+    }
+
+    function getYearCredits(year) {
+      return sumCredits(getYearCourses(year));
+    }
+
+    function getCreditsForRequirement(key) {
+      return sumCredits(getPlannedCourses().filter(course =>
+        key === "Electives" ? ["Business", "Electives"].includes(course.category) : course.category === key
+      ));
+    }
+
+    function getThaiCredits() {
+      return sumCredits(getPlannedCourses().filter(isThaiCourse));
+    }
+
+    function getApHonorsCounts() {
+      return getPlannedCourses().reduce((counts, course) => {
+        if (course.level === "AP") counts.ap += 1;
+        if (course.level === "Honors") counts.honors += 1;
+        return counts;
+      }, { ap: 0, honors: 0 });
+    }
+
+    function loadRange(year) {
+      return gradeNumber(year) === 12 ? [6, 8] : [7, 8];
+    }
+
+    /* ---------- Sidebar & modal ---------- */
     function openSidebar() {
       sidebar.classList.add("open");
       overlay.classList.add("open");
@@ -2348,106 +2473,52 @@
       if (!sidebar.classList.contains("open")) document.body.style.overflow = "";
     }
 
-    function courseByCode(code) {
-      return courses.find(course => course.code === code);
+    /* ---------- Page switching ---------- */
+    function setActiveTab(page) {
+      const isPlanner = page === "planner";
+      document.body.classList.toggle("planner-mode", isPlanner);
+      overviewTab.classList.toggle("active", !isPlanner);
+      plannerTab.classList.toggle("active", isPlanner);
     }
 
-    function isThaiCourse(course) {
-      return Boolean(course && ["FL 614", "FL 616", "FL 618", "FL 620"].includes(course.code));
+    function showOverview() {
+      setActiveTab("overview");
+      if (lastViewedCode && courseByCode(lastViewedCode)) {
+        selectCourse(lastViewedCode);
+      } else {
+        selectedCode = "";
+        renderNavigation(currentResults);
+        renderWelcome();
+        history.replaceState(null, "", location.pathname + location.search);
+        document.title = "ICS Course Catalogue | 2026–2027";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function savePlannerState() {
-      localStorage.setItem("ics-course-planner", JSON.stringify(plannerState));
-    }
-
-    function getPlannedCourses() {
-      return Object.values(plannerState.years)
-        .flat()
-        .map(courseByCode)
-        .filter(Boolean);
-    }
-
-    function getTotalCredits() {
-      return getPlannedCourses().reduce((sum, course) => sum + Number(course.credits || 0), 0);
-    }
-
-    function getYearCredits(year) {
-      return (plannerState.years[year] || [])
-        .map(courseByCode)
-        .filter(Boolean)
-        .reduce((sum, course) => sum + Number(course.credits || 0), 0);
-    }
-
-    function getApHonorsCounts() {
-      return getPlannedCourses().reduce((counts, course) => {
-        if (course.level === "AP") counts.ap += 1;
-        if (course.level === "Honors") counts.honors += 1;
-        return counts;
-      }, { ap: 0, honors: 0 });
-    }
-
-    function getCreditsForCategory(category) {
-      return getPlannedCourses()
-        .filter(course => course.category === category && !isThaiCourse(course))
-        .reduce((sum, course) => sum + Number(course.credits || 0), 0);
-    }
-
-    function addPlannerCourse(code, year) {
-      if (!plannerState.years[year]) return;
-      plannerYears.forEach(item => {
-        plannerState.years[item] = plannerState.years[item].filter(existing => existing !== code);
-      });
-      plannerState.years[year].push(code);
-      savePlannerState();
-      renderPlanner();
-    }
-
-    function removePlannerCourse(code, year) {
-      if (!plannerState.years[year]) return;
-      plannerState.years[year] = plannerState.years[year].filter(existing => existing !== code);
-      savePlannerState();
-      renderPlanner();
-    }
-
-    function resetPlanner() {
-      if (!confirm("Reset the entire four year course plan?")) return;
-      plannerState = getDefaultPlannerState();
-      savePlannerState();
-      renderPlanner();
-    }
-
-    function exportPlannerPdf() {
-      window.print();
-    }
-
-    function openPlanner() {
-      selectedCode = "";
-      document.body.classList.add("planner-mode");
-      history.replaceState(null, "", "#four-year-planner");
-      document.title = "Four Year Planner | ICS Course Catalogue";
+    function showPlanner() {
       closeSidebar();
+      setActiveTab("planner");
+      history.replaceState(null, "", "#course-selection");
+      document.title = "Course Selection | ICS Course Catalogue";
       renderPlanner();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function closePlannerMode() {
-      document.body.classList.remove("planner-mode");
-    }
-
+    /* ---------- Catalogue ---------- */
     function renderNavigation(items) {
       nav.innerHTML = "";
       courseCount.textContent = `${items.length} ${items.length === 1 ? "course" : "courses"}`;
 
       const grouped = Object.keys(categoryMeta)
         .map(category => [category, items.filter(course => course.category === category)])
-        .filter(([, categoryCourses]) => categoryCourses.length);
+        .filter(([, list]) => list.length);
 
       if (!grouped.length) {
         nav.innerHTML = `<div class="empty-sidebar">No courses match your search.</div>`;
         return;
       }
 
-      grouped.forEach(([category, categoryCourses]) => {
+      grouped.forEach(([category, list]) => {
         const meta = categoryMeta[category];
         const section = document.createElement("section");
         section.className = "category";
@@ -2459,46 +2530,41 @@
         toggle.innerHTML = `
           <span class="category-icon">${meta.icon}</span>
           <span class="category-name">${category}</span>
-          <span class="category-count">${categoryCourses.length}</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m6 9 6 6 6-6"/>
-          </svg>
+          <span class="category-count">${list.length}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         `;
         toggle.addEventListener("click", () => {
           section.classList.toggle("collapsed");
           toggle.setAttribute("aria-expanded", String(!section.classList.contains("collapsed")));
         });
 
-        const list = document.createElement("div");
-        list.className = "course-list";
+        const listEl = document.createElement("div");
+        listEl.className = "course-list";
 
-        categoryCourses.forEach(course => {
+        list.forEach(course => {
           const button = document.createElement("button");
           button.className = `course-button${selectedCode === course.code ? " active" : ""}`;
           button.innerHTML = `<span class="label">${course.title}</span>${levelTag(course.level)}`;
-          button.dataset.code = course.code;
           button.addEventListener("click", () => selectCourse(course.code));
-          list.appendChild(button);
+          listEl.appendChild(button);
         });
 
-        section.append(toggle, list);
+        section.append(toggle, listEl);
         nav.appendChild(section);
       });
     }
 
     function selectCourse(code, updateHash = true) {
-      const course = courses.find(item => item.code === code);
+      const course = courseByCode(code);
       if (!course) return;
 
-      closePlannerMode();
+      setActiveTab("overview");
       selectedCode = code;
+      lastViewedCode = code;
       renderNavigation(currentResults);
       renderCourse(course);
 
-      if (updateHash) {
-        history.replaceState(null, "", `#${slugify(course.code)}-${slugify(course.title)}`);
-      }
-
+      if (updateHash) history.replaceState(null, "", `#${slugify(course.code)}-${slugify(course.title)}`);
       document.title = `${course.title} | ICS Course Catalogue`;
       closeSidebar();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2522,10 +2588,8 @@
 
       content.innerHTML = `
         <div class="breadcrumbs">
-          <span>Course Catalogue</span>
-          <span>›</span>
-          <span class="crumb-cat">${course.category}</span>
-          <span>›</span>
+          <span>Course Catalogue</span><span>›</span>
+          <span class="crumb-cat">${course.category}</span><span>›</span>
           <span>${course.code}</span>
         </div>
 
@@ -2543,56 +2607,30 @@
         </section>
 
         <section class="stats" aria-label="Course facts">
-          <div class="stat">
-            <div class="stat-label">${icons.credit} Credits</div>
-            <div class="stat-value">${course.credits}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">${icons.clock} Length</div>
-            <div class="stat-value">${course.semesters} ${course.semesters === "1" ? "semester" : "semesters"}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">${icons.grade} Grade level</div>
-            <div class="stat-value">${course.grades}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">${icons.book} Course level</div>
-            <div class="stat-value">${course.level}</div>
-          </div>
+          <div class="stat"><div class="stat-label">${icons.credit} Credits</div><div class="stat-value">${course.credits}</div></div>
+          <div class="stat"><div class="stat-label">${icons.clock} Length</div><div class="stat-value">${course.semesters} ${course.semesters === "1" ? "semester" : "semesters"}</div></div>
+          <div class="stat"><div class="stat-label">${icons.grade} Grade level</div><div class="stat-value">${course.grades}</div></div>
+          <div class="stat"><div class="stat-label">${icons.book} Course level</div><div class="stat-value">${course.level}</div></div>
         </section>
 
         <div class="section-grid">
           <section class="panel">
-            <h2 class="panel-heading">
-              <span class="icon-box">${icons.book}</span>
-              Course overview
-            </h2>
+            <h2 class="panel-heading"><span class="icon-box">${icons.book}</span>Course overview</h2>
             <p class="overview-text">${course.overview}</p>
           </section>
 
           <section class="panel">
-            <h2 class="panel-heading">
-              <span class="icon-box">${icons.route}</span>
-              Prerequisites
-            </h2>
+            <h2 class="panel-heading"><span class="icon-box">${icons.route}</span>Prerequisites</h2>
             <div class="prerequisite-box">${course.prerequisite}</div>
           </section>
 
           <section class="panel full">
-            <h2 class="panel-heading">
-              <span class="icon-box">${icons.topics}</span>
-              Main topics and skills
-            </h2>
-            <div class="topics">
-              ${course.topics.map(topic => `<span class="topic">${topic}</span>`).join("")}
-            </div>
+            <h2 class="panel-heading"><span class="icon-box">${icons.topics}</span>Main topics and skills</h2>
+            <div class="topics">${course.topics.map(topic => `<span class="topic">${topic}</span>`).join("")}</div>
           </section>
 
           <section class="panel">
-            <h2 class="panel-heading">
-              <span class="icon-box">${course.required ? icons.check : icons.info}</span>
-              Graduation status
-            </h2>
+            <h2 class="panel-heading"><span class="icon-box">${course.required ? icons.check : icons.info}</span>Graduation status</h2>
             <p class="overview-text"><strong>${meta.requirement}</strong></p>
             <div class="requirement-callout ${course.required ? "required" : "elective"}">
               ${course.required ? icons.check : icons.info}
@@ -2601,10 +2639,7 @@
           </section>
 
           <section class="panel">
-            <h2 class="panel-heading">
-              <span class="icon-box">${icons.note}</span>
-              Important notes
-            </h2>
+            <h2 class="panel-heading"><span class="icon-box">${icons.note}</span>Important notes</h2>
             <ul class="notes">
               ${(course.notes?.length ? course.notes : ["No additional course-specific notes are listed."]).map(note => `<li>${note}</li>`).join("")}
               ${course.level === "Honors" ? "<li>Honors courses add 0.5 to the GPA point value under the ICS grading scale.</li>" : ""}
@@ -2620,7 +2655,6 @@
     }
 
     function renderWelcome() {
-      closePlannerMode();
       content.style.setProperty("--cat", "#1e6ed8");
       const apCount = courses.filter(course => course.level === "AP").length;
       const honorsCount = courses.filter(course => course.level === "Honors").length;
@@ -2629,7 +2663,10 @@
         <section class="welcome">
           <div class="welcome-icon">${icons.crest}</div>
           <h1>Explore the ICS course catalogue</h1>
-          <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. Each page summarises course content, credit value, grade level, prerequisites, and graduation status. Use the GPA &amp; graduation button in the header for the full points scale and credit requirements.</p>
+          <p>Select a course from the catalogue or search by title, code, department, prerequisite, or topic. When you are ready, switch to Course selection to build your four year plan and export it as a PDF.</p>
+          <div class="welcome-cta">
+            <button class="cta-btn primary" id="welcomePlanner">Start course selection</button>
+          </div>
           <div class="welcome-stats">
             <div><strong>${courses.length}</strong><span>Course listings</span></div>
             <div><strong>${Object.keys(categoryMeta).length}</strong><span>Departments</span></div>
@@ -2638,41 +2675,44 @@
           </div>
         </section>
       `;
+      document.getElementById("welcomePlanner").addEventListener("click", showPlanner);
     }
 
+    /* ---------- Planner ---------- */
     function renderPlanner() {
-      const planned = getPlannedCourses();
+      const scrollY = window.scrollY;
       const total = getTotalCredits();
-      const apHonors = getApHonorsCounts();
-      const thaiRequiredCredits = plannerState.thaiNational ? 4.0 : 0;
-      const thaiCompleted = planned.filter(isThaiCourse).reduce((sum, course) => sum + Number(course.credits || 0), 0);
-
-      const categoriesInOrder = Object.keys(categoryMeta);
-      const plannedSet = new Set(Object.values(plannerState.years).flat());
+      const counts = getApHonorsCounts();
+      const thaiCredits = getThaiCredits();
 
       function yearCell(course, year) {
-        const checked = plannerState.years[year]?.includes(course.code);
+        const checked = (plannerState.years[year] || []).includes(course.code);
+        const allowed = gradeAllowed(course, year) && yearOpen(year);
+        if (!allowed && !checked) {
+          return `<td class="plan-cell" style="color:#c9d3df" title="Not offered in ${year}">–</td>`;
+        }
         return `
           <td class="plan-cell${checked ? " on" : ""}">
-            <label class="plan-check">
-              <input type="checkbox" data-plan-code="${course.code}" data-plan-year="${year}" ${checked ? "checked" : ""}>
+            <label class="plan-check" title="${escapeHtml(course.title)}, ${year}">
+              <input type="checkbox" data-plan-code="${escapeHtml(course.code)}" data-plan-year="${year}" ${checked ? "checked" : ""}>
               <span></span>
             </label>
           </td>
         `;
       }
 
-      const categoryBlocks = categoriesInOrder.map(category => {
+      const categoryBlocks = Object.keys(categoryMeta).map(category => {
         const meta = categoryMeta[category];
-        let catCourses = courses.filter(course => course.category === category);
-        if (!plannerState.thaiNational) catCourses = catCourses.filter(course => !isThaiCourse(course));
-        if (!catCourses.length) return "";
+        const list = courses
+          .filter(course => course.category === category)
+          .filter(course => plannerState.thaiNational || !isThaiCourse(course));
+        if (!list.length) return "";
 
-        const rows = catCourses.map(course => `
+        const rows = list.map(course => `
           <tr${isThaiCourse(course) ? ' class="thai-row"' : ""}>
             <td class="plan-course-cell">
-              <strong>${course.title}</strong>
-              <small>${course.code} · ${course.credits} cr${course.level !== "Standard" ? ` · ${course.level}` : ""}${isThaiCourse(course) ? " · Thai nationals only" : ""}</small>
+              <strong>${course.title} ${levelTag(course.level)}</strong>
+              <small>${course.code} · ${course.credits} cr · Grades ${course.grades}${isThaiCourse(course) ? " · Thai nationals, required" : ""}</small>
             </td>
             ${plannerYears.map(year => yearCell(course, year)).join("")}
           </tr>
@@ -2687,12 +2727,7 @@
             </div>
             <div class="plan-table-wrap">
               <table class="plan-table">
-                <thead>
-                  <tr>
-                    <th>Course</th>
-                    ${plannerYears.map(year => `<th>${year.replace("Grade ", "Gr ")}</th>`).join("")}
-                  </tr>
-                </thead>
+                <thead><tr><th>Course</th>${plannerYears.map(year => `<th>${year.replace("Grade ", "Gr ")}</th>`).join("")}</tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
@@ -2700,60 +2735,86 @@
         `;
       }).join("");
 
+      const yearRows = plannerYears.map(year => {
+        const credits = getYearCredits(year);
+        const [min, max] = loadRange(year);
+        const open = yearOpen(year);
+        const ok = !open || (credits >= min && credits <= max);
+        return `<div class="req-row ${ok ? "done" : "warn"}"><strong>${year}${open ? "" : " (not at ICS)"}</strong><span>${credits.toFixed(1)} · aim ${min}–${max}</span></div>`;
+      }).join("");
+
       content.innerHTML = `
         <div class="planner-shell">
+          <button class="back-link" id="backToOverview">${icons.back} Back to class overview</button>
+
           <section class="planner-hero">
             <div>
               <div class="eyebrow">
                 <span class="course-code">ICS Four Year Planner</span>
-                <span class="badge standard">Local save</span>
-                <span class="badge honors">PDF export</span>
+                <span class="badge standard">Saves automatically</span>
               </div>
               <h1>Build your high school course plan.</h1>
-              <p>Tick the courses you intend to take in each grade. Credits and graduation requirements update as you go, your plan saves automatically in this browser, and you can export a professional PDF when it looks right.</p>
+              <p>Tick the courses you plan to take in each grade. Dashes mean the course is not offered at that grade level. The planner saves locally in this browser and exports your selections as a separate, professionally formatted A4 document.</p>
             </div>
             <div class="planner-actions">
               <button class="planner-btn primary" id="exportPlanner">Export PDF</button>
               <button class="planner-btn secondary" id="savePlanner">Save now</button>
-              <button class="planner-btn danger" id="resetPlanner">Reset</button>
+              <button class="planner-btn danger" id="resetPlanner">Reset plan</button>
             </div>
           </section>
 
           <section class="planner-options">
             <div class="planner-option">
-              <label>Student name</label>
-              <input id="plannerStudentName" type="text" value="${plannerState.studentName || ""}" placeholder="Type your full name">
-              <p>Appears at the top of the exported PDF.</p>
+              <label for="plannerStudentName">Student name</label>
+              <input id="plannerStudentName" type="text" value="${escapeHtml(plannerState.studentName)}" placeholder="Type your full name">
+              <p>Your name appears in the PDF header.</p>
             </div>
+
             <div class="planner-option">
               <label>
                 <input id="thaiNationalToggle" type="checkbox" ${plannerState.thaiNational ? "checked" : ""}>
                 Thai national without dual citizenship
               </label>
-              <p>Adds the required Thai 1–4 path. Thai national courses stay hidden otherwise.</p>
+              <p>Shows Thai Language 1–4 and tracks them as a required four-year sequence.</p>
             </div>
+
             <div class="planner-option">
-              <label>Starting grade</label>
+              <label for="plannerStartGrade">Starting grade at ICS</label>
               <select id="plannerStartGrade">
                 ${plannerYears.map(year => `<option value="${year}" ${plannerState.startGrade === year ? "selected" : ""}>${year}</option>`).join("")}
               </select>
-              <p>Useful if you join ICS after Grade 9.</p>
+              <p>Earlier grades are excluded if you joined ICS later.</p>
             </div>
           </section>
 
           <section class="planner-summary">
-            <div class="summary-card"><span>Total credits</span><strong>${total.toFixed(1)} / 26.5</strong></div>
-            <div class="summary-card"><span>AP classes</span><strong>${apHonors.ap}</strong></div>
-            <div class="summary-card"><span>Honors classes</span><strong>${apHonors.honors}</strong></div>
-            <div class="summary-card"><span>Thai requirement</span><strong>${plannerState.thaiNational ? `${thaiCompleted.toFixed(1)} / 4.0` : "N/A"}</strong></div>
-            <div class="summary-card"><span>Per year</span><strong>${plannerYears.map(y => getYearCredits(y).toFixed(1)).join(" / ")}</strong></div>
+            <div class="summary-card">
+              <span>Total credits</span>
+              <strong>${total.toFixed(1)} / 26.5</strong>
+            </div>
+            <div class="summary-card">
+              <span>AP courses</span>
+              <strong>${counts.ap}</strong>
+            </div>
+            <div class="summary-card">
+              <span>Honors courses</span>
+              <strong>${counts.honors}</strong>
+            </div>
+            <div class="summary-card">
+              <span>Thai requirement</span>
+              <strong>${plannerState.thaiNational ? `${thaiCredits.toFixed(1)} / 4.0` : "Not applicable"}</strong>
+            </div>
+            <div class="summary-card">
+              <span>Yearly credits</span>
+              <strong>${plannerYears.map(year => getYearCredits(year).toFixed(1)).join(" · ")}</strong>
+            </div>
           </section>
 
           <section class="planner-grid-wrap">
             <div class="plan-sheet">
               <div class="plan-sheet-head">
-                <h2>Select your courses by grade</h2>
-                <span class="year-total">${total.toFixed(1)} total credits selected</span>
+                <h2>Select courses by grade</h2>
+                <span class="year-total">${total.toFixed(1)} credits selected</span>
               </div>
               <div class="plan-sheet-body">
                 ${categoryBlocks}
@@ -2762,37 +2823,92 @@
 
             <aside class="plan-side">
               <div class="planner-panel">
-                <div class="planner-panel-head"><h2>Graduation progress</h2></div>
+                <div class="planner-panel-head">
+                  <h2>Graduation progress</h2>
+                </div>
                 <div class="planner-panel-body">
                   <div class="req-list">
-                    ${plannerRequirements.map(req => {
-                      const earned = getCreditsForCategory(req.key);
-                      const met = earned >= req.required;
-                      return `<div class="req-row ${met ? "done" : "warn"}"><strong>${req.label}</strong><span>${earned.toFixed(1)} / ${req.required.toFixed(1)}</span></div>`;
+                    ${plannerRequirements.map(requirement => {
+                      const earned = getCreditsForRequirement(requirement.key);
+                      const met = earned >= requirement.required;
+                      return `
+                        <div class="req-row ${met ? "done" : "warn"}">
+                          <strong>${requirement.label}</strong>
+                          <span>${earned.toFixed(1)} / ${requirement.required.toFixed(1)}</span>
+                        </div>
+                      `;
                     }).join("")}
-                    ${plannerState.thaiNational ? `<div class="req-row ${thaiCompleted >= thaiRequiredCredits ? "done" : "warn"}"><strong>Thai 1–4</strong><span>${thaiCompleted.toFixed(1)} / ${thaiRequiredCredits.toFixed(1)}</span></div>` : ""}
-                    <div class="req-row ${total >= 26.5 ? "done" : "warn"}"><strong>Total to graduate</strong><span>${total.toFixed(1)} / 26.5</span></div>
+
+                    ${plannerState.thaiNational ? `
+                      <div class="req-row ${thaiCredits >= 4 ? "done" : "warn"}">
+                        <strong>Thai Language 1–4</strong>
+                        <span>${thaiCredits.toFixed(1)} / 4.0</span>
+                      </div>
+                    ` : ""}
+
+                    <div class="req-row ${total >= 26.5 ? "done" : "warn"}">
+                      <strong>Total graduation credits</strong>
+                      <span>${total.toFixed(1)} / 26.5</span>
+                    </div>
                   </div>
+                </div>
+              </div>
+
+              <div class="planner-panel" style="margin-top:14px">
+                <div class="planner-panel-head">
+                  <h2>Annual course load</h2>
+                </div>
+                <div class="planner-panel-body">
+                  <div class="req-list">${yearRows}</div>
                 </div>
               </div>
             </aside>
           </section>
 
           <div class="planner-note">
-            <strong>Planning disclaimer:</strong> This tool is for planning only. Course availability, prerequisites, schedule conflicts, counsellor approval, AP placement, and graduation status must be confirmed by ICS. The planner saves only in this browser through local storage.
+            <strong>Planning disclaimer:</strong> This planner does not confirm admission to a course or guarantee that classes can be scheduled together. Prerequisites, AP and Honors eligibility, graduation status, timetable conflicts, and final selections must be confirmed with an ICS School Counsellor.
           </div>
         </div>
       `;
 
       wirePlannerEvents();
+      requestAnimationFrame(() => window.scrollTo(0, scrollY));
+    }
+
+    function addPlannerCourse(code, year) {
+      const course = courseByCode(code);
+      if (!course || !plannerState.years[year]) return;
+
+      plannerYears.forEach(item => {
+        plannerState.years[item] = (plannerState.years[item] || []).filter(existing => existing !== code);
+      });
+
+      plannerState.years[year].push(code);
+      savePlannerState();
+      renderPlanner();
+    }
+
+    function removePlannerCourse(code, year) {
+      if (!plannerState.years[year]) return;
+      plannerState.years[year] = plannerState.years[year].filter(existing => existing !== code);
+      savePlannerState();
+      renderPlanner();
+    }
+
+    function resetPlanner() {
+      if (!window.confirm("Reset every course selection and student detail in this planner?")) return;
+      plannerState = getDefaultPlannerState();
+      savePlannerState();
+      renderPlanner();
     }
 
     function wirePlannerEvents() {
-      document.querySelectorAll("[data-plan-code]").forEach(box => {
-        box.addEventListener("change", () => {
-          const code = box.dataset.planCode;
-          const year = box.dataset.planYear;
-          if (box.checked) {
+      document.querySelectorAll("[data-plan-code]").forEach(checkbox => {
+        checkbox.addEventListener("change", () => {
+          const code = checkbox.dataset.planCode;
+          const year = checkbox.dataset.planYear;
+
+          if (checkbox.checked) {
             addPlannerCourse(code, year);
           } else {
             removePlannerCourse(code, year);
@@ -2800,48 +2916,582 @@
         });
       });
 
-      document.querySelectorAll("[data-add-course]").forEach(button => {
-        button.addEventListener("click", () => {
-          const code = button.dataset.addCourse;
-          const select = document.querySelector(`[data-course-year="${CSS.escape(code)}"]`);
-          addPlannerCourse(code, select.value);
-        });
-      });
-
-      document.querySelectorAll("[data-remove-course]").forEach(button => {
-        button.addEventListener("click", () => removePlannerCourse(button.dataset.removeCourse, button.dataset.removeYear));
-      });
-
-      document.getElementById("plannerStudentName").addEventListener("input", event => {
+      const nameInput = document.getElementById("plannerStudentName");
+      nameInput.addEventListener("input", event => {
         plannerState.studentName = event.target.value;
         savePlannerState();
       });
 
       document.getElementById("thaiNationalToggle").addEventListener("change", event => {
         plannerState.thaiNational = event.target.checked;
+
         if (!plannerState.thaiNational) {
           plannerYears.forEach(year => {
-            plannerState.years[year] = plannerState.years[year].filter(code => !isThaiCourse(courseByCode(code)));
+            plannerState.years[year] = plannerState.years[year].filter(code => !THAI_CODES.includes(code));
           });
         }
+
         savePlannerState();
         renderPlanner();
       });
 
       document.getElementById("plannerStartGrade").addEventListener("change", event => {
         plannerState.startGrade = event.target.value;
+
+        plannerYears.forEach(year => {
+          if (!yearOpen(year)) plannerState.years[year] = [];
+        });
+
         savePlannerState();
+        renderPlanner();
       });
 
       document.getElementById("savePlanner").addEventListener("click", () => {
         savePlannerState();
-        alert("Saved in this browser.");
+        const button = document.getElementById("savePlanner");
+        button.textContent = "Saved";
+        window.setTimeout(() => {
+          if (document.getElementById("savePlanner")) {
+            document.getElementById("savePlanner").textContent = "Save now";
+          }
+        }, 1400);
       });
 
       document.getElementById("resetPlanner").addEventListener("click", resetPlanner);
       document.getElementById("exportPlanner").addEventListener("click", exportPlannerPdf);
+      document.getElementById("backToOverview").addEventListener("click", showOverview);
     }
 
+    /* ---------- Separate PDF document ---------- */
+    function exportPlannerPdf() {
+      plannerState.studentName = document.getElementById("plannerStudentName")?.value || plannerState.studentName;
+      savePlannerState();
+
+      const studentName = plannerState.studentName.trim() || "Student";
+      const total = getTotalCredits();
+      const counts = getApHonorsCounts();
+      const thaiCredits = getThaiCredits();
+      const exportDate = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+
+      const selectedYearSections = plannerYears
+        .filter(year => yearOpen(year))
+        .map(year => {
+          const selected = getYearCourses(year).sort((a, b) => {
+            const categoryDifference = Object.keys(categoryMeta).indexOf(a.category) - Object.keys(categoryMeta).indexOf(b.category);
+            return categoryDifference || a.title.localeCompare(b.title);
+          });
+
+          const rows = selected.length
+            ? selected.map(course => `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(course.title)}</strong>
+                    <small>${escapeHtml(course.code)}</small>
+                  </td>
+                  <td>${escapeHtml(course.category)}</td>
+                  <td>${course.level === "Standard" ? "Standard" : escapeHtml(course.level)}</td>
+                  <td class="number">${Number(course.credits).toFixed(1)}</td>
+                </tr>
+              `).join("")
+            : `<tr><td colspan="4" class="empty">No courses selected for this year.</td></tr>`;
+
+          const credits = getYearCredits(year);
+          const [minimum, maximum] = loadRange(year);
+          const loadStatus = credits >= minimum && credits <= maximum ? "On target" : credits < minimum ? "Below target" : "Above target";
+
+          return `
+            <section class="year-section">
+              <div class="section-title">
+                <div>
+                  <span class="section-kicker">Academic plan</span>
+                  <h2>${year}</h2>
+                </div>
+                <div class="year-credit">
+                  <strong>${credits.toFixed(1)}</strong>
+                  <span>credits · ${loadStatus}</span>
+                </div>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Level</th>
+                    <th class="number">Credits</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </section>
+          `;
+        }).join("");
+
+      const requirementRows = plannerRequirements.map(requirement => {
+        const earned = getCreditsForRequirement(requirement.key);
+        const met = earned >= requirement.required;
+
+        return `
+          <tr>
+            <td>${escapeHtml(requirement.label)}</td>
+            <td class="number">${earned.toFixed(1)}</td>
+            <td class="number">${requirement.required.toFixed(1)}</td>
+            <td><span class="status ${met ? "met" : "progress"}">${met ? "Met" : "In progress"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      const thaiRequirementRow = plannerState.thaiNational
+        ? `
+          <tr>
+            <td>Thai Language 1–4</td>
+            <td class="number">${thaiCredits.toFixed(1)}</td>
+            <td class="number">4.0</td>
+            <td><span class="status ${thaiCredits >= 4 ? "met" : "progress"}">${thaiCredits >= 4 ? "Met" : "In progress"}</span></td>
+          </tr>
+        `
+        : "";
+
+      const pdfWindow = window.open("", "_blank");
+
+      if (!pdfWindow) {
+        window.alert("Your browser blocked the PDF window. Allow pop-ups for this site, then try again.");
+        return;
+      }
+
+      pdfWindow.document.open();
+      pdfWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>${escapeHtml(studentName)} · ICS Four Year Course Plan</title>
+
+          <style>
+            @page {
+              size: A4;
+              margin: 12mm;
+            }
+
+            * { box-sizing: border-box; }
+
+            html {
+              background: #dfe5ec;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+
+            body {
+              width: 210mm;
+              min-height: 297mm;
+              margin: 0 auto;
+              color: #152338;
+              background: #fff;
+              font-family: Arial, Helvetica, sans-serif;
+              font-size: 10px;
+              line-height: 1.45;
+            }
+
+            .document {
+              padding: 0;
+              background: #fff;
+            }
+
+            .cover {
+              position: relative;
+              overflow: hidden;
+              min-height: 88mm;
+              padding: 18mm 16mm 14mm;
+              color: #fff;
+              background:
+                radial-gradient(circle at 90% 5%, rgba(255,255,255,.16), transparent 30%),
+                linear-gradient(135deg, #09182a 0%, #10243e 58%, #1f5f9e 100%);
+            }
+
+            .cover::after {
+              content: "";
+              position: absolute;
+              right: -35mm;
+              bottom: -55mm;
+              width: 110mm;
+              height: 110mm;
+              border: 1px solid rgba(255,255,255,.12);
+              border-radius: 50%;
+              box-shadow:
+                0 0 0 14mm rgba(255,255,255,.025),
+                0 0 0 28mm rgba(255,255,255,.018);
+            }
+
+            .identity {
+              position: relative;
+              z-index: 1;
+              display: flex;
+              align-items: center;
+              gap: 11px;
+            }
+
+            .logo-tile {
+              width: 42px;
+              height: 42px;
+              display: grid;
+              place-items: center;
+              flex: 0 0 auto;
+              background: #fff;
+              border-radius: 10px;
+            }
+
+            .logo-tile svg {
+              width: 29px;
+              height: 29px;
+            }
+
+            .school-name {
+              font-size: 9px;
+              font-weight: 700;
+              letter-spacing: .13em;
+              text-transform: uppercase;
+            }
+
+            .academic-year {
+              margin-top: 2px;
+              color: #b9cbe0;
+              font-size: 8px;
+            }
+
+            .cover-copy {
+              position: relative;
+              z-index: 1;
+              margin-top: 17mm;
+            }
+
+            .cover-label {
+              color: #f2c45a;
+              font-size: 8px;
+              font-weight: 800;
+              letter-spacing: .15em;
+              text-transform: uppercase;
+            }
+
+            h1 {
+              max-width: 145mm;
+              margin: 4px 0 0;
+              font-size: 27px;
+              line-height: 1.08;
+              letter-spacing: -.6px;
+            }
+
+            .student-name {
+              margin-top: 11px;
+              color: #dce8f5;
+              font-size: 13px;
+              font-weight: 600;
+            }
+
+            .summary-strip {
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              border-bottom: 1px solid #dce3eb;
+              background: #fff;
+            }
+
+            .summary-item {
+              min-height: 20mm;
+              padding: 5mm 5mm;
+              border-right: 1px solid #e0e6ed;
+            }
+
+            .summary-item:last-child { border-right: 0; }
+
+            .summary-item span {
+              display: block;
+              color: #718096;
+              font-size: 6.7px;
+              font-weight: 800;
+              letter-spacing: .08em;
+              text-transform: uppercase;
+            }
+
+            .summary-item strong {
+              display: block;
+              margin-top: 3px;
+              color: #10243e;
+              font-size: 14px;
+            }
+
+            .main {
+              padding: 9mm 12mm 12mm;
+            }
+
+            .year-section,
+            .requirements {
+              margin-bottom: 8mm;
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+
+            .section-title {
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-between;
+              gap: 12px;
+              margin-bottom: 3mm;
+              padding-bottom: 2.5mm;
+              border-bottom: 2px solid #10243e;
+            }
+
+            .section-kicker {
+              display: block;
+              color: #7b899b;
+              font-size: 6.5px;
+              font-weight: 800;
+              letter-spacing: .11em;
+              text-transform: uppercase;
+            }
+
+            h2 {
+              margin: 1px 0 0;
+              color: #10243e;
+              font-size: 16px;
+              line-height: 1.1;
+            }
+
+            .year-credit {
+              text-align: right;
+            }
+
+            .year-credit strong {
+              display: block;
+              color: #10243e;
+              font-size: 14px;
+              line-height: 1;
+            }
+
+            .year-credit span {
+              color: #718096;
+              font-size: 7px;
+            }
+
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              border: 1px solid #dce3eb;
+            }
+
+            th {
+              padding: 2.2mm 2.6mm;
+              color: #526176;
+              background: #edf2f7;
+              border-bottom: 1px solid #d6dee8;
+              font-size: 6.7px;
+              font-weight: 800;
+              letter-spacing: .06em;
+              text-align: left;
+              text-transform: uppercase;
+            }
+
+            td {
+              padding: 2.4mm 2.6mm;
+              border-bottom: 1px solid #e6ebf1;
+              vertical-align: top;
+            }
+
+            tr:last-child td { border-bottom: 0; }
+
+            td strong {
+              display: block;
+              color: #172a44;
+              font-size: 8.5px;
+            }
+
+            td small {
+              display: block;
+              margin-top: 1px;
+              color: #7a8797;
+              font-size: 6.8px;
+            }
+
+            .number {
+              text-align: right;
+              white-space: nowrap;
+            }
+
+            .empty {
+              padding: 5mm;
+              color: #7a8797;
+              text-align: center;
+            }
+
+            .status {
+              display: inline-block;
+              padding: 1.2mm 2.2mm;
+              border-radius: 999px;
+              font-size: 6.5px;
+              font-weight: 800;
+              white-space: nowrap;
+            }
+
+            .status.met {
+              color: #20543f;
+              background: #e2f5eb;
+            }
+
+            .status.progress {
+              color: #805718;
+              background: #fff3d5;
+            }
+
+            .requirements .section-title {
+              border-bottom-color: #e5a823;
+            }
+
+            .disclaimer {
+              margin-top: 4mm;
+              padding: 4mm;
+              color: #596a7f;
+              background: #f5f7fa;
+              border-left: 3px solid #e5a823;
+              font-size: 7px;
+            }
+
+            .footer {
+              display: flex;
+              justify-content: space-between;
+              gap: 10mm;
+              padding: 5mm 12mm 7mm;
+              color: #788698;
+              border-top: 1px solid #dce3eb;
+              font-size: 6.8px;
+            }
+
+            @media screen {
+              body {
+                margin: 24px auto;
+                box-shadow: 0 24px 70px rgba(16,36,62,.22);
+              }
+            }
+
+            @media print {
+              html, body {
+                width: auto;
+                min-height: auto;
+                margin: 0;
+                background: #fff;
+                box-shadow: none;
+              }
+
+              .cover {
+                min-height: 76mm;
+              }
+
+              .main {
+                padding-top: 7mm;
+              }
+            }
+          </style>
+        </head>
+
+        <body>
+          <article class="document">
+            <header class="cover">
+              <div class="identity">
+                <span class="logo-tile">${crestSvg}</span>
+                <div>
+                  <div class="school-name">International Community School</div>
+                  <div class="academic-year">High School · Academic Year 2026–2027</div>
+                </div>
+              </div>
+
+              <div class="cover-copy">
+                <span class="cover-label">Student planning document</span>
+                <h1>Four Year Course Plan</h1>
+                <div class="student-name">${escapeHtml(studentName)}</div>
+              </div>
+            </header>
+
+            <section class="summary-strip">
+              <div class="summary-item">
+                <span>Total credits</span>
+                <strong>${total.toFixed(1)}</strong>
+              </div>
+              <div class="summary-item">
+                <span>Graduation target</span>
+                <strong>26.5</strong>
+              </div>
+              <div class="summary-item">
+                <span>AP courses</span>
+                <strong>${counts.ap}</strong>
+              </div>
+              <div class="summary-item">
+                <span>Honors courses</span>
+                <strong>${counts.honors}</strong>
+              </div>
+              <div class="summary-item">
+                <span>Starting grade</span>
+                <strong>${escapeHtml(plannerState.startGrade)}</strong>
+              </div>
+            </section>
+
+            <main class="main">
+              ${selectedYearSections}
+
+              <section class="requirements">
+                <div class="section-title">
+                  <div>
+                    <span class="section-kicker">Credit audit</span>
+                    <h2>Graduation requirement progress</h2>
+                  </div>
+                  <div class="year-credit">
+                    <strong>${total.toFixed(1)} / 26.5</strong>
+                    <span>credits selected</span>
+                  </div>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Requirement</th>
+                      <th class="number">Selected</th>
+                      <th class="number">Required</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${requirementRows}
+                    ${thaiRequirementRow}
+                  </tbody>
+                </table>
+
+                <div class="disclaimer">
+                  This document is a planning summary, not an official transcript or confirmation of graduation status. Course availability, prerequisites, AP and Honors eligibility, timetable conflicts, and final selections must be confirmed with an ICS School Counsellor.
+                </div>
+              </section>
+            </main>
+
+            <footer class="footer">
+              <span>ICS High School Course Planning</span>
+              <span>Prepared ${escapeHtml(exportDate)}</span>
+            </footer>
+          </article>
+
+          <script>
+            window.addEventListener("load", function () {
+              window.setTimeout(function () {
+                window.print();
+              }, 400);
+            });
+          <\/script>
+        </body>
+        </html>
+      `);
+      pdfWindow.document.close();
+    }
+
+    /* ---------- Tables and search ---------- */
     function renderModalTables() {
       document.getElementById("gradeTable").innerHTML = gradeScale.map(row => `
         <tr>
@@ -2892,7 +3542,7 @@
       if (normalised && currentResults.length === 1) {
         selectCourse(currentResults[0].code, false);
       } else if (normalised && currentResults.length === 0) {
-        closePlannerMode();
+        setActiveTab("overview");
         content.innerHTML = `
           <div class="no-results">
             <h2>No matching courses</h2>
@@ -2904,13 +3554,12 @@
 
     function loadFromHash() {
       if (!location.hash) return false;
-
       const hash = location.hash.slice(1);
 
-      if (hash === "four-year-planner") {
-        document.body.classList.add("planner-mode");
+      if (hash === "course-selection") {
+        setActiveTab("planner");
         renderPlanner();
-        document.title = "Four Year Planner | ICS Course Catalogue";
+        document.title = "Course Selection | ICS Course Catalogue";
         return true;
       }
 
@@ -2926,10 +3575,31 @@
       return false;
     }
 
+    /* ---------- Events ---------- */
     searchInput.addEventListener("input", event => filterCourses(event.target.value));
 
+    menuButton.addEventListener("click", openSidebar);
+    sidebarClose.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    overviewTab.addEventListener("click", showOverview);
+    plannerTab.addEventListener("click", showPlanner);
+    brandButton.addEventListener("click", showOverview);
+
+    infoButton.addEventListener("click", openModal);
+    modalClose.addEventListener("click", closeModal);
+
+    infoModal.addEventListener("click", event => {
+      if (event.target === infoModal) closeModal();
+    });
+
     document.addEventListener("keydown", event => {
-      if (event.key === "/" && document.activeElement !== searchInput && !infoModal.classList.contains("open")) {
+      if (
+        event.key === "/" &&
+        document.activeElement !== searchInput &&
+        !infoModal.classList.contains("open") &&
+        !document.body.classList.contains("planner-mode")
+      ) {
         event.preventDefault();
         searchInput.focus();
       }
@@ -2939,30 +3609,31 @@
           closeModal();
           return;
         }
+
+        if (sidebar.classList.contains("open")) {
+          closeSidebar();
+          return;
+        }
+
         searchInput.value = "";
         filterCourses("");
         searchInput.blur();
-        closeSidebar();
       }
     });
 
-    menuButton.addEventListener("click", openSidebar);
-    sidebarClose.addEventListener("click", closeSidebar);
-    overlay.addEventListener("click", closeSidebar);
-    plannerButton.addEventListener("click", openPlanner);
-    infoButton.addEventListener("click", openModal);
-    modalClose.addEventListener("click", closeModal);
-    infoModal.addEventListener("click", event => {
-      if (event.target === infoModal) closeModal();
-    });
-
     window.addEventListener("hashchange", () => {
-      if (!loadFromHash() && !location.hash) renderWelcome();
+      if (!loadFromHash() && !location.hash) {
+        setActiveTab("overview");
+        renderWelcome();
+      }
     });
 
+    /* ---------- Initialise ---------- */
     renderModalTables();
     renderNavigation(courses);
+
     if (!loadFromHash()) {
+      setActiveTab("overview");
       renderWelcome();
     }
   </script>
